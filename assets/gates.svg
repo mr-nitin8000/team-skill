@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480" role="img" aria-labelledby="t d">
+  <title id="t">Verify gates and the fix loop</title>
+  <desc id="d">The diff goes to four gates in parallel. When the security gate fails, its finding goes to the Fixer, the gate runs again and passes. With every gate green the Tech Lead audits and opens the pull request.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3B82F6"/></marker>
+    <style>
+      .t { font: 800 30px "Segoe UI", Inter, system-ui, sans-serif; fill: #FFFFFF }
+      .s { font: 400 16px "Segoe UI", Inter, system-ui, sans-serif; fill: #94A3B8 }
+      .n { font: 700 16px "Segoe UI", Inter, system-ui, sans-serif; fill: #FFFFFF }
+      .d { font: 400 13px "Segoe UI", Inter, system-ui, sans-serif; fill: #94A3B8 }
+      .p { font: 700 13px "Segoe UI", Inter, system-ui, sans-serif; text-anchor: middle }
+      .note { font: 400 14px "Segoe UI", Inter, system-ui, sans-serif; fill: #94A3B8 }
+      .line { stroke: #3B82F6; stroke-width: 2; fill: none }
+      .flow { stroke: #60A5FA; stroke-width: 2; fill: none; stroke-dasharray: 5 9; animation: dash 1.2s linear infinite }
+      @keyframes dash { to { stroke-dashoffset: -14 } }
+      .a { animation-duration: 12s; animation-iteration-count: infinite; animation-timing-function: ease-in-out }
+      .run1 { opacity: 0; animation-name: run1 } .pass1 { animation-name: pass1 }
+      .srun { opacity: 0; animation-name: srun } .sfail { opacity: 0; animation-name: sfail } .spass { animation-name: spass }
+      .tofix { opacity: 0; animation-name: tofix } .back { opacity: 0; animation-name: back }
+      .fixhl { animation-name: fixhl } .audhl { animation-name: audhl } .prin { animation-name: prin }
+      .round { opacity: 0; animation-name: round }
+      @keyframes run1 { 0%, 16% { opacity: 1 } 19%, 100% { opacity: 0 } }
+      @keyframes pass1 { 0%, 16% { opacity: 0 } 19%, 100% { opacity: 1 } }
+      @keyframes srun { 0%, 22% { opacity: 1 } 24%, 57% { opacity: 0 } 59%, 64% { opacity: 1 } 66%, 100% { opacity: 0 } }
+      @keyframes sfail { 0%, 22% { opacity: 0 } 24%, 57% { opacity: 1 } 59%, 100% { opacity: 0 } }
+      @keyframes spass { 0%, 64% { opacity: 0 } 66%, 100% { opacity: 1 } }
+      @keyframes tofix { 0%, 27% { opacity: 0; transform: translate(0, 0) } 29% { opacity: 1; transform: translate(0, 0) } 39% { opacity: 1; transform: translate(150px, 110px) } 41%, 100% { opacity: 0; transform: translate(150px, 110px) } }
+      @keyframes back { 0%, 47% { opacity: 0; transform: translate(150px, 110px) } 49% { opacity: 1; transform: translate(150px, 110px) } 57% { opacity: 1; transform: translate(0, 0) } 59%, 100% { opacity: 0; transform: translate(0, 0) } }
+      @keyframes fixhl { 0%, 38% { stroke: #475569; stroke-width: 1.5 } 41%, 48% { stroke: #93C5FD; stroke-width: 4 } 51%, 100% { stroke: #475569; stroke-width: 1.5 } }
+      @keyframes round { 0%, 38% { opacity: 0 } 41%, 92% { opacity: 1 } 96%, 100% { opacity: 0 } }
+      @keyframes audhl { 0%, 70% { stroke: #3B82F6; stroke-width: 1.5 } 73%, 84% { stroke: #93C5FD; stroke-width: 4 } 87%, 100% { stroke: #3B82F6; stroke-width: 1.5 } }
+      @keyframes prin { 0%, 82% { opacity: .25 } 86%, 100% { opacity: 1 } }
+      @media (prefers-reduced-motion: reduce) { .a, .flow { animation: none } }
+    </style>
+  </defs>
+
+  <rect width="1280" height="480" rx="24" fill="#05070D"/>
+  <text x="40" y="58" class="t">Gates, not vibes</text>
+  <text x="40" y="86" class="s">Four checkers look at the same diff at the same time. Any red gate goes back to the builder who owns the code.</text>
+
+  <!-- diff -->
+  <rect x="40" y="208" width="160" height="84" rx="14" fill="#FFFFFF"/>
+  <text x="60" y="242" class="n" style="fill:#0B1630">The diff</text>
+  <text x="60" y="264" class="d" style="fill:#1E3A8A">every commit of</text>
+  <text x="60" y="280" class="d" style="fill:#1E3A8A">the feature</text>
+
+  <path class="flow" marker-end="url(#ar)" d="M200 250C250 250 250 158 298 158"/>
+  <path class="flow" marker-end="url(#ar)" d="M200 250C250 250 250 230 298 230"/>
+  <path class="flow" marker-end="url(#ar)" d="M200 250C250 250 250 302 298 302"/>
+  <path class="flow" marker-end="url(#ar)" d="M200 250C250 250 250 374 298 374"/>
+
+  <!-- gates -->
+  <g>
+    <rect x="300" y="130" width="250" height="56" rx="12" fill="#0B1630" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="318" y="153" class="n">Code review</text><text x="318" y="173" class="d">names, layers, reuse, the spec</text>
+    <rect x="300" y="202" width="250" height="56" rx="12" fill="#0B1630" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="318" y="225" class="n">Security</text><text x="318" y="245" class="d">attacks it, writes break-in tests</text>
+    <rect x="300" y="274" width="250" height="56" rx="12" fill="#0B1630" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="318" y="297" class="n">QA</text><text x="318" y="317" class="d">API and browser tests, every criterion</text>
+    <rect x="300" y="346" width="250" height="56" rx="12" fill="#0B1630" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="318" y="369" class="n">Design QA</text><text x="318" y="389" class="d">screens against the design</text>
+  </g>
+
+  <!-- pills: review, qa, design -->
+  <g transform="translate(615 158)">
+    <g class="a run1"><rect x="-50" y="-15" width="100" height="30" rx="15" fill="#1E293B"/><text y="5" class="p" style="fill:#CBD5E1">running</text></g>
+    <g class="a pass1"><rect x="-50" y="-15" width="100" height="30" rx="15" fill="#2563EB"/><text y="5" class="p" style="fill:#FFFFFF">pass</text></g>
+  </g>
+  <g transform="translate(615 302)">
+    <g class="a run1"><rect x="-50" y="-15" width="100" height="30" rx="15" fill="#1E293B"/><text y="5" class="p" style="fill:#CBD5E1">running</text></g>
+    <g class="a pass1"><rect x="-50" y="-15" width="100" height="30" rx="15" fill="#2563EB"/><text y="5" class="p" style="fill:#FFFFFF">pass</text></g>
+  </g>
+  <g transform="translate(615 374)">
+    <g class="a run1"><rect x="-50" y="-15" width="100" height="30" rx="15" fill="#1E293B"/><text y="5" class="p" style="fill:#CBD5E1">running</text></g>
+    <g class="a pass1"><rect x="-50" y="-15" width="100" height="30" rx="15" fill="#2563EB"/><text y="5" class="p" style="fill:#FFFFFF">pass</text></g>
+  </g>
+  <!-- pill: security -->
+  <g transform="translate(615 230)">
+    <g class="a srun"><rect x="-50" y="-15" width="100" height="30" rx="15" fill="#1E293B"/><text y="5" class="p" style="fill:#CBD5E1">running</text></g>
+    <g class="a sfail"><rect x="-50" y="-15" width="100" height="30" rx="15" fill="#F87171"/><text y="5" class="p" style="fill:#05070D">fail</text></g>
+    <g class="a spass"><rect x="-50" y="-15" width="100" height="30" rx="15" fill="#2563EB"/><text y="5" class="p" style="fill:#FFFFFF">pass</text></g>
+  </g>
+
+  <!-- finding packet to fixer and back -->
+  <g transform="translate(672 230)">
+    <g class="a tofix"><rect x="-48" y="-13" width="96" height="26" rx="13" fill="#FFFFFF"/><text y="5" class="p" style="fill:#0B1630">finding</text></g>
+    <g class="a back"><rect x="-48" y="-13" width="96" height="26" rx="13" fill="#60A5FA"/><text y="5" class="p" style="fill:#05070D">fix + test</text></g>
+  </g>
+
+  <!-- fixer -->
+  <rect class="a fixhl" x="740" y="300" width="200" height="84" rx="14" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <text x="760" y="334" class="n" style="fill:#0B1630">Fixer</text>
+  <text x="760" y="356" class="d" style="fill:#1E3A8A">the owner fixes it and</text>
+  <text x="760" y="372" class="d" style="fill:#1E3A8A">adds a test that proves it</text>
+  <g class="a round"><rect x="800" y="396" width="120" height="26" rx="13" fill="#0B1630" stroke="#3B82F6"/><text x="860" y="414" class="p" style="fill:#93C5FD">round 1 of 3</text></g>
+
+  <!-- to audit -->
+  <path class="line" marker-end="url(#ar)" d="M672 158H1000"/>
+  <text x="836" y="148" class="p" style="fill:#93C5FD">all four green</text>
+  <rect class="a audhl" x="1002" y="118" width="230" height="84" rx="14" fill="#1D4ED8" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="1022" y="152" class="n">Audit</text>
+  <text x="1022" y="174" class="d" style="fill:#DBEAFE">Tech Lead re-runs everything</text>
+  <text x="1022" y="190" class="d" style="fill:#DBEAFE">on the rebased branch</text>
+  <path class="line" marker-end="url(#ar)" d="M1117 202V248"/>
+  <g class="a prin">
+    <rect x="1002" y="250" width="230" height="64" rx="14" fill="#05070D" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="1022" y="278" class="n">Pull request</text>
+    <text x="1022" y="298" class="d">waits for you to merge</text>
+  </g>
+
+  <text x="40" y="452" class="note">Each finding names the file, line, severity, owner and the failing test. CRITICAL and HIGH block the gate. Three rounds at most, then the loop stops and asks you.</text>
+</svg>

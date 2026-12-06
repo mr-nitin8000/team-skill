@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" role="img" aria-labelledby="t d">
+  <title id="t">The team-skill loop</title>
+  <desc id="d">Intake, Understand, Plan, Gate A, Build, Verify, Audit, then a pull request that you merge. Failing gates go to a fix loop of at most three rounds.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#3B82F6"/>
+    </marker>
+    <style>
+      .t { font: 800 30px "Segoe UI", Inter, system-ui, sans-serif; fill: #FFFFFF }
+      .s { font: 400 16px "Segoe UI", Inter, system-ui, sans-serif; fill: #94A3B8 }
+      .k { font: 700 11px "Segoe UI", Inter, system-ui, sans-serif; fill: #60A5FA; letter-spacing: 1px; text-anchor: middle }
+      .n { font: 700 18px "Segoe UI", Inter, system-ui, sans-serif; fill: #FFFFFF; text-anchor: middle }
+      .w { font: 400 12px "Segoe UI", Inter, system-ui, sans-serif; fill: #CBD5E1; text-anchor: middle }
+      .dk .n { fill: #0B1630 } .dk .w { fill: #1E3A8A } .dk .k { fill: #2563EB }
+      .lg { font: 600 13px "Segoe UI", Inter, system-ui, sans-serif; fill: #CBD5E1 }
+      .note { font: 600 12px "Segoe UI", Inter, system-ui, sans-serif; fill: #93C5FD; text-anchor: middle }
+      .line { stroke: #3B82F6; stroke-width: 2; fill: none }
+      .flow { stroke: #60A5FA; stroke-width: 2; fill: none; stroke-dasharray: 6 10; animation: dash 1.2s linear infinite }
+      .hl { animation: flash 10s ease-in-out infinite both }
+      @keyframes dash { to { stroke-dashoffset: -16 } }
+      @keyframes flash { 0% { stroke: #93C5FD; stroke-width: 4 } 9% { stroke: #93C5FD; stroke-width: 4 } 14% { stroke-width: 1.5 } 100% { stroke-width: 1.5 } }
+      @media (prefers-reduced-motion: reduce) { .flow, .hl, .dot { animation: none } }
+    </style>
+  </defs>
+
+  <rect width="1280" height="500" rx="24" fill="#05070D"/>
+  <text x="40" y="58" class="t">The loop</text>
+  <text x="40" y="86" class="s">One command takes a feature from a title to a pull request. Every step is a different agent.</text>
+
+  <!-- main arrows -->
+  <path class="line" marker-end="url(#ar)" d="M170 210H188"/>
+  <path class="line" marker-end="url(#ar)" d="M340 210H358"/>
+  <path class="line" marker-end="url(#ar)" d="M510 210H544"/>
+  <path class="line" marker-end="url(#ar)" d="M636 210H668"/>
+  <path class="line" marker-end="url(#ar)" d="M820 210H838"/>
+  <path class="line" marker-end="url(#ar)" d="M990 210H1073"/>
+  <path class="line" marker-end="url(#ar)" d="M1150 258V340"/>
+  <text x="1032" y="200" class="note">all pass</text>
+  <!-- fix loop arrows -->
+  <path class="flow" marker-end="url(#ar)" d="M895 258V340"/>
+  <path class="flow" marker-end="url(#ar)" d="M935 340V260"/>
+  <text x="845" y="304" class="note" text-anchor="end">a gate fails</text>
+  <text x="985" y="304" class="note" text-anchor="start">check again</text>
+  <!-- audit fail back to fix -->
+  <path class="line" stroke-dasharray="4 6" marker-end="url(#ar)" d="M1100 258C1100 340 1030 388 992 388"/>
+  <text x="1046" y="318" class="note" text-anchor="end">audit fails</text>
+
+  <!-- travelling dot -->
+  <circle r="7" fill="#FFFFFF" class="dot">
+    <animateMotion dur="10s" repeatCount="indefinite" path="M95 210H1150V388"/>
+  </circle>
+  <circle r="5" fill="#60A5FA" class="dot">
+    <animateMotion dur="3s" repeatCount="indefinite" path="M895 258V340H935V258Z"/>
+  </circle>
+
+  <!-- 1 intake -->
+  <g transform="translate(95 210)">
+    <rect class="hl" x="-75" y="-48" width="150" height="96" rx="14" fill="#111827" stroke="#475569" stroke-width="1.5" style="animation-delay:0s"/>
+    <text y="-20" class="k">STEP 1</text><text y="4" class="n">Intake</text>
+    <text y="24" class="w">branch, worktree</text><text y="39" class="w">and tracker</text>
+  </g>
+  <!-- 2 understand -->
+  <g transform="translate(265 210)">
+    <rect class="hl" x="-75" y="-48" width="150" height="96" rx="14" fill="#0B1630" stroke="#3B82F6" stroke-width="1.5" style="animation-delay:1.43s"/>
+    <text y="-20" class="k">STEP 2</text><text y="4" class="n">Understand</text>
+    <text y="24" class="w">Design Reader</text><text y="39" class="w">Code Scout</text>
+  </g>
+  <!-- 3 plan -->
+  <g transform="translate(435 210)">
+    <rect class="hl" x="-75" y="-48" width="150" height="96" rx="14" fill="#0B1630" stroke="#3B82F6" stroke-width="1.5" style="animation-delay:2.86s"/>
+    <text y="-20" class="k">STEP 3</text><text y="4" class="n">Plan</text>
+    <text y="24" class="w">Planner, Security,</text><text y="39" class="w">QA, Tech Lead</text>
+  </g>
+  <!-- gate A -->
+  <g transform="translate(590 210)">
+    <path class="hl" d="M0 -46L46 0L0 46L-46 0Z" fill="#2563EB" stroke="#2563EB" stroke-width="1.5" style="animation-delay:4.2s"/>
+    <text y="-4" class="n" style="font-size:15px">Gate A</text>
+    <text y="14" class="w" style="fill:#DBEAFE">plan ok?</text>
+  </g>
+  <text x="590" y="146" class="note">risky plan: you approve</text>
+  <!-- 4 build -->
+  <g transform="translate(745 210)" class="dk">
+    <rect class="hl" x="-75" y="-48" width="150" height="96" rx="14" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5" style="animation-delay:5.5s"/>
+    <text y="-20" class="k">STEP 4</text><text y="4" class="n">Build</text>
+    <text y="24" class="w">Backend Dev,</text><text y="39" class="w">Frontend Dev, test first</text>
+  </g>
+  <!-- 5 verify -->
+  <g transform="translate(915 210)">
+    <rect class="hl" x="-75" y="-48" width="150" height="96" rx="14" fill="#1D4ED8" stroke="#3B82F6" stroke-width="1.5" style="animation-delay:6.9s"/>
+    <text y="-20" class="k" style="fill:#DBEAFE">STEP 5</text><text y="4" class="n">Verify</text>
+    <text y="24" class="w" style="fill:#DBEAFE">review, security,</text><text y="39" class="w" style="fill:#DBEAFE">QA, design QA</text>
+  </g>
+  <!-- 6 audit -->
+  <g transform="translate(1150 210)">
+    <rect class="hl" x="-75" y="-48" width="150" height="96" rx="14" fill="#1D4ED8" stroke="#3B82F6" stroke-width="1.5" style="animation-delay:8.49s"/>
+    <text y="-20" class="k" style="fill:#DBEAFE">STEP 6</text><text y="4" class="n">Audit</text>
+    <text y="24" class="w" style="fill:#DBEAFE">Tech Lead proves</text><text y="39" class="w" style="fill:#DBEAFE">every criterion</text>
+  </g>
+  <!-- fix loop -->
+  <g transform="translate(915 388)" class="dk">
+    <rect x="-75" y="-48" width="150" height="96" rx="14" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text y="-20" class="k">FIX LOOP</text><text y="4" class="n">Fixer</text>
+    <text y="24" class="w">the owner fixes,</text><text y="39" class="w">at most 3 rounds</text>
+  </g>
+  <text x="915" y="458" class="note">still failing after 3: stop and ask you</text>
+  <!-- pr -->
+  <g transform="translate(1150 388)">
+    <rect class="hl" x="-75" y="-48" width="150" height="96" rx="14" fill="#05070D" stroke="#60A5FA" stroke-width="1.5" style="animation-delay:9.9s"/>
+    <text y="-20" class="k">THE END</text><text y="4" class="n">Pull request</text>
+    <text y="24" class="w">opened, never merged.</text><text y="39" class="w">You merge it.</text>
+  </g>
+
+  <!-- legend -->
+  <g transform="translate(40 400)">
+    <rect width="16" height="16" rx="4" fill="#0B1630" stroke="#3B82F6"/><text x="26" y="13" class="lg">think</text>
+    <rect y="28" width="16" height="16" rx="4" fill="#FFFFFF"/><text x="26" y="41" class="lg">build</text>
+    <rect y="56" width="16" height="16" rx="4" fill="#1D4ED8"/><text x="26" y="69" class="lg">check</text>
+    <text x="110" y="13" class="lg" style="fill:#94A3B8">The tracker page updates after every commit.</text>
+    <text x="110" y="41" class="lg" style="fill:#94A3B8">A cleanup pass runs after every step.</text>
+    <text x="110" y="69" class="lg" style="fill:#94A3B8">Builders never check their own work.</text>
+  </g>
+</svg>

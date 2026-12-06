@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" role="img" aria-labelledby="t d">
+<title id="t">The agents talk to each other</title>
+<desc id="d">Cute robot agents pass messages: the Orchestrator asks the Planner for a spec, the Tech Lead approves, the Backend Dev builds, Security finds an auth bug, the Fixer fixes it, QA proves every criterion, the Tech Lead opens the pull request and you merge.</desc>
+<defs><style>
+.t{font:800 30px "Segoe UI",Inter,system-ui,sans-serif;fill:#FFFFFF}
+.s{font:400 16px "Segoe UI",Inter,system-ui,sans-serif;fill:#94A3B8}
+.nm{font:700 14px "Segoe UI",Inter,system-ui,sans-serif;fill:#CBD5E1;text-anchor:middle}
+.bt{font:600 14px "Segoe UI",Inter,system-ui,sans-serif;fill:#0B1630}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+.antb{animation:glow 1.6s ease-in-out infinite}
+.say,.fly,.talk{animation-duration:24s;animation-iteration-count:infinite;animation-fill-mode:both}
+.say{opacity:0;animation-name:say;transform-box:fill-box;transform-origin:bottom center}
+.fly{opacity:0;animation-name:fly}
+.talk{animation-name:talk}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes say{0%{opacity:0;transform:scale(.6)}2%{opacity:1;transform:scale(1.04)}3%{transform:scale(1)}9.17%{opacity:1;transform:scale(1)}10.00%,100%{opacity:0;transform:scale(.9)}}
+@keyframes fly{0%,3.75%{opacity:0;transform:translate(0,0)}4.17%{opacity:1;transform:translate(0,0)}6.25%{opacity:1;transform:translate(calc(var(--dx)/2),-46px)}8.33%{opacity:1;transform:translate(var(--dx),0)}8.75%,100%{opacity:0;transform:translate(var(--dx),0)}}
+@keyframes talk{0%{transform:translateY(0)}1%{transform:translateY(-10px)}2%{transform:translateY(0)}3%{transform:translateY(-6px)}4%,100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.eye,.antb,.say,.fly,.talk{animation:none}.say{opacity:0}.last{opacity:1}}
+</style></defs>
+<rect width="1280" height="500" rx="24" fill="#05070D"/>
+<pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity=".035"/></pattern>
+<rect width="1280" height="500" rx="24" fill="url(#g)"/>
+<text x="40" y="58" class="t">Meet the team</text>
+<text x="40" y="86" class="s">Each agent does one job and hands off with a short message. This is how one of our benchmark runs went.</text>
+<rect x="40" y="420" width="1200" height="4" rx="2" fill="#1E3A8A"/>
+<g class="talk" style="animation-delay:0.0s"><g transform="translate(100 380)">
+<line x1="0" y1="-74" x2="0" y2="-90" stroke="#334155" stroke-width="4"/>
+<circle class="antb" cy="-94" r="6" fill="#94A3B8"/>
+<rect x="-30" y="-6" width="60" height="42" rx="14" fill="#334155" stroke="none" stroke-width="2"/>
+<rect x="-12" y="4" width="24" height="10" rx="5" fill="#94A3B8" opacity=".8"/>
+<rect x="-42" y="-76" width="84" height="66" rx="24" fill="#334155" stroke="none" stroke-width="2"/>
+<rect x="-32" y="-64" width="64" height="42" rx="16" fill="#05070D"/>
+<g class="eye"><ellipse cx="-13" cy="-45" rx="7" ry="8" fill="#FFFFFF"/><ellipse cx="13" cy="-45" rx="7" ry="8" fill="#FFFFFF"/>
+<circle cx="-11" cy="-47" r="2.5" fill="#2563EB"/><circle cx="15" cy="-47" r="2.5" fill="#2563EB"/></g>
+<path d="M-8 -32Q0 -26 8 -32" stroke="#60A5FA" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="-24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/><circle cx="24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/>
+
+</g></g>
+<text x="100" y="452" class="nm">Orchestrator</text>
+<g class="talk" style="animation-delay:2.4s"><g transform="translate(254 380)">
+<line x1="0" y1="-74" x2="0" y2="-90" stroke="#0B1630" stroke-width="4"/>
+<circle class="antb" cy="-94" r="6" fill="#60A5FA"/>
+<rect x="-30" y="-6" width="60" height="42" rx="14" fill="#0B1630" stroke="#3B82F6" stroke-width="2"/>
+<rect x="-12" y="4" width="24" height="10" rx="5" fill="#60A5FA" opacity=".8"/>
+<rect x="-42" y="-76" width="84" height="66" rx="24" fill="#0B1630" stroke="#3B82F6" stroke-width="2"/>
+<rect x="-32" y="-64" width="64" height="42" rx="16" fill="#05070D"/>
+<g class="eye"><ellipse cx="-13" cy="-45" rx="7" ry="8" fill="#FFFFFF"/><ellipse cx="13" cy="-45" rx="7" ry="8" fill="#FFFFFF"/>
+<circle cx="-11" cy="-47" r="2.5" fill="#2563EB"/><circle cx="15" cy="-47" r="2.5" fill="#2563EB"/></g>
+<path d="M-8 -32Q0 -26 8 -32" stroke="#60A5FA" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="-24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/><circle cx="24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/>
+
+</g></g>
+<text x="254" y="452" class="nm">Planner</text>
+<g class="talk" style="animation-delay:19.2s"><g class="talk" style="animation-delay:4.8s"><g transform="translate(408 380)">
+<line x1="0" y1="-74" x2="0" y2="-90" stroke="#1E3A8A" stroke-width="4"/>
+
+<rect x="-30" y="-6" width="60" height="42" rx="14" fill="#1E3A8A" stroke="none" stroke-width="2"/>
+<rect x="-12" y="4" width="24" height="10" rx="5" fill="#FFFFFF" opacity=".8"/>
+<rect x="-42" y="-76" width="84" height="66" rx="24" fill="#1E3A8A" stroke="none" stroke-width="2"/>
+<rect x="-32" y="-64" width="64" height="42" rx="16" fill="#05070D"/>
+<g class="eye"><ellipse cx="-13" cy="-45" rx="7" ry="8" fill="#FFFFFF"/><ellipse cx="13" cy="-45" rx="7" ry="8" fill="#FFFFFF"/>
+<circle cx="-11" cy="-47" r="2.5" fill="#2563EB"/><circle cx="15" cy="-47" r="2.5" fill="#2563EB"/></g>
+<path d="M-8 -32Q0 -26 8 -32" stroke="#60A5FA" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="-24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/><circle cx="24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/>
+<rect x="-26" y="-92" width="52" height="10" rx="3" fill="#FFFFFF"/><rect x="-16" y="-104" width="32" height="14" rx="4" fill="#FFFFFF"/>
+</g></g></g>
+<text x="408" y="452" class="nm">Tech Lead</text>
+<g class="talk" style="animation-delay:7.2s"><g transform="translate(562 380)">
+<line x1="0" y1="-74" x2="0" y2="-90" stroke="#FFFFFF" stroke-width="4"/>
+<circle class="antb" cy="-94" r="6" fill="#2563EB"/>
+<rect x="-30" y="-6" width="60" height="42" rx="14" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="-12" y="4" width="24" height="10" rx="5" fill="#2563EB" opacity=".8"/>
+<rect x="-42" y="-76" width="84" height="66" rx="24" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="-32" y="-64" width="64" height="42" rx="16" fill="#DBEAFE"/>
+<g class="eye"><ellipse cx="-13" cy="-45" rx="7" ry="8" fill="#0B1630"/><ellipse cx="13" cy="-45" rx="7" ry="8" fill="#0B1630"/>
+<circle cx="-11" cy="-47" r="2.5" fill="#FFFFFF"/><circle cx="15" cy="-47" r="2.5" fill="#FFFFFF"/></g>
+<path d="M-8 -32Q0 -26 8 -32" stroke="#0B1630" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="-24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/><circle cx="24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/>
+
+</g></g>
+<text x="562" y="452" class="nm">Backend Dev</text>
+<g class="talk" style="animation-delay:14.4s"><g class="talk" style="animation-delay:9.6s"><g transform="translate(716 380)">
+<line x1="0" y1="-74" x2="0" y2="-90" stroke="#1D4ED8" stroke-width="4"/>
+<circle class="antb" cy="-94" r="6" fill="#93C5FD"/>
+<rect x="-30" y="-6" width="60" height="42" rx="14" fill="#1D4ED8" stroke="none" stroke-width="2"/>
+<rect x="-12" y="4" width="24" height="10" rx="5" fill="#93C5FD" opacity=".8"/>
+<rect x="-42" y="-76" width="84" height="66" rx="24" fill="#1D4ED8" stroke="none" stroke-width="2"/>
+<rect x="-32" y="-64" width="64" height="42" rx="16" fill="#05070D"/>
+<g class="eye"><ellipse cx="-13" cy="-45" rx="7" ry="8" fill="#FFFFFF"/><ellipse cx="13" cy="-45" rx="7" ry="8" fill="#FFFFFF"/>
+<circle cx="-11" cy="-47" r="2.5" fill="#2563EB"/><circle cx="15" cy="-47" r="2.5" fill="#2563EB"/></g>
+<path d="M-8 -32Q0 -26 8 -32" stroke="#60A5FA" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="-24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/><circle cx="24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/>
+<path d="M26 4l14 5v9c0 9-6 14-14 17-8-3-14-8-14-17V9z" fill="#FFFFFF"/><path d="M20 19l5 5 9-10" stroke="#1D4ED8" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g></g></g>
+<text x="716" y="452" class="nm">Security</text>
+<g class="talk" style="animation-delay:16.8s"><g transform="translate(870 380)">
+<line x1="0" y1="-74" x2="0" y2="-90" stroke="#2563EB" stroke-width="4"/>
+<circle class="antb" cy="-94" r="6" fill="#FFFFFF"/>
+<rect x="-30" y="-6" width="60" height="42" rx="14" fill="#2563EB" stroke="none" stroke-width="2"/>
+<rect x="-12" y="4" width="24" height="10" rx="5" fill="#FFFFFF" opacity=".8"/>
+<rect x="-42" y="-76" width="84" height="66" rx="24" fill="#2563EB" stroke="none" stroke-width="2"/>
+<rect x="-32" y="-64" width="64" height="42" rx="16" fill="#05070D"/>
+<g class="eye"><ellipse cx="-13" cy="-45" rx="7" ry="8" fill="#FFFFFF"/><ellipse cx="13" cy="-45" rx="7" ry="8" fill="#FFFFFF"/>
+<circle cx="-11" cy="-47" r="2.5" fill="#2563EB"/><circle cx="15" cy="-47" r="2.5" fill="#2563EB"/></g>
+<path d="M-8 -32Q0 -26 8 -32" stroke="#60A5FA" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="-24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/><circle cx="24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/>
+
+</g></g>
+<text x="870" y="452" class="nm">QA Engineer</text>
+<g class="talk" style="animation-delay:12.0s"><g transform="translate(1024 380)">
+<line x1="0" y1="-74" x2="0" y2="-90" stroke="#E2E8F0" stroke-width="4"/>
+<circle class="antb" cy="-94" r="6" fill="#1D4ED8"/>
+<rect x="-30" y="-6" width="60" height="42" rx="14" fill="#E2E8F0" stroke="none" stroke-width="2"/>
+<rect x="-12" y="4" width="24" height="10" rx="5" fill="#1D4ED8" opacity=".8"/>
+<rect x="-42" y="-76" width="84" height="66" rx="24" fill="#E2E8F0" stroke="none" stroke-width="2"/>
+<rect x="-32" y="-64" width="64" height="42" rx="16" fill="#DBEAFE"/>
+<g class="eye"><ellipse cx="-13" cy="-45" rx="7" ry="8" fill="#0B1630"/><ellipse cx="13" cy="-45" rx="7" ry="8" fill="#0B1630"/>
+<circle cx="-11" cy="-47" r="2.5" fill="#FFFFFF"/><circle cx="15" cy="-47" r="2.5" fill="#FFFFFF"/></g>
+<path d="M-8 -32Q0 -26 8 -32" stroke="#0B1630" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="-24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/><circle cx="24" cy="-34" r="4" fill="#60A5FA" opacity=".45"/>
+<path d="M24 8l16 16" stroke="#1D4ED8" stroke-width="6" stroke-linecap="round"/><circle cx="22" cy="6" r="7" fill="none" stroke="#1D4ED8" stroke-width="4"/>
+</g></g>
+<text x="1024" y="452" class="nm">Fixer</text>
+<g class="talk" style="animation-delay:21.6s"><g transform="translate(1178 380)">
+<rect x="-34" y="-8" width="68" height="44" rx="20" fill="#60A5FA"/>
+<circle cy="-40" r="34" fill="#FFFFFF"/>
+<path d="M-30 -52C-24 -78 24 -78 30 -52C18 -64 -18 -64 -30 -52Z" fill="#0B1630"/>
+<g class="eye"><circle cx="-12" cy="-40" r="5" fill="#0B1630"/><circle cx="12" cy="-40" r="5" fill="#0B1630"/></g>
+<path d="M-12 -24Q0 -14 12 -24" stroke="#0B1630" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="-22" cy="-28" r="5" fill="#93C5FD" opacity=".6"/><circle cx="22" cy="-28" r="5" fill="#93C5FD" opacity=".6"/>
+</g></g>
+<text x="1178" y="452" class="nm">You</text>
+<g class="say" style="animation-delay:0.0s">
+<rect x="40" y="128" width="352" height="44" rx="16" fill="#FFFFFF"/>
+<path d="M90 171L100 188L110 171Z" fill="#FFFFFF"/>
+<text x="216" y="156" class="bt" text-anchor="middle">New feature: Subscriptions. Spec, please?</text></g>
+<g class="fly" style="animation-delay:0.0s;--dx:154px"><g transform="translate(86 240)">
+<rect width="28" height="20" rx="4" fill="#60A5FA"/><path d="M2 3L14 12L26 3" stroke="#05070D" stroke-width="2" fill="none"/></g></g>
+<g class="say" style="animation-delay:2.4s">
+<rect x="82" y="128" width="344" height="44" rx="16" fill="#FFFFFF"/>
+<path d="M244 171L254 188L264 171Z" fill="#FFFFFF"/>
+<text x="254" y="156" class="bt" text-anchor="middle">Spec ready. Every criterion is testable.</text></g>
+<g class="fly" style="animation-delay:2.4s;--dx:154px"><g transform="translate(240 240)">
+<rect width="28" height="20" rx="4" fill="#60A5FA"/><path d="M2 3L14 12L26 3" stroke="#05070D" stroke-width="2" fill="none"/></g></g>
+<g class="say" style="animation-delay:4.8s">
+<rect x="274.5" y="128" width="267" height="44" rx="16" fill="#FFFFFF"/>
+<path d="M398 171L408 188L418 171Z" fill="#FFFFFF"/>
+<text x="408" y="156" class="bt" text-anchor="middle">Plan approved. Go, test first.</text></g>
+<g class="fly" style="animation-delay:4.8s;--dx:154px"><g transform="translate(394 240)">
+<rect width="28" height="20" rx="4" fill="#60A5FA"/><path d="M2 3L14 12L26 3" stroke="#05070D" stroke-width="2" fill="none"/></g></g>
+<g class="say" style="animation-delay:7.2s">
+<rect x="409" y="128" width="306" height="44" rx="16" fill="#FFFFFF"/>
+<path d="M552 171L562 188L572 171Z" fill="#FFFFFF"/>
+<text x="562" y="156" class="bt" text-anchor="middle">Built it. All unit tests are green.</text></g>
+<g class="fly" style="animation-delay:7.2s;--dx:154px"><g transform="translate(548 240)">
+<rect width="28" height="20" rx="4" fill="#60A5FA"/><path d="M2 3L14 12L26 3" stroke="#05070D" stroke-width="2" fill="none"/></g></g>
+<g class="say" style="animation-delay:9.6s">
+<rect x="517" y="128" width="398" height="44" rx="16" fill="#FFFFFF"/>
+<path d="M706 171L716 188L726 171Z" fill="#FFFFFF"/>
+<text x="716" y="156" class="bt" text-anchor="middle">Found one! Token "constructor" signs anyone in.</text></g>
+<g class="fly" style="animation-delay:9.6s;--dx:308px"><g transform="translate(702 240)">
+<rect width="28" height="20" rx="4" fill="#60A5FA"/><path d="M2 3L14 12L26 3" stroke="#05070D" stroke-width="2" fill="none"/></g></g>
+<g class="say" style="animation-delay:12.0s">
+<rect x="859.5" y="128" width="329" height="44" rx="16" fill="#FFFFFF"/>
+<path d="M1014 171L1024 188L1034 171Z" fill="#FFFFFF"/>
+<text x="1024" y="156" class="bt" text-anchor="middle">Fixed with Object.hasOwn, plus a test.</text></g>
+<g class="fly" style="animation-delay:12.0s;--dx:-308px"><g transform="translate(1010 240)">
+<rect width="28" height="20" rx="4" fill="#60A5FA"/><path d="M2 3L14 12L26 3" stroke="#05070D" stroke-width="2" fill="none"/></g></g>
+<g class="say" style="animation-delay:14.4s">
+<rect x="563" y="128" width="306" height="44" rx="16" fill="#FFFFFF"/>
+<path d="M706 171L716 188L726 171Z" fill="#FFFFFF"/>
+<text x="716" y="156" class="bt" text-anchor="middle">Re-checked. Security gate is green.</text></g>
+<g class="fly" style="animation-delay:14.4s;--dx:154px"><g transform="translate(702 240)">
+<rect width="28" height="20" rx="4" fill="#60A5FA"/><path d="M2 3L14 12L26 3" stroke="#05070D" stroke-width="2" fill="none"/></g></g>
+<g class="say" style="animation-delay:16.8s">
+<rect x="717" y="128" width="306" height="44" rx="16" fill="#FFFFFF"/>
+<path d="M860 171L870 188L880 171Z" fill="#FFFFFF"/>
+<text x="870" y="156" class="bt" text-anchor="middle">Every criterion has a passing test.</text></g>
+<g class="fly" style="animation-delay:16.8s;--dx:-462px"><g transform="translate(856 240)">
+<rect width="28" height="20" rx="4" fill="#60A5FA"/><path d="M2 3L14 12L26 3" stroke="#05070D" stroke-width="2" fill="none"/></g></g>
+<g class="say" style="animation-delay:19.2s">
+<rect x="236" y="128" width="344" height="44" rx="16" fill="#FFFFFF"/>
+<path d="M398 171L408 188L418 171Z" fill="#FFFFFF"/>
+<text x="408" y="156" class="bt" text-anchor="middle">Audit passed. The pull request is yours.</text></g>
+<g class="fly" style="animation-delay:19.2s;--dx:770px"><g transform="translate(394 240)">
+<rect width="28" height="20" rx="4" fill="#60A5FA"/><path d="M2 3L14 12L26 3" stroke="#05070D" stroke-width="2" fill="none"/></g></g>
+<g class="say last" style="animation-delay:21.6s">
+<rect x="1019" y="128" width="221" height="44" rx="16" fill="#FFFFFF"/>
+<path d="M1168 171L1178 188L1188 171Z" fill="#FFFFFF"/>
+<text x="1129.5" y="156" class="bt" text-anchor="middle">Merged. Nice work, team.</text></g>
+</svg>

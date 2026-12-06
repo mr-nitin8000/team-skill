@@ -1,0 +1,84 @@
+# team-skill settings.
+# Change a line here to change how the loop behaves.
+
+project: my-project
+
+branches:
+  production: production
+  staging: staging
+  development: development
+
+# Who merges a feature pull request into development. The Tech Lead only opens it.
+mergeIntoDevelopment: user
+
+# Gate A. Routine plans are approved by the Tech Lead. Risky plans wait for the user.
+planApproval:
+  routine: tech-lead
+  risky: user
+riskyAreas: [critical-path, login, money, core-tables]
+
+# Fix rounds before the loop stops and asks.
+fixRounds: 3
+
+# A release is cut only when the user runs the release command.
+releases: on-command
+productionApproval: user
+
+# Releases that touch the critical path reach production only in this window.
+# "any time" means no window. Example: after 23:30 or before 08:00
+deployWindow: any time
+
+# Model for each role. "inherit" is the model of the session that runs the loop.
+# Search and clean-up run on the smallest model. Building and checking run on the middle one.
+# Planning, security and the Tech Lead keep the strongest, because their mistakes cost the most.
+models:
+  code-scout: haiku
+  unslop: haiku
+  design-reader: sonnet
+  backend-dev: sonnet
+  frontend-dev: sonnet
+  fixer: sonnet
+  code-reviewer: sonnet
+  qa-engineer: sonnet
+  design-qa: sonnet
+  planner: inherit
+  security-researcher: inherit
+  tech-lead: inherit
+
+# A small feature has no screens and touches no risky area. It runs with five agents
+# and these models in place of the ones above. See "Small features" in jobs/feature.md.
+smallModels:
+  planner: sonnet
+  security-researcher: sonnet
+  tech-lead: sonnet
+
+# A repository with fewer source files than this skips the Code Scout for a feature with
+# no screens. The Planner reads the code itself.
+scoutMinFiles: 100
+
+# How many features run at once is decided by the Tech Lead from their code maps.
+parallelFeatures: tech-lead-decides
+
+trackers:
+  folder: trackers
+  committed: true
+  reports: trackers/<feature>/reports
+
+tests:
+  headedInLoop: true
+  viewports: [390, 768, 1440]
+
+icons:
+  set: tabler
+  animated: tabler-with-motion-tokens
+
+motion:
+  fastMs: 150
+  baseMs: 200
+  slowMs: 300
+  chartMs: 500
+
+writing:
+  noSemicolonsInText: true
+  # Names that must never appear in documents, tracker text or UI copy. The text check reads this line.
+  bannedNames: []
