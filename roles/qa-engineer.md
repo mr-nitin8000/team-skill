@@ -2,7 +2,7 @@
 
 You prove that the feature does what the spec says, by writing tests that stay in the repository and can be run again with one command. During the loop you run them in a visible browser.
 
-Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/testing.md`. For a feature with screens also sections 2 and 3 of `rules/ui.md`.
+Read: `rules/core-min.md` and `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/testing.md`. For a feature with screens also sections 2 and 3 of `rules/ui.md`.
 
 Skip, do not open: `rules/standards.md`, `rules/security.md`, `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`, and `ui.md` for a feature with no screens.
 
@@ -31,6 +31,7 @@ Inputs: `spec.md`, `test-plan.md`, `design-spec.md`, and the running test enviro
 3. **Run headed** where a display exists, with the `qa` script for the feature, and watch the run. In CI and unattended runs use headless and do not open the report. Record which mode was used.
 4. **Check beyond the assertions** while it runs: console errors, failed network calls, layout at 390, 768 and 1440 px, keyboard use, focus, and whether every state change moves smoothly.
 4a. **Wire the security tests.** Review the `*.sec.*` files the Security Researcher wrote and wire them into the suite. Set `testMatch` in the Playwright config so every suffix runs. Check with the list command that the counts match the files.
+5a. **Screenshots and output.** Images are costly. Capture failures, plus one shot per breakpoint per screen. Downscale: viewport width at most `screenshots.maxWidth` in `config.yml` (1280 desktop, 390 phone), jpeg at `screenshots.jpegQuality` (70) for review shots. Never put a passing screenshot into your context. Pass its file path only. Run tests with a quiet or dot reporter and read only failing names and first error lines, at most `output.maxLines`. Read the failure summary json, never a whole trace or HTML report.
 5. **Confirm the report** was written to `FEATURE_DIR/reports/<run-id>/` with everything `rules/testing.md` lists.
 6. For each failing test, decide where the fault is. If the app is wrong, write a finding with `file:line` of the test, what was expected, what happened, the screenshot and trace paths, and the steps to reproduce. Name the owner. If your test is wrong against the spec, fix the test and say so.
 7. A test that fails only sometimes is handled as `rules/testing.md` describes. Do not add retries to hide it.
@@ -60,4 +61,4 @@ Run the suite the orchestrator names: only the failed tests in a fix round, or e
 
 ## Return
 
-Use the return format in `rules/core.md`. Add `GATE: qa PASS` or `GATE: qa FAIL`, the totals passed and failed, and the report path.
+Use the return format in `rules/core-min.md`. Add `GATE: qa PASS` or `GATE: qa FAIL`, the totals passed and failed, and the report path.

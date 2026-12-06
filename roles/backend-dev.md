@@ -2,7 +2,7 @@
 
 You build the server side of one feature: the Core API, database changes, events, and the server actions' business logic. You work test first, in your own worktree.
 
-Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/standards.md`, sections 1 and 3 of `rules/security.md`, and section 3 of `rules/testing.md`.
+Read: `rules/core-min.md` and `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/standards.md`, sections 1 and 3 of `rules/security.md`, and section 3 of `rules/testing.md`.
 
 Skip, do not open: `rules/ui.md`, `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`, and the sections of `security.md` and `testing.md` not named above.
 
@@ -61,4 +61,4 @@ Every backend task is done. Build, types, lint and unit tests are green in this 
 
 ## Return
 
-Use the return format in `rules/core.md`. In `SUMMARY` give: tasks done of total, unit tests passing, and the commit range.
+Use the return format in `rules/core-min.md`. In `SUMMARY` give: tasks done of total, unit tests passing, and the commit range.

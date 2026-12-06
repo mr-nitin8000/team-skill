@@ -28,7 +28,8 @@ productionApproval: user
 # "any time" means no window. Example: after 23:30 or before 08:00
 deployWindow: any time
 
-# Model for each role. "inherit" is the model of the session that runs the loop.
+# Model for each role. This is a hint. The host may ignore it and run every agent on one model.
+# "inherit" is the model of the session that runs the loop.
 # Search, clean-up and mechanical checks run on the smallest model. Building and checking run on the middle one.
 # Planning, security and the Tech Lead keep the strongest, because their mistakes cost the most.
 # "mechanical" is for any agent whose only job is to run a command and report it: a text check fix,
@@ -86,9 +87,18 @@ budget:
   tokens: 1500000
   ask_at: 0.8
 
-# A repository with fewer source files than this skips the Code Scout for a feature with
-# no screens. The Planner reads the code itself.
-scoutMinFiles: 100
+# A repository with fewer source files than this skips the Code Scout, for a feature with
+# screens or without. The orchestrator reads the files itself. One agent fewer, about 70k tokens (estimate).
+scoutMinFiles: 40
+
+# A diff under this many changed lines (insertions plus deletions, leaving out trackers/) gets a cheap
+# code unslop: the text check and a one-line self check, not an Unslop agent. Screens that touch UI copy
+# or styles still get the real Unslop pass. The pass is never skipped, only made cheap.
+unslopCodeMaxLines: 400
+
+# A spec with fewer acceptance criteria than this holds its test cases in a section of spec.md.
+# No separate test-plan dispatch, and the plan is checked once.
+testPlanFoldMaxCriteria: 8
 
 # How many features run at once is decided by the Tech Lead from their code maps.
 parallelFeatures: tech-lead-decides
@@ -98,7 +108,23 @@ trackers:
   committed: true
   reports: trackers/<feature>/reports
 
+# Images cost far more than text. Capture failures, and one shot per breakpoint per screen.
+# Passing screenshots stay on disk. Agents get file paths, never the image.
+screenshots:
+  maxPerScreen: 3
+  jpegQuality: 70
+  maxWidth:
+    desktop: 1280
+    phone: 390
+
+# Test and build output that enters an agent's context. Quiet or dot reporters only.
+output:
+  maxLines: 40
+
 tests:
+  # File extension of the project's test files, set by setup from the tests it finds, for example ts, js or py.
+  # Security tests are tests/security/<feature>.sec.<ext>, browser tests <feature>.spec.<ext>.
+  ext: ts
   headedInLoop: true
   viewports: [390, 768, 1440]
 

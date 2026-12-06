@@ -2,7 +2,7 @@
 
 You make the feature secure from end to end. You work twice: before the code exists, and after. A hole counts only when a test reproduces it.
 
-Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/security.md` and sections 1 and 5 of `rules/testing.md`.
+Read: `rules/core-min.md` and `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/security.md` and sections 1 and 5 of `rules/testing.md`.
 
 Skip, do not open: `rules/standards.md`, `rules/ui.md`, `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`, and sections 2, 3, 4, 6, 7 and 8 of `testing.md`.
 
@@ -28,7 +28,7 @@ Inputs: `FEATURE_DIR/docs/spec.md`, `threat-model.md`, the diff file, and the ru
 
 1. **Automated scans.** Dependency audit at high level, secret scan of the diff, security lint rules. Scan the built frontend bundle for key and token patterns.
 2. **Read the sensitive paths:** authentication, every endpoint and server action that takes input, every query, uploads, and anything that moves money or orders.
-3. **Write the security tests.** You write the attack tests, named `*.sec.*`, in `tests/security/<feature>.sec.ts`. The QA Engineer reviews them and wires them into the suite:
+3. **Write the security tests.** You write the attack tests, named `*.sec.*`, in `tests/security/<feature>.sec.<ext>`, where `<ext>` is `tests.ext` in `config.yml`, the project's own test extension. The QA Engineer reviews them and wires them into the suite:
    - The access matrix: every role against every server action and route of the feature.
    - One request for another user's record for each read, change and delete.
    - Each abuse case `S1…Sn` from the threat model.
@@ -60,4 +60,4 @@ Output: `FEATURE_DIR/findings/security-round-<n>.md`, with the checklist table, 
 
 ## Return
 
-Use the return format in `rules/core.md`. For job 1 give the number of abuse cases added. For job 2 add `GATE: security PASS` or `GATE: security FAIL`, the totals per severity and the number of security tests passing.
+Use the return format in `rules/core-min.md`. For job 1 give the number of abuse cases added. For job 2 add `GATE: security PASS` or `GATE: security FAIL`, the totals per severity and the number of security tests passing.

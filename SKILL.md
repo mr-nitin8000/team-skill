@@ -93,6 +93,12 @@ A lean feature, a small change to one existing screen with no risky area, has no
 
 Tokens are recorded per agent in the tracker and compared with `budget` in `config.yml` after every phase. At `ask_at` of the budget the loop pauses and asks. Mechanical gates reuse a cached pass when nothing changed. Both are described in `jobs/feature.md` and `rules/core.md`.
 
+## Token tips
+
+- Cheap checks run first and fail fast. Reviews read diffs only. Fixers get one finding, not the spec.
+- Agent files are terse fragments. Tests use quiet reporters. Screenshots are failures and one per breakpoint, downscaled, passed by path.
+- Limits live in `config.yml`: `screenshots` and `output.maxLines`.
+
 ## Rules that hold in every job
 
 These protect the user's money, repository and trust, so they are not open to judgement.
@@ -116,7 +122,8 @@ Read a file when the step you are on needs it. Do not load them all at once.
 | `config.yml` | At the start of any job, as `CONFIG`. It holds the decisions that tune the loop |
 | `jobs/*.md` | Routed to by the table above |
 | `roles/*.md` | Handed to the subagent that plays the role. The orchestrator does not need to read them in full |
-| `rules/core.md` | At the start of any job. The short rules every agent follows |
+| `rules/core-min.md` | At the start of any job. Return format, terse format, stop rules. Small roles read only this |
+| `rules/core.md` | After `core-min.md`, by every role that does not read it by heading only |
 | `rules/handoffs.md` | Only when a handoff question comes up that `core.md` does not answer |
 | `rules/project.md` | At the start of any job, as `PROJECT_RULES`. The stack and the hard rules of this project |
 | `rules/branching.md` | Before creating a branch or worktree, and for releases and hotfixes |

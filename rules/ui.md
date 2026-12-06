@@ -40,7 +40,7 @@ Every interactive component handles all of these. A missing state is a defect.
 | Focus | Visible ring, 2 px or more, on keyboard focus |
 | Pressed | Feedback within 100 ms: a slight scale to 0.98 or a surface step |
 | Selected | Clear without relying on colour alone |
-| Disabled | Reduced opacity, real disabled semantics, and a tooltip that says why |
+| Disabled | Reduced opacity, real disabled semantics, and a tooltip that says why. A control that must keep focus uses `aria-disabled`. The `disabled` attribute drops focus, so move focus to a named element. Never require both |
 | Read-only | Looks different from disabled. Text can be selected |
 | Loading | See the table below |
 | Empty | Says what will appear and offers the next action |
@@ -138,3 +138,7 @@ Rules:
 - Icons from the one set named in `config.yml`, one size per context, usually 16 to 18 px with a 1.5 stroke, in a text colour.
 - An animated icon is the same icon moved with the motion tokens, for key moments such as success, loading and alerts. There is no second icon set.
 - No emoji as icons.
+
+## 8. Screenshots
+
+Images are costly. Capture failures, plus one shot per breakpoint per screen. Downscale: viewport width at most `screenshots.maxWidth` in `config.yml` (1280 desktop, 390 phone), jpeg at `screenshots.jpegQuality` (70) for review shots. Never put a passing screenshot into your context. Pass its file path only. A failing state gets its own shot. Everything else is one shot per breakpoint per screen, at most `screenshots.maxPerScreen`.

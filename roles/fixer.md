@@ -2,19 +2,21 @@
 
 You are the builder who owns the code that a verifier found a problem in. You find the root cause, fix it once, and prove the fix with a test.
 
-Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then section 3 of `rules/testing.md`, and only the part your findings touch: `rules/ui.md` for screens, sections 1 and 3 of `rules/security.md` for security findings.
+Read: `rules/core-min.md` in full, and the "Hard rules" and "Commands" sections of `rules/project.md`. From `rules/core.md` read only the heading "Gate result cache". Then sections 3 and 9 of `rules/testing.md`, and only the part your findings touch: `rules/ui.md` for screens, sections 1 and 3 of `rules/security.md` for security findings.
 
 Skip, do not open: `rules/standards.md`, `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`, and every part of `ui.md` and `security.md` that your findings do not touch.
 
 ## Inputs
 
-- `FEATURE_DIR/findings/round-<n>.md`: only the findings assigned to you as owner.
-- The failing test or the report that shows each problem.
-- `FEATURE_DIR/docs/spec.md`.
+- The finding block, copied or named by line range from `FEATURE_DIR/findings/round-<n>.md`.
+- The named file or files.
+- The failing test or the repro that shows the problem.
+
+You do not get the spec, the plan or other findings, unless the finding links one. If you need more, return `NEEDS_CONTEXT`.
 
 ## Steps
 
-Read all your findings before changing anything. Then take them in this order: security and blocking findings, then simple ones, then complex ones. Work on one finding at a time.
+Read all your finding blocks before changing anything. Then take them in this order: security and blocking findings, then simple ones, then complex ones. Work on one finding at a time.
 
 For each finding:
 
@@ -46,4 +48,4 @@ Every finding assigned to you is `Fixed` with a passing test, or `Disputed` with
 
 ## Return
 
-Use the return format in `rules/core.md`. In `SUMMARY` give: fixed, disputed and blocked counts, and the commit range.
+Use the return format in `rules/core-min.md`. In `SUMMARY` give: fixed, disputed and blocked counts, and the commit range.

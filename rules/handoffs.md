@@ -19,7 +19,7 @@ You do not have the orchestrator's conversation. If something you need is missin
 
 Return two things.
 
-1. A detail file written into `FEATURE_DIR`, at the path your role file names. Write it in full sentences. People read it.
+1. A detail file written into `FEATURE_DIR`, at the path your role file names. Agent-only files are terse fragments. Files a person reads are written in full sentences.
 2. A short return message to the orchestrator, 12 lines at most, in this shape:
 
 ```
@@ -50,14 +50,18 @@ The return message goes straight into the orchestrator's context, so keep it tig
 
 Switch back to full sentences when a fragment could be misread: security warnings, anything irreversible, and ordered steps.
 
-Detail files, tracker entries, reports, commit messages and pull request text are always written in full plain sentences. See `rules/writing.md`.
+## Terse internal format
+
+Files that only agents read are fragments, not prose: findings, plan check, re-check, handoffs, dispatch returns, threat model and test plan. No filler, no pleasantries. One line per finding: `path:line severity problem fix`. See "Terse internal format" in `rules/core.md`.
+
+Human-facing text is always full plain sentences: the feature report, pull request description, stop report, tracker text, audit report summary and commit messages. See `rules/writing.md`.
 
 ## Findings
 
 A verifier reports each finding on one line, then adds detail below it only when needed:
 
 ```
-<path>:<line>: <SEVERITY>: <problem>. <fix>.
+<path>:<line> <SEVERITY> <problem> <fix>
 ```
 
 Severity is one of `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`. `CRITICAL` and `HIGH` block the gate. Sort findings by file, then line. End with a count per severity. If there is nothing to report, write `No findings.`

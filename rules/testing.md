@@ -18,7 +18,7 @@ Read by the QA Engineer, both Dev agents, the Fixer, the Security Researcher and
 ```
 tests/
   e2e/<feature>.spec.ts        one file per feature, every test tagged @<feature>
-  security/<feature>.sec.ts    access matrix, other user's data, rate limits
+  security/<feature>.sec.<ext>   access matrix, other user's data, rate limits
   api/<feature>.api.ts         for features with no screen
   pages/                       page objects shared by all specs
   fixtures/                    login, seeded data, mocks of third-party systems
@@ -68,7 +68,7 @@ Pure business rules such as sizing, risk checks and date maths get table-style t
 
 An unattended run must not open the report. The `qa` script opens it, which blocks. Set the report's `open` option to `never`, or pass `--reporter=line` plus `html` with open set to `never`.
 
-Set `testMatch` in the Playwright config so every suffix runs: `*.spec.*`, `*.sec.*` and `*.api.*`. The default does not run `.sec.ts` or `.api.ts`. Check with `playwright test --list` that the counts match the files.
+Set `testMatch` in the Playwright config so every suffix runs: `*.spec.*`, `*.sec.*` and `*.api.*`. The default does not run `.sec.*` or `.api.*` files. `<ext>` is `tests.ext` in `config.yml`, the extension of the project's own tests. Check with `playwright test --list` that the counts match the files.
 
 Settings worth keeping in the Playwright config:
 
@@ -121,3 +121,9 @@ A test that sometimes fails is a bug in the test or the app. Repeat it ten times
 - Edit application code from the QA role
 
 A test changes only when the spec changes. If a test seems wrong, report it to the Tech Lead with the spec line it contradicts.
+
+## 9. Output and screenshots
+
+- Run tests with a quiet or dot reporter, for example `--reporter=dot` or `--reporter=line`. Only failing test names and the first error lines of each enter an agent's context, at most `output.maxLines` in `config.yml`. The full output goes to a file.
+- Read the json failure summary. Never read a Playwright trace or HTML report whole.
+- Images are costly. Capture failures, plus one shot per breakpoint per screen. Downscale: viewport width at most `screenshots.maxWidth` in `config.yml` (1280 desktop, 390 phone), jpeg at `screenshots.jpegQuality` (70) for review shots. Never put a passing screenshot into your context. Pass its file path only.

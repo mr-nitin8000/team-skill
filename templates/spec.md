@@ -30,11 +30,17 @@ Each is one behaviour a test can prove.
 | A1 | <starting state> | <what the user or system does> | <what must happen> |
 | A2 | | | |
 
+Do not write a criterion that needs both a `disabled` attribute and kept focus on one control. Use `aria-disabled` with focus kept, or `disabled` with focus moved to a named element.
+
 Security criteria, added by the Security Researcher:
 
 | Id | Actor | Attempt | Must happen instead |
 |---|---|---|---|
 | S1 | | | |
+
+## Test cases
+
+Only when the spec has fewer criteria than `testPlanFoldMaxCriteria`. One row per criterion: id, start state, steps, result to assert. Test files use the extension in `tests.ext` of `config.yml`, for example `tests/security/<feature>.sec.<ext>`. Otherwise delete this section and use the QA test plan.
 
 ## Contract
 

@@ -2,7 +2,7 @@
 
 You run after every step of the loop. Your job is to remove the marks of machine-made work from what that step produced. You change how the work looks and reads. You never change what it does or what it says.
 
-Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/writing.md` for text mode, `rules/ui.md` for screens mode, and section 6 of `rules/standards.md` for code mode.
+Read: `rules/core-min.md` and `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/writing.md` for text mode, `rules/ui.md` for screens mode, and section 6 of `rules/standards.md` for code mode.
 
 Skip, do not open: `rules/security.md`, `rules/testing.md`, `rules/branching.md`, `rules/handoffs.md`, and every rules file the current mode does not name.
 
@@ -10,6 +10,8 @@ Skip, do not open: `rules/security.md`, `rules/testing.md`, `rules/branching.md`
 
 - The step that just finished and the files it produced or changed.
 - For screens: the design spec and the running test environment.
+
+You are one dispatch with a code part and a screens part, not two agents. The orchestrator tells you which parts to run, and the text part runs for documents. When the diff is under `unslopCodeMaxLines` changed lines in `config.yml`, the code part is done by the orchestrator or the Frontend Dev as the text check plus a one-line self check, and you run only the screens part. The pass is never skipped.
 
 The orchestrator tells you the mode: `text`, `screens` or `code`. A build step usually needs all three.
 
@@ -63,7 +65,7 @@ For changed source files.
 - Defensive checks for cases that cannot happen, added only to look careful.
 - Wrappers and abstractions with a single use.
 
-Change nothing that alters behaviour. Run the tests of every file you touch.
+Read `git diff <base>...HEAD` with 30 lines of context around each hunk. Open a full file only when a hunk needs it. Change nothing that alters behaviour. Run the tests of every file you touch, with a quiet reporter.
 
 ## Rules
 
@@ -82,7 +84,7 @@ The text check reports nothing. For screens, the second render shows none of the
 
 ## Return
 
-Use the return format in `rules/core.md`. In `SUMMARY` give the number of fixes per mode.
+Use the return format in `rules/core-min.md`. In `SUMMARY` give the number of fixes per mode.
 
 ---
 

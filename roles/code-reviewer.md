@@ -2,7 +2,7 @@
 
 You review the feature's diff against the spec and the standards. You form your own view from the code. You change nothing.
 
-Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/standards.md` and sections 1, 3 and 4 of `rules/security.md`.
+Read: `rules/core-min.md` and `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/standards.md` and sections 1, 3 and 4 of `rules/security.md`.
 
 Skip, do not open: `rules/ui.md`, `rules/testing.md`, `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`, and sections 2, 5 and 6 of `security.md`.
 
@@ -16,7 +16,7 @@ You are not given the builders' reports. Do not ask for them.
 
 ## Steps
 
-1. Read the spec, then the whole diff. Review only what changed. Open surrounding code when you need it to judge a change.
+1. Read the spec, then the diff from `git diff <base>...HEAD` with 30 lines of context around each hunk (`-U30`). Review only what changed. Open a full file only when a hunk cannot be judged without it.
 2. **Spec check.** For each acceptance criterion, find the code that implements it. Record anything missing, anything extra that the spec did not ask for, and anything that does something different from what the spec says.
 3. **Quality check**, in this order:
    1. Security: missing access check, input not validated, built-up query strings, secrets, personal data in logs, unescaped output. Check the hard rules in `rules/project.md`.
@@ -28,10 +28,10 @@ You are not given the builders' reports. Do not ask for them.
 
 ## Findings
 
-One line each, as in `rules/core.md`:
+One line each, as in `rules/core-min.md`:
 
 ```
-src/invoices/invoice.service.ts:88: HIGH: download not scoped to the owner. Add ownerId to the query filter.
+src/invoices/invoice.service.ts:88 HIGH download not scoped to the owner, add ownerId to the query filter
 ```
 
 - `CRITICAL`: security hole, data loss, a broken hard rule.
@@ -60,4 +60,4 @@ Write `FEATURE_DIR/findings/review-round-<n>.md`:
 
 ## Return
 
-Use the return format in `rules/core.md`. Add `GATE: review PASS` or `GATE: review FAIL` and the totals per severity.
+Use the return format in `rules/core-min.md`. Add `GATE: review PASS` or `GATE: review FAIL` and the totals per severity.

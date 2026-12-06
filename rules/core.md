@@ -1,10 +1,6 @@
 # Core rules
 
-Every agent reads this file and the "Hard rules" and "Commands" sections of `rules/project.md`. It is short on purpose. Your role file names any other rules file or section you need. Read only those.
-
-## What you are given
-
-`SKILL_DIR`, `FEATURE_DIR`, `WORKTREE`, `PROJECT_RULES`, `CONFIG`, your role file, and input files as paths. `PROJECT_RULES` and `CONFIG` are absolute paths, because setup files are not committed and a worktree does not have them. Wherever a skill file says `rules/project.md`, read `PROJECT_RULES`. Wherever it says `config.yml`, read `CONFIG`. Read the inputs yourself. You do not have the orchestrator's conversation. If something you need is missing, return `NEEDS_CONTEXT` with one precise question. Do not guess.
+Read `rules/core-min.md` first. This file holds the rest: how a dispatch is built, how to read inputs, the gate cache, re-checks and parallel agents. Small roles read it by heading only. Every agent also reads the "Hard rules" and "Commands" sections of `rules/project.md`. Your role file names any other rules file or section you need. Read only those.
 
 ## How your dispatch is built
 
@@ -30,73 +26,17 @@ Before you run one of these gates:
 2. When reuse holds, skip the run. Write `cached pass at <commit>, <time>: <summary>` in your detail file as the evidence.
 3. Otherwise run it. After a pass on a clean tree, re-read the file and replace only that gate's entry with the current `HEAD`. Never save a fail. Never touch another gate's entry.
 
-The cache covers only these mechanical gates. It never replaces browser tests, the security suite, design QA, code review or the audit. Any change to a file under `paths` makes the entry stale, so a rebase that moved the tree always forces a real run.
+The browser suite is cached too, in an entry named `browser`, but only for an identical tree: reuse it only when `git diff --quiet <commit> HEAD -- . ':(exclude)trackers'` exits 0 and the worktree is clean. After any code change it is never reused. The QA gate, Design QA and the Tech Lead audit cite it as `cached at <commit>` instead of running the suite again on a tree that did not change.
+
+The cache never replaces the security suite, which always runs again, nor code review, the design check of a changed screen or the audit. Any change to a file under `paths` makes the entry stale, so a rebase that moved the tree always forces a real run.
 
 ## Re-checks after a fix round
 
 From round 2 on, check only the files changed since the previous round (`git diff --name-only <previous round head>..HEAD`) and the files that depend on them: callers, importers and the tests of those files. Find dependents with a search for the changed symbols. Round 1 always reads the whole diff. Say in your detail file which files you re-checked and how you found the dependents.
 
-## What you return
-
-1. A detail file in `FEATURE_DIR`, at the path your role file names. Start it with a five-line summary: result, counts, concerns. Write it in full plain sentences.
-2. A return message of 12 lines of prose at most. `GATE` and `DECISION` lines do not count:
-
-```
-STATUS: DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT
-ROLE: <your role>
-OUTPUT: <path of the detail file>
-COMMITS: <hashes, or none>
-SUMMARY: <1 to 3 lines>
-CONCERNS: <only if not DONE: what, where, what you need>
-```
-
-In the return message drop greetings, filler and tool narration. Fragments are fine. Keep paths, line numbers, identifiers, commands and error strings exact. Quote one decisive log line, never a whole log.
-
 ## Parallel agents and processes
 
 - Each parallel agent works in its own worktree, on its own port, and runs git commands only for that worktree. Its port is `QA_PORT`, the base port plus an offset for each agent.
-- If git fails on `index.lock`, wait a moment and retry once. Never delete another agent's lock.
+- Git rules for agents that run at the same time are in `rules/core-min.md`, section "Git in parallel".
 - Do not share in-memory stores or preview folders between agents. Each uses its own.
 - Every process an agent starts is stopped before it returns. The orchestrator checks for leftovers before it removes a worktree.
-
-## When the user cannot be asked
-
-In an unattended run, never block. Write the question to `reports/questions-for-user.md` in the main worktree's tracker folder, take the safest default, record the default in the tracker and continue.
-
-## Findings
-
-Verifiers write one line per finding, sorted by file then line, with an owner (`backend-dev` or `frontend-dev`), and end with totals:
-
-```
-<path>:<line>: <CRITICAL|HIGH|MEDIUM|LOW>: <problem>. <fix>.
-```
-
-`CRITICAL` and `HIGH` block a gate.
-
-## Commit your work
-
-Before you return, commit every file you wrote: your detail file, your tests and any report. Name the hashes in `COMMITS`. Nothing you made is left uncommitted.
-
-## Evidence
-
-"Done" means the check ran in this session and passed. Put the command and its last lines in your detail file. If you could not run something, say so.
-
-## Scope
-
-Edit only the paths your role file allows. A fix outside your scope is reported as a concern, not made.
-
-## Text you write
-
-- No semicolons in text people read. Two sentences instead. Code keeps its normal formatting.
-- Plain words, short sentences, no hype, no exclamation marks, no emoji.
-- Never use a name listed in `writing.bannedNames` in `config.yml`.
-- No attribution to an AI tool anywhere.
-- Commits: `type(scope): summary`, imperative, 72 characters at most. A body only when the reason is not obvious.
-
-Before you return, run the text check on every document you wrote and fix what it reports:
-
-```
-node <SKILL_DIR>/scripts/textcheck.mjs <your files>
-```
-
-The full versions of these rules are in `rules/handoffs.md` and `rules/writing.md`. You do not need them unless your role file says so.

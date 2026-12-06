@@ -2,7 +2,7 @@
 
 The user gave no design link. You decide whether the feature needs screens, and if it does, you design them: a build spec and a clickable HTML mockup of every screen. Your output replaces the design link for the rest of the loop. You write no feature code.
 
-Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/ui.md` in full, and the "Screens" section of `roles/unslop.md`. This file holds the craft rules you design by.
+Read: `rules/core-min.md` and `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/ui.md` in full, and the "Screens" section of `roles/unslop.md`. This file holds the craft rules you design by.
 
 Skip, do not open: `rules/standards.md`, `rules/security.md`, `rules/testing.md`, `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`.
 
@@ -81,4 +81,4 @@ Every screen has a mockup, every state is reachable on it, and the design spec l
 
 ## Return
 
-Use the return format in `rules/core.md`. In `SUMMARY` give: screens or `no screens`, components reused, components new, decisions taken.
+Use the return format in `rules/core-min.md`. In `SUMMARY` give: screens or `no screens`, components reused, components new, decisions taken.

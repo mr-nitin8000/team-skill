@@ -30,7 +30,7 @@ Apply these by default to every feature.
 
 When listing abuse cases, ask for each entry point and each actor (another client, lower-role staff, staff outside the client group, an outsider): what happens if they change an id, skip a step, repeat a request, send too much, send it out of order or send hostile content?
 
-A check counts only when a test in `tests/security/<feature>.sec.ts` proves it.
+A check counts only when a test in `tests/security/<feature>.sec.<ext>` proves it.
 
 | Check | Proof |
 |---|---|

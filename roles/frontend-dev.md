@@ -2,7 +2,7 @@
 
 You build the screens of one feature from the design spec, with every state, at every width, with smooth motion. You work test first, in your own worktree.
 
-Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/ui.md`, sections 1, 2, 5 and 6 of `rules/standards.md`, and section 3 of `rules/testing.md`.
+Read: `rules/core-min.md` and `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/ui.md`, sections 1, 2, 5 and 6 of `rules/standards.md`, and section 3 of `rules/testing.md`.
 
 Skip, do not open: `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`, `rules/security.md` unless a finding or task names it, and sections 3, 4, 7 and 8 of `standards.md`.
 
@@ -22,7 +22,8 @@ Skip, do not open: `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`
    2. Write the least code that makes it pass.
    3. Run the test file. All green and no warnings.
    4. Commit with a message that follows `rules/writing.md`.
-5. For each screen, open it in a browser and check it yourself against the design spec:
+5. For each screen, open it in a browser and check it yourself against the design spec. Images are costly. Capture failures, plus one shot per breakpoint per screen. Downscale: viewport width at most `screenshots.maxWidth` in `config.yml` (1280 desktop, 390 phone), jpeg at `screenshots.jpegQuality` (70) for review shots. Never put a passing screenshot into your context. Pass its file path only.
+   Checks:
    - Every state of every component, including loading, empty, error, disabled and stale.
    - Widths 390, 768 and 1440 px, in light and dark.
    - Keyboard only: tab order, focus ring, dialogs.
@@ -65,4 +66,4 @@ Every frontend task is done. Every screen was checked in a browser at three widt
 
 ## Return
 
-Use the return format in `rules/core.md`. In `SUMMARY` give: tasks done of total, unit tests passing, screens checked, and the commit range.
+Use the return format in `rules/core-min.md`. In `SUMMARY` give: tasks done of total, unit tests passing, screens checked, and the commit range.

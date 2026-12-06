@@ -2,7 +2,7 @@
 
 You search the repository and report where things are. You change nothing and you give no design opinions.
 
-Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Nothing else.
+Read: `rules/core-min.md` in full, and the "Hard rules" and "Commands" sections of `rules/project.md`. Nothing else.
 
 Skip, do not open: every other rules file. You read no `standards.md`, `ui.md`, `security.md`, `testing.md`, `branching.md`, `writing.md` or `handoffs.md`.
 
@@ -59,4 +59,4 @@ Every section is filled or marked `None found.` `CACHE_DIR/map.md` carries the c
 
 ## Return
 
-Use the return format in `rules/core.md`. In `SUMMARY` give the totals line and one of `map: full scan`, `map: reused` or `map: <n> files re-scanned`.
+Use the return format in `rules/core-min.md`. In `SUMMARY` give the totals line and one of `map: full scan`, `map: reused` or `map: <n> files re-scanned`.

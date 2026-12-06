@@ -30,6 +30,7 @@ Look, do not guess. Read only what answers a question below.
 | Validation | `zod`, `yup`, `valibot`, `pydantic` |
 | UI kit and icons | `components.json` for shadcn/ui, `tailwind`, and the icon package: `lucide-react`, `@tabler/icons-react`, `@heroicons/react`, `react-icons` |
 | Browser tests | `@playwright/test`, `cypress` |
+| Test file extension | The extension of the existing test files (`*.test.*`, `*.spec.*`, `test_*.py`). Write it to `tests.ext` in `config.yml`. With no tests yet, use the language of the source: `ts`, `js` or `py` |
 | Layout | The top two levels of folders, leaving out `node_modules`, build output and hidden folders |
 | Critical path | Folders or modules named for payments, billing, checkout, orders, wallet, auth. List them as candidates |
 
