@@ -171,6 +171,8 @@ svg.i.sm { width: 16px; height: 16px; }
 .top { position: sticky; top: 0; z-index: 10; background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); transition: background-color var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out); }
 .top .wrap { display: flex; align-items: center; gap: var(--s5); height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: var(--s3); text-decoration: none; font-weight: 600; font-size: 18px; letter-spacing: -0.01em; border-radius: var(--r-ctl); }
+.ver { font: 500 13px var(--font-mono); color: var(--text-3); text-decoration: none; padding: 2px var(--s2); border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--line); margin-left: calc(-1 * var(--s2)); }
+.ver:hover { color: var(--text); }
 .brand img { width: 32px; height: 32px; display: block; border-radius: 7px; }
 [data-theme="dark"] .brand img { box-shadow: 0 0 0 1px var(--line-strong); }
 .nav { display: none; gap: var(--s5); margin-left: auto; font-size: var(--fs-small); }
@@ -193,8 +195,7 @@ h1 em { font-style: normal; }
 .lede { font-size: 18px; color: var(--text-2); max-width: 34em; margin: 0 0 var(--s6); }
 @media (min-width: 768px) { .lede { font-size: var(--fs-lede); } }
 .install { border: 1px solid var(--line); border-radius: var(--r-box); background: var(--surface); max-width: 560px; transition: background-color var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out); }
-.tabs { display: flex; gap: var(--s1); padding: var(--s1); overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
-.tabs::-webkit-scrollbar { display: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: var(--s1); padding: var(--s1); border-bottom: 1px solid var(--line); }
 .tab { flex: none; display: inline-flex; align-items: center; gap: var(--s2); height: 36px; padding: 0 var(--s3); border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--text-3); font: 500 14px var(--font-sans); cursor: pointer; transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out); }
 @media (max-width: 899px) { .tab { height: 44px; } }
 .tab svg { width: 16px; height: 16px; fill: currentColor; }
@@ -440,6 +441,7 @@ footer a:hover { color: var(--text); text-decoration: underline; text-underline-
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="team-skill, back to top"><img src="logo.svg" alt="" width="32" height="32"><span>team-skill</span></a>
+    <a class="ver" href="https://www.npmjs.com/package/team-skill" aria-label="Latest version v1.3.0 on npm">v1.3.0</a>
     <nav class="nav" aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#team">The team</a>
@@ -673,7 +675,7 @@ POST /notes   Authorization: <span class="bad">constructor</span>
 <footer>
   <div class="wrap">
     <a class="brand" href="#"><img src="logo.svg" alt="" width="24" height="24"><span>team-skill</span></a>
-    <span>Created by Mr. Nitin, <a href="https://github.com/mr-nitin8000">@mr-nitin8000</a>. MIT licence.</span>
+    <span>Version 1.3.0. Created by Mr. Nitin, <a href="https://github.com/mr-nitin8000">@mr-nitin8000</a>. MIT licence.</span>
     <nav aria-label="Elsewhere"><a href="https://github.com/mr-nitin8000/team-skill">GitHub</a><a href="https://www.npmjs.com/package/team-skill">npm</a><a href="https://github.com/mr-nitin8000/team-skill/blob/team-skill/CREDITS.md">Credits</a></nav>
   </div>
 </footer>
