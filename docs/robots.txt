@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mr-nitin8000.github.io/team-skill/sitemap.xml

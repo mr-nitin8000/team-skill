@@ -1,6 +1,6 @@
 {
   "name": "team-skill",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "An Agent Skill for Claude Code, Cursor, Codex, Antigravity, Gemini CLI, Copilot and more: a team of AI agents that designs, builds, attacks and proves every feature, then opens a pull request for you to merge.",
   "type": "module",
   "bin": {
@@ -39,7 +39,7 @@
   ],
   "author": "Mr. Nitin (https://github.com/mr-nitin8000)",
   "license": "MIT",
-  "homepage": "https://github.com/mr-nitin8000/team-skill#readme",
+  "homepage": "https://mr-nitin8000.github.io/team-skill/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mr-nitin8000/team-skill.git"

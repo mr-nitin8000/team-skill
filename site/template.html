@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>team-skill: an AI dev team for Claude Code, Cursor, Codex and more</title>
+<meta name="description" content="Say what to build. 13 AI agents design it, write it test first, attack it, test it in a real browser and open a pull request. You press merge. Free and open source for Claude Code, Cursor, Codex, Antigravity, Gemini CLI and Copilot.">
+<link rel="canonical" href="https://mr-nitin8000.github.io/team-skill/">
+<meta name="theme-color" content="#05070D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="author" content="Mr. Nitin">
+<meta name="keywords" content="agent skill, Claude Code skill, Cursor skill, Codex skill, AI code review, AI security testing, multi-agent development, autonomous coding agent, pull request automation, SKILL.md">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mr-nitin8000.github.io/team-skill/">
+<meta property="og:title" content="team-skill: a whole dev team in one command">
+<meta property="og:description" content="13 AI agents design, build, attack and test every feature, then open a pull request for you to merge. Works with Claude Code, Cursor, Codex and more.">
+<meta property="og:image" content="https://mr-nitin8000.github.io/team-skill/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="team-skill: a whole dev team in one command">
+<meta name="twitter:description" content="13 AI agents design, build, attack and test every feature, then open a pull request for you to merge.">
+<meta name="twitter:image" content="https://mr-nitin8000.github.io/team-skill/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "team-skill",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "description": "An Agent Skill that runs a team of 13 AI agents to design, build, attack, test and open a pull request for every feature. Works with Claude Code, Cursor, OpenAI Codex, Google Antigravity, Gemini CLI, GitHub Copilot and other agents.",
+  "url": "https://mr-nitin8000.github.io/team-skill/",
+  "downloadUrl": "https://www.npmjs.com/package/team-skill",
+  "codeRepository": "https://github.com/mr-nitin8000/team-skill",
+  "license": "https://opensource.org/licenses/MIT",
+  "softwareVersion": "__VERSION__",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Mr. Nitin", "url": "https://github.com/mr-nitin8000" }
+}
+</script>
+<script type="application/ld+json">__FAQ_JSONLD__</script>
+<script>
+  // Set the theme before paint so the page never flashes the wrong one.
+  (function () {
+    var saved = localStorage.getItem('theme');
+    var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
+<style>
+:root {
+  --ink: #05070D;
+  --paper: #FFFFFF;
+  --blue: #2563EB;
+  --blue-soft: #DBEAFE;
+  --sky: #93C5FD;
+  --pass: #16A34A;
+  --fail: #DC2626;
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --muted: #475569;
+  --line: #E2E8F0;
+  --panel: #F8FAFC;
+  --code-bg: #05070D;
+  --code-fg: #E2E8F0;
+  --display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+  --fast: 150ms; --base: 220ms; --slow: 320ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+[data-theme="dark"] {
+  --bg: var(--ink);
+  --fg: #F1F5F9;
+  --muted: #94A3B8;
+  --line: #1E293B;
+  --panel: #0B1020;
+  --blue-soft: #172554;
+  --code-bg: #0B1020;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 18px/1.6 var(--display);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--base) var(--ease), color var(--base) var(--ease);
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1160px, 100% - 2 * var(--s5)); margin: 0 auto; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: var(--s4); top: var(--s4); background: var(--blue); color: #fff; padding: var(--s2) var(--s4); z-index: 10; }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: var(--s5); height: 64px; }
+.brand { display: flex; align-items: center; gap: var(--s2); font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: -0.02em; }
+.brand svg { width: 28px; height: 28px; }
+.nav { display: flex; gap: var(--s5); margin-left: auto; font-size: 16px; }
+.nav a { text-decoration: none; color: var(--muted); transition: color var(--fast); }
+.nav a:hover { color: var(--fg); }
+.icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; transition: border-color var(--fast); }
+.icon-btn:hover { border-color: var(--blue); }
+.icon-btn svg { width: 20px; height: 20px; }
+.gh { display: inline-flex; align-items: center; gap: var(--s2); height: 40px; padding: 0 var(--s4); border-radius: 10px; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 600; font-size: 15px; }
+.gh svg { width: 18px; height: 18px; }
+@media (max-width: 820px) { .nav { display: none; } .top .wrap > .icon-btn { margin-left: auto; } }
+@media (max-width: 520px) { .gh span { display: none; } .gh { padding: 0 11px; } .gates { grid-template-columns: repeat(2, 1fr); } .feed { height: 380px; } .row { grid-template-columns: 92px 1fr 64px; } h1 { font-size: 42px; } .lede { font-size: 18px; } }
+.room-title { min-width: 0; overflow-wrap: anywhere; }
+
+/* Hero */
+.hero { padding: var(--s8) 0 var(--s9); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s7); align-items: start; }
+@media (max-width: 980px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
+.hero .wrap > * { min-width: 0; }
+h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: .98; letter-spacing: -0.045em; font-weight: 800; margin: 0 0 var(--s5); font-variation-settings: 'wdth' 85; }
+h1 .merge { display: inline-block; padding: 0 .18em; border-radius: .18em; background: var(--blue); color: #fff; transform: rotate(-1.5deg); }
+.lede { font-size: 21px; color: var(--muted); max-width: 34em; margin: 0 0 var(--s6); }
+
+/* Install box */
+.install { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; max-width: 560px; }
+.tabs { display: flex; gap: var(--s1); padding: var(--s2); overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; border: 0; background: transparent; color: var(--muted); font: 600 14px var(--display); padding: var(--s2) var(--s3); border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background var(--fast), color var(--fast); }
+.tab svg { width: 15px; height: 15px; }
+.tab[aria-selected="true"] { background: var(--bg); color: var(--fg); box-shadow: 0 0 0 1px var(--line); }
+.cmd { display: flex; align-items: center; gap: var(--s3); padding: var(--s4) var(--s4) var(--s4) var(--s5); }
+.cmd code { flex: 1; min-width: 0; font: 600 16px var(--mono); white-space: nowrap; overflow-x: auto; }
+.cmd code::before { content: '$ '; color: var(--blue); }
+.copy { flex: none; border: 0; background: var(--blue); color: #fff; font: 700 15px var(--display); height: 40px; padding: 0 var(--s4); border-radius: 10px; cursor: pointer; min-width: 84px; transition: transform var(--fast) var(--ease); }
+.copy:active { transform: scale(.96); }
+.then { font-size: 15px; color: var(--muted); padding: 0 var(--s5) var(--s4); margin: 0; }
+.then code { font: 600 14px var(--mono); color: var(--fg); overflow-wrap: anywhere; }
+.facts { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s5) 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--muted); }
+.facts li { display: flex; align-items: center; gap: var(--s2); }
+.facts svg { width: 18px; height: 18px; color: var(--blue); }
+
+/* The live pull request room */
+.room { border: 1px solid var(--line); border-radius: 20px; background: var(--panel); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(37, 99, 235, .35); }
+.room-head { display: flex; align-items: center; gap: var(--s3); padding: var(--s4) var(--s5); border-bottom: 1px solid var(--line); }
+.pr-state { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #fff; background: var(--blue); padding: 4px 10px; border-radius: 999px; }
+.pr-state svg { width: 14px; height: 14px; }
+.room-title { font-weight: 700; font-size: 16px; line-height: 1.3; }
+.room-title small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.ask { padding: var(--s4) var(--s5); border-bottom: 1px solid var(--line); display: flex; gap: var(--s3); align-items: center; }
+.ask .you { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--fg); color: var(--bg); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.ask code { font: 600 15px var(--mono); color: var(--blue); overflow-wrap: anywhere; }
+.feed { list-style: none; margin: 0; padding: var(--s3) var(--s5); height: 340px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s3); mask-image: linear-gradient(to bottom, transparent, #000 22%); }
+.msg { display: grid; grid-template-columns: 32px 1fr; gap: var(--s3); align-items: start; animation: in var(--slow) var(--ease) both; }
+.msg .av { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #fff; background: var(--blue); }
+.msg.check .av { background: var(--ink); box-shadow: inset 0 0 0 1.5px var(--sky); }
+[data-theme="dark"] .msg.check .av { background: #1E293B; }
+.msg.lead .av { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--blue); }
+.msg .who { font-weight: 700; font-size: 14px; }
+.msg .who span { font-weight: 400; color: var(--muted); }
+.msg p { margin: 2px 0 0; font-size: 15px; line-height: 1.45; }
+.msg p code { font: 600 13px var(--mono); background: var(--blue-soft); padding: 1px 5px; border-radius: 4px; }
+.msg.finding p { color: var(--fail); }
+@keyframes in { from { opacity: 0; transform: translateY(10px); } }
+.gates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
+.gate { background: var(--panel); padding: var(--s3) var(--s4); font-size: 13px; display: flex; align-items: center; gap: var(--s2); color: var(--muted); }
+.gate i { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); transition: background var(--base), border-color var(--base); position: relative; }
+.gate.run i { border-color: var(--blue); border-top-color: transparent; animation: spin .8s linear infinite; }
+.gate.ok { color: var(--fg); }
+.gate.ok i { background: var(--pass); border-color: var(--pass); }
+.gate.ok i::after { content: ''; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.gate.bad { color: var(--fail); }
+.gate.bad i { background: var(--fail); border-color: var(--fail); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.room-foot { display: flex; align-items: center; gap: var(--s3); padding: var(--s4) var(--s5); border-top: 1px solid var(--line); }
+.room-foot .status { flex: 1; font-size: 14px; color: var(--muted); }
+.merge-btn { border: 0; height: 40px; padding: 0 var(--s5); border-radius: 10px; font: 700 15px var(--display); background: var(--line); color: var(--muted); cursor: not-allowed; transition: background var(--slow), color var(--slow), transform var(--slow) var(--ease); }
+.merge-btn.ready { background: var(--pass); color: #fff; cursor: pointer; animation: nudge 2.4s var(--ease) 1; }
+.merge-btn.merged { background: #7C3AED; }
+@keyframes nudge { 0%, 100% { transform: none; } 20% { transform: scale(1.06); } 40% { transform: none; } }
+.replay { border: 0; background: none; color: var(--muted); font: 600 14px var(--display); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Sections */
+section { padding: var(--s9) 0; border-top: 1px solid var(--line); }
+h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 var(--s4); max-width: 18em; font-variation-settings: 'wdth' 88; }
+.sub { color: var(--muted); font-size: 20px; max-width: 38em; margin: 0 0 var(--s7); }
+
+/* Steps: a real sequence, so numbers carry meaning */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6) var(--s5); counter-reset: step; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+.steps li { counter-increment: step; padding-top: var(--s4); border-top: 3px solid var(--fg); }
+.steps li::before { content: counter(step); font: 800 44px/1 var(--display); color: var(--blue); display: block; margin-bottom: var(--s3); }
+.steps h3 { margin: 0 0 var(--s2); font-size: 22px; letter-spacing: -0.01em; }
+.steps p { margin: 0; color: var(--muted); font-size: 17px; }
+.steps .who { display: block; margin-top: var(--s3); font-size: 14px; color: var(--fg); font-weight: 600; }
+
+/* Team roster */
+.roster { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s5); }
+@media (max-width: 860px) { .roster { grid-template-columns: 1fr; } }
+.crew h3 { font-size: 20px; margin: 0 0 var(--s1); }
+.crew > p { margin: 0 0 var(--s4); color: var(--muted); font-size: 16px; }
+.crew ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.crew li { padding: var(--s3) 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 36px 1fr; gap: var(--s3); align-items: start; font-size: 16px; }
+.crew li b { display: block; }
+.crew li span { color: var(--muted); font-size: 15px; }
+.badge { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff; background: var(--blue); }
+.crew.check .badge { background: var(--ink); box-shadow: inset 0 0 0 1.5px var(--sky); }
+[data-theme="dark"] .crew.check .badge { background: #1E293B; }
+.crew.lead .badge { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--blue); }
+.wall { margin: var(--s7) 0 0; padding: var(--s5) var(--s6); border-left: 4px solid var(--blue); background: var(--panel); font-size: 20px; max-width: 46em; }
+
+/* Proof */
+.proof { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s7); align-items: start; }
+@media (max-width: 920px) { .proof { grid-template-columns: 1fr; } }
+.bars { display: grid; gap: var(--s5); }
+.bar h3 { font-size: 17px; margin: 0 0 var(--s2); display: flex; justify-content: space-between; gap: var(--s3); }
+.bar h3 span { color: var(--muted); font-weight: 400; }
+.track { display: grid; gap: 6px; }
+.row { display: grid; grid-template-columns: 112px 1fr 76px; align-items: center; gap: var(--s3); font-size: 14px; }
+.row .lbl { color: var(--muted); }
+.row .fill { height: 14px; border-radius: 4px; background: var(--line); transform-origin: left; }
+.row.skill .fill { background: var(--blue); }
+.row .val { font: 600 14px var(--mono); text-align: right; }
+.reveal .fill { transform: scaleX(0); transition: transform 900ms var(--ease); }
+.reveal.seen .fill { transform: scaleX(1); }
+.bug { background: var(--code-bg); color: var(--code-fg); border-radius: 18px; padding: var(--s5); font: 400 14px/1.7 var(--mono); overflow-x: auto; }
+.bug .c { color: #64748B; }
+.bug .k { color: var(--sky); }
+.bug .bad { color: #FCA5A5; }
+.bug .good { color: #86EFAC; }
+.bug-cap { font-size: 16px; color: var(--muted); margin: var(--s4) 0 0; }
+.honest { margin: var(--s7) 0 0; font-size: 17px; color: var(--muted); max-width: 46em; }
+.honest b { color: var(--fg); }
+
+/* Designer */
+.design { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s7); align-items: center; }
+@media (max-width: 920px) { .design { grid-template-columns: 1fr; } }
+.direction { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s3); }
+.direction li { display: grid; grid-template-columns: 96px 1fr; gap: var(--s3); font-size: 16px; padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.direction b { color: var(--blue); }
+.mock { border-radius: 18px; border: 1px solid var(--line); overflow: hidden; --m-bg: #fff; --m-fg: #0F172A; --m-mut: #64748B; --m-line: #E2E8F0; --m-chip: #EFF6FF; background: var(--m-bg); color: var(--m-fg); transition: background var(--slow), color var(--slow); }
+.mock.dark { --m-bg: #0B0F19; --m-fg: #E2E8F0; --m-mut: #94A3B8; --m-line: #1E293B; --m-chip: #172554; }
+.mock-bar { display: flex; align-items: center; justify-content: space-between; padding: var(--s3) var(--s4); border-bottom: 1px solid var(--m-line); font-size: 14px; }
+.mock-bar .seg { display: inline-flex; border: 1px solid var(--m-line); border-radius: 8px; overflow: hidden; }
+.mock-bar .seg button { border: 0; background: transparent; color: var(--m-mut); font: 600 13px var(--display); padding: 6px 12px; cursor: pointer; }
+.mock-bar .seg button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.mock-body { padding: var(--s5); }
+.mock-body h4 { margin: 0 0 var(--s3); font-size: 20px; }
+.m-filters { display: flex; gap: var(--s2); flex-wrap: wrap; margin-bottom: var(--s4); }
+.m-search { flex: 1 1 180px; border: 1px solid var(--m-line); border-radius: 8px; padding: 8px 12px; font-size: 14px; color: var(--m-mut); }
+.m-chip { border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; background: var(--m-chip); color: var(--m-fg); }
+.m-chip.on { background: var(--blue); color: #fff; }
+.m-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--m-line); font-size: 15px; }
+.m-row small { color: var(--m-mut); }
+.m-late { font-size: 12px; font-weight: 700; color: #DC2626; background: color-mix(in srgb, #DC2626 12%, transparent); padding: 3px 8px; border-radius: 6px; }
+
+/* Agents */
+.agents { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s3); list-style: none; margin: 0; padding: 0; }
+.agents li { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: 14px; font-weight: 600; font-size: 16px; }
+.agents .logo { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--fg); color: var(--bg); font-size: 12px; font-weight: 800; }
+.agents .logo svg { width: 20px; height: 20px; }
+.agents small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+
+/* Speeds */
+.speeds { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); }
+@media (max-width: 760px) { .speeds { grid-template-columns: 1fr; } }
+.speed { padding: var(--s6); border-radius: 20px; border: 1px solid var(--line); }
+.speed.full { background: var(--ink); color: #F1F5F9; border-color: var(--ink); }
+[data-theme="dark"] .speed.full { background: var(--blue); border-color: var(--blue); }
+.speed h3 { margin: 0 0 var(--s2); font-size: 26px; }
+.speed p { margin: 0 0 var(--s4); opacity: .8; }
+.speed dl { display: grid; grid-template-columns: auto 1fr; gap: var(--s2) var(--s4); margin: 0; font-size: 16px; }
+.speed dt { opacity: .7; }
+.speed dd { margin: 0; font-weight: 700; }
+
+/* FAQ */
+.faq { max-width: 820px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: var(--s5) 0; font-size: 20px; font-weight: 700; display: flex; justify-content: space-between; gap: var(--s4); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; color: var(--blue); font-size: 28px; line-height: 1; transition: transform var(--base) var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 var(--s5); color: var(--muted); max-width: 44em; }
+
+/* Final call */
+.final { text-align: center; }
+.final h2 { margin-left: auto; margin-right: auto; }
+.final .install { margin: var(--s6) auto 0; text-align: left; }
+footer { border-top: 1px solid var(--line); padding: var(--s6) 0; font-size: 15px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); justify-content: space-between; }
+footer a { color: var(--fg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+__LOGO_SYMBOLS__
+    <symbol id="i-mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2563EB"/><circle cx="11" cy="12" r="3.2" fill="#fff"/><circle cx="21" cy="12" r="3.2" fill="#fff"/><circle cx="16" cy="21" r="3.2" fill="#93C5FD"/><path d="M11 12 L16 21 L21 12" stroke="#fff" stroke-width="1.6" fill="none"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></symbol>
+    <symbol id="i-pr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V9a3 3 0 0 0-3-3h-4M13 3.5 10.5 6 13 8.5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><svg aria-hidden="true"><use href="#i-mark"/></svg>team-skill</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#team">The team</a>
+      <a href="#proof">Proof</a>
+      <a href="#agents">Your agent</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark mode"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <a class="gh" href="https://github.com/mr-nitin8000/team-skill"><svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>A whole dev team in one command. You only press merge.</h1>
+      <p class="lede">Say what to build. Thirteen AI agents design it, write it test first, try to break in, test it in a real browser and open the pull request. The ones who check never wrote the code.</p>
+      <div class="install" data-install>
+        <div class="tabs" role="tablist" aria-label="Your coding agent"></div>
+        <div class="cmd"><code data-cmd>npx team-skill</code><button class="copy" type="button" data-copy>Copy</button></div>
+        <p class="then">Then, in your project: <code>/team-skill add PDF export to invoices</code></p>
+      </div>
+      <ul class="facts">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free and open source, MIT</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Never merges your code</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>No design file needed</li>
+      </ul>
+    </div>
+
+    <div class="room" aria-label="A sample run of team-skill">
+      <div class="room-head">
+        <span class="pr-state"><svg aria-hidden="true"><use href="#i-pr"/></svg><span data-pr-state>Building</span></span>
+        <div class="room-title">Add PDF export to invoices<small>feature/pdf-export-invoices into development</small></div>
+      </div>
+      <div class="ask"><span class="you" aria-hidden="true">You</span><code>/team-skill add PDF export to invoices</code></div>
+      <ol class="feed" data-feed aria-live="polite"></ol>
+      <div class="gates" data-gates>
+        <div class="gate" data-gate="plan"><i></i>Plan approved</div>
+        <div class="gate" data-gate="tests"><i></i>Unit tests</div>
+        <div class="gate" data-gate="review"><i></i>Code review</div>
+        <div class="gate" data-gate="security"><i></i>Security</div>
+        <div class="gate" data-gate="browser"><i></i>Browser tests</div>
+        <div class="gate" data-gate="design"><i></i>Design QA</div>
+      </div>
+      <div class="room-foot">
+        <span class="status" data-status>The team is working</span>
+        <button class="replay" type="button" data-replay hidden>Watch again</button>
+        <button class="merge-btn" type="button" data-merge disabled>Merge</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>One sentence in. A pull request out.</h2>
+    <p class="sub">The loop runs the same six steps for every feature. Each step ends only when its check has passed in this session, with the command and its output saved as evidence.</p>
+    <ol class="steps">
+      <li><h3>Intake</h3><p>Names the feature, opens a branch and a worktree, and starts a live HTML tracker for it.</p><span class="who">Orchestrator</span></li>
+      <li><h3>Understand</h3><p>Reads your design link, or designs every screen itself when there is none. Maps the files to touch and the code to reuse.</p><span class="who">Designer or Design Reader, Code Scout</span></li>
+      <li><h3>Plan</h3><p>Every acceptance criterion maps to a test. A threat model lists how someone could break in. Risky plans wait for you.</p><span class="who">Planner, Security Researcher, QA Engineer, Tech Lead</span></li>
+      <li><h3>Build</h3><p>Backend and frontend in parallel, each in its own worktree, tests written before the code.</p><span class="who">Backend Dev, Frontend Dev</span></li>
+      <li><h3>Verify</h3><p>Four checkers at once: code review, an attack on the feature, browser tests and a screen-by-screen comparison with the design.</p><span class="who">Code Reviewer, Security Researcher, QA Engineer, Design QA</span></li>
+      <li><h3>Audit and open the pull request</h3><p>Rebases, runs everything again and proves each criterion. Then it opens the pull request and stops.</p><span class="who">Tech Lead</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2>Builders and checkers are different agents.</h2>
+    <p class="sub">One agent that writes code and then says it works is a single point of failure. team-skill splits the job the way a good team does.</p>
+    <div class="roster">
+      <div class="crew build">
+        <h3>They build</h3>
+        <p>Write the design, the plan and the code.</p>
+        <ul>
+          <li><span class="badge" aria-hidden="true">De</span><div><b>Designer</b><span>Designs every screen and state in light and dark when you have no design</span></div></li>
+          <li><span class="badge" aria-hidden="true">DR</span><div><b>Design Reader</b><span>Turns your design link into a spec</span></div></li>
+          <li><span class="badge" aria-hidden="true">CS</span><div><b>Code Scout</b><span>Finds what to change and what to reuse</span></div></li>
+          <li><span class="badge" aria-hidden="true">Pl</span><div><b>Planner</b><span>Writes criteria that each map to a test</span></div></li>
+          <li><span class="badge" aria-hidden="true">BE</span><div><b>Backend Dev</b><span>APIs and data, test first</span></div></li>
+          <li><span class="badge" aria-hidden="true">FE</span><div><b>Frontend Dev</b><span>Screens and states, test first</span></div></li>
+          <li><span class="badge" aria-hidden="true">Fx</span><div><b>Fixer</b><span>The owning builder, back to fix what failed</span></div></li>
+        </ul>
+      </div>
+      <div class="crew check">
+        <h3>They check</h3>
+        <p>Never see the builders' notes. Never edit the code.</p>
+        <ul>
+          <li><span class="badge" aria-hidden="true">CR</span><div><b>Code Reviewer</b><span>Correctness, naming, reuse, standards</span></div></li>
+          <li><span class="badge" aria-hidden="true">SR</span><div><b>Security Researcher</b><span>Threat model, then tests that try to break in</span></div></li>
+          <li><span class="badge" aria-hidden="true">QA</span><div><b>QA Engineer</b><span>API and real-browser tests you can rerun with one command</span></div></li>
+          <li><span class="badge" aria-hidden="true">DQ</span><div><b>Design QA</b><span>Compares every screen with the design</span></div></li>
+          <li><span class="badge" aria-hidden="true">Un</span><div><b>Unslop</b><span>Strips generic AI patterns from screens, text and code</span></div></li>
+        </ul>
+      </div>
+      <div class="crew lead">
+        <h3>They decide</h3>
+        <p>Approve, audit, and leave the last word to you.</p>
+        <ul>
+          <li><span class="badge" aria-hidden="true">TL</span><div><b>Tech Lead</b><span>Approves routine plans, audits the evidence, opens the pull request</span></div></li>
+          <li><span class="badge" aria-hidden="true">You</span><div><b>You</b><span>Approve plans that touch login, money or your critical path. Press merge</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="wall">The loop stops after three fix rounds and asks you. It never merges, never deploys and never touches production.</p>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <h2>Measured against a plain prompt.</h2>
+    <p class="sub">Three backend features, the same starter repository, hidden tests neither side could see. The starter code had an auth bypass planted in it.</p>
+    <div class="proof">
+      <div class="bars reveal" data-reveal>
+        <div class="bar"><h3>Hidden tests passed <span>both correct</span></h3>
+          <div class="track">
+            <div class="row"><span class="lbl">Plain prompt</span><span class="fill" style="width:100%"></span><span class="val">80/80</span></div>
+            <div class="row skill"><span class="lbl">team-skill</span><span class="fill" style="width:100%"></span><span class="val">80/80</span></div>
+          </div></div>
+        <div class="bar"><h3>Planted auth bypass found <span>runs</span></h3>
+          <div class="track">
+            <div class="row"><span class="lbl">Plain prompt</span><span class="fill" style="width:1%"></span><span class="val">0/3</span></div>
+            <div class="row skill"><span class="lbl">team-skill</span><span class="fill" style="width:100%"></span><span class="val">3/3</span></div>
+          </div></div>
+        <div class="bar"><h3>Tests left in your repository <span>per feature</span></h3>
+          <div class="track">
+            <div class="row"><span class="lbl">Plain prompt</span><span class="fill" style="width:7%"></span><span class="val">~12</span></div>
+            <div class="row skill"><span class="lbl">team-skill</span><span class="fill" style="width:68%"></span><span class="val">94–185</span></div>
+          </div></div>
+        <div class="bar"><h3>Tokens used <span>per feature, lower is cheaper</span></h3>
+          <div class="track">
+            <div class="row"><span class="lbl">Plain prompt</span><span class="fill" style="width:3%"></span><span class="val">~64k</span></div>
+            <div class="row skill"><span class="lbl">team-skill</span><span class="fill" style="width:100%"></span><span class="val">1.3–2.4M</span></div>
+          </div></div>
+      </div>
+      <div>
+<pre class="bug" aria-label="The planted bug"><span class="c">// starter code, in every run</span>
+<span class="k">const</span> user = USERS[token]
+<span class="k">if</span> (!user) <span class="k">return</span> unauthorized()
+
+<span class="c">// the Security Researcher's attack</span>
+POST /notes   Authorization: <span class="bad">constructor</span>
+<span class="bad">201 Created</span>   <span class="c">// before: anyone is "logged in"</span>
+<span class="good">401 Unauthorized</span>   <span class="c">// after the fix</span></pre>
+        <p class="bug-cap">A token called <code>constructor</code> matched a built-in property of the users object, so it passed as a real user. The plain prompt wrote correct features on top of it three times and never noticed.</p>
+      </div>
+    </div>
+    <p class="honest"><b>The honest part.</b> team-skill is slower and uses far more tokens than a single prompt, about 30 minutes and 1.3 to 2.4 million tokens per feature. Most of that is checking, not writing: code is about 11% of the tokens. Use it where a missed bug costs more than the tokens. For small backend changes the short loop runs five agents for about half the cost.</p>
+  </div>
+</section>
+
+<section id="design">
+  <div class="wrap design">
+    <div>
+      <h2>No design? It designs.</h2>
+      <p class="sub">Give a design link and the Design Reader follows it. Give none and the Designer writes a five-line direction from your product, then draws every screen and state as clickable mockups.</p>
+      <ul class="direction">
+        <li><b>Product</b>A task board for small teams</li>
+        <li><b>Character</b>Calm and quick. Not playful, not corporate</li>
+        <li><b>World</b>Your app's own spacing, type and colours</li>
+        <li><b>Moments</b>Empty list, no results, overdue, loading, error</li>
+        <li><b>Signature</b>A plain red date for anything overdue</li>
+      </ul>
+    </div>
+    <div class="mock" data-mock>
+      <div class="mock-bar"><span>tasks.html, a Designer mockup</span>
+        <span class="seg" role="group" aria-label="Mockup theme"><button type="button" aria-pressed="true" data-mock-theme="light">Light</button><button type="button" aria-pressed="false" data-mock-theme="dark">Dark</button></span>
+      </div>
+      <div class="mock-body">
+        <h4>Tasks</h4>
+        <div class="m-filters"><span class="m-search">Search tasks</span><span class="m-chip on">All</span><span class="m-chip">To do</span><span class="m-chip">Doing</span><span class="m-chip">Done</span></div>
+        <div class="m-row"><span>Fix login timeout <small>Doing</small></span><span class="m-late">Overdue</span></div>
+        <div class="m-row"><span>Write release notes <small>To do</small></span><small>Dec 10</small></div>
+        <div class="m-row"><span>Update dependencies <small>Done</small></span><small>Dec 1</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="agents">
+  <div class="wrap">
+    <h2>Works with the agent you already use.</h2>
+    <p class="sub">team-skill is a standard Agent Skill: one SKILL.md and plain Markdown. Pick your agent in the installer above, or run <code>npx team-skill --agent all</code>.</p>
+    <ul class="agents" data-agents></ul>
+  </div>
+</section>
+
+<section id="speeds">
+  <div class="wrap">
+    <h2>Two speeds. You never pick one.</h2>
+    <p class="sub">The skill reads what you asked for and chooses.</p>
+    <div class="speeds">
+      <div class="speed full"><h3>Full team</h3><p>Anything with screens, or anything that touches login, money, your critical path or core tables.</p>
+        <dl><dt>Agents</dt><dd>Up to 13</dd><dt>Checks</dt><dd>Review, security, browser, design</dd><dt>Cost</dt><dd>1.3–2.4M tokens</dd></dl></div>
+      <div class="speed"><h3>Short loop</h3><p>Backend changes with no screens and no risky area.</p>
+        <dl><dt>Agents</dt><dd>5</dd><dt>Checks</dt><dd>Security and QA, audited by the Tech Lead</dd><dt>Cost</dt><dd>About 630k tokens</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+__FAQ_HTML__
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Install once. Every project gets the team.</h2>
+    <div class="install" data-install>
+      <div class="tabs" role="tablist" aria-label="Your coding agent"></div>
+      <div class="cmd"><code data-cmd>npx team-skill</code><button class="copy" type="button" data-copy>Copy</button></div>
+      <p class="then">Then, in your project: <code>/team-skill add PDF export to invoices</code></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Created by Mr. Nitin, <a href="https://github.com/mr-nitin8000">@mr-nitin8000</a>. MIT licence.</span>
+    <span><a href="https://github.com/mr-nitin8000/team-skill">GitHub</a> &nbsp; <a href="https://www.npmjs.com/package/team-skill">npm</a> &nbsp; <a href="https://github.com/mr-nitin8000/team-skill/blob/team-skill/CREDITS.md">Credits</a></span>
+  </div>
+</footer>
+
+<script>
+const AGENTS = __AGENTS_JSON__;
+
+/* Theme */
+const themeBtn = document.getElementById('theme');
+function paintTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  themeBtn.innerHTML = `<svg aria-hidden="true"><use href="#i-${dark ? 'sun' : 'moon'}"/></svg>`;
+  themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+}
+themeBtn.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('theme', next);
+  paintTheme();
+});
+paintTheme();
+
+/* Logos */
+const logo = a => a.icon ? `<svg aria-hidden="true"><use href="#l-${a.icon}"/></svg>` : `<span aria-hidden="true">${a.letters}</span>`;
+
+/* Install boxes: pick an agent, the command follows */
+document.querySelectorAll('[data-install]').forEach(box => {
+  const tabs = box.querySelector('.tabs');
+  const code = box.querySelector('[data-cmd]');
+  AGENTS.forEach((a, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab';
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    b.innerHTML = (a.icon ? logo(a) : '') + a.name;
+    b.addEventListener('click', () => {
+      tabs.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', 'false'));
+      b.setAttribute('aria-selected', 'true');
+      code.textContent = a.id === 'claude-code' ? 'npx team-skill' : `npx team-skill --agent ${a.id}`;
+    });
+    tabs.append(b);
+  });
+  const copy = box.querySelector('[data-copy]');
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = 'Select it';
+    }
+    setTimeout(() => (copy.textContent = 'Copy'), 1600);
+  });
+});
+
+/* Agent grid */
+document.querySelector('[data-agents]').innerHTML = AGENTS.map(a =>
+  `<li><span class="logo">${logo(a)}</span><span>${a.name}<small>${a.parallel ? 'Parallel agents' : 'One role at a time'}</small></span></li>`
+).join('');
+
+/* Mockup theme */
+document.querySelectorAll('[data-mock-theme]').forEach(b => b.addEventListener('click', () => {
+  document.querySelector('[data-mock]').classList.toggle('dark', b.dataset.mockTheme === 'dark');
+  document.querySelectorAll('[data-mock-theme]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+}));
+
+/* Bars grow when they come into view */
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+}), { threshold: .3 });
+document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+/* The live pull request room */
+const SCRIPT = [
+  ['lead', 'TL', 'Tech Lead', 'Branch is open and the tracker is live. Two screens, no design link, so the Designer is up.'],
+  ['build', 'De', 'Designer', 'Direction written. Export button, a progress state and an error state, in light and dark.'],
+  ['build', 'Pl', 'Planner', '14 criteria, each mapped to a test. Sending for approval.'],
+  ['lead', 'TL', 'Tech Lead', 'Routine plan, nothing risky. Approved.', 'plan'],
+  ['build', 'BE', 'Backend Dev', 'Wrote the tests first. <code>GET /invoices/:id/pdf</code> is green.'],
+  ['build', 'FE', 'Frontend Dev', 'Export button and all three states built. Unit tests pass.', 'tests'],
+  ['check', 'CR', 'Code Reviewer', 'Reused the existing money formatter. Looks right.', 'review'],
+  ['check finding', 'SR', 'Security Researcher', 'Any signed-in user can fetch another account\'s invoice PDF by changing the id.', '!security'],
+  ['build', 'Fx', 'Fixer', 'Scoped the query to the owner. Added a test for it.'],
+  ['check', 'SR', 'Security Researcher', 'Attack retried. <code>403</code> now. Passed.', 'security'],
+  ['check', 'QA', 'QA Engineer', '22 browser tests in a real Chrome window. All pass.', 'browser'],
+  ['check', 'DQ', 'Design QA', 'Every screen and state matches the mockups.', 'design'],
+  ['lead', 'TL', 'Tech Lead', 'Rebased and reran everything. Every criterion is proven. Pull request opened.'],
+];
+const feed = document.querySelector('[data-feed]');
+const mergeBtn = document.querySelector('[data-merge]');
+const statusEl = document.querySelector('[data-status]');
+const replay = document.querySelector('[data-replay]');
+const prState = document.querySelector('[data-pr-state]');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timers = [];
+
+function gate(name, state) {
+  const g = document.querySelector(`[data-gate="${name}"]`);
+  g.className = 'gate ' + state;
+}
+
+function post([kind, av, who, text, mark]) {
+  const li = document.createElement('li');
+  li.className = 'msg ' + kind;
+  li.innerHTML = `<span class="av" aria-hidden="true">${av}</span><div><div class="who">${who}</div><p>${text}</p></div>`;
+  feed.append(li);
+  while (feed.children.length > 6) feed.firstElementChild.remove();
+  if (mark) mark.startsWith('!') ? gate(mark.slice(1), 'bad') : gate(mark, 'ok');
+}
+
+function finish() {
+  prState.textContent = 'Ready';
+  statusEl.textContent = 'All checks passed. Waiting for you.';
+  mergeBtn.disabled = false;
+  mergeBtn.classList.add('ready');
+  replay.hidden = false;
+}
+
+function run() {
+  timers.forEach(clearTimeout);
+  timers = [];
+  feed.innerHTML = '';
+  document.querySelectorAll('[data-gate]').forEach(g => (g.className = 'gate'));
+  mergeBtn.disabled = true;
+  mergeBtn.className = 'merge-btn';
+  mergeBtn.textContent = 'Merge';
+  prState.textContent = 'Building';
+  statusEl.textContent = 'The team is working';
+  replay.hidden = true;
+  if (reduce) { SCRIPT.slice(-6).forEach(post); ['plan','tests','review','security','browser','design'].forEach(g => gate(g, 'ok')); finish(); return; }
+  let t = 600;
+  SCRIPT.forEach((m, i) => {
+    timers.push(setTimeout(() => {
+      const next = SCRIPT[i + 1];
+      if (next && next[4] && !next[4].startsWith('!')) gate(next[4], 'run');
+      post(m);
+    }, t));
+    t += 1500 + m[3].length * 12;
+  });
+  timers.push(setTimeout(finish, t));
+}
+
+mergeBtn.addEventListener('click', () => {
+  mergeBtn.textContent = 'Merged by you';
+  mergeBtn.classList.add('merged');
+  mergeBtn.disabled = true;
+  prState.textContent = 'Merged';
+  statusEl.textContent = 'That click was the only one you needed.';
+});
+replay.addEventListener('click', run);
+
+// Start the run when the room is on screen, so nobody misses it.
+const roomIO = new IntersectionObserver(([e]) => { if (e.isIntersecting) { run(); roomIO.disconnect(); } }, { threshold: .35 });
+roomIO.observe(document.querySelector('.room'));
+</script>
+</body>
+</html>

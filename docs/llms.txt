@@ -1,0 +1,18 @@
+# team-skill
+
+> A free, open source Agent Skill that runs a team of 13 AI agents for every feature: design, plan, build test first, code review, security attack, real-browser tests, design QA, and a pull request the user merges. Works with Claude Code, Cursor, OpenAI Codex, Google Antigravity, Gemini CLI, GitHub Copilot, Windsurf, Cline, OpenCode, Kiro, Roo Code, Amp and Goose.
+
+Install: `npx team-skill` for Claude Code, or `npx team-skill --agent <id>` (cursor, antigravity, codex, gemini-cli, copilot, windsurf, cline, opencode, kiro, roo, amp, goose, universal), or `npx team-skill --agent all`. Also `npx skills add mr-nitin8000/team-skill`.
+Use: `/team-skill add PDF export to invoices`, or ask the agent to use team-skill.
+
+## Facts
+- Never merges, never deploys. Opens a pull request and stops.
+- Builders and checkers are separate agents. Checkers never read the builders' notes.
+- Benchmark, 3 backend features with hidden tests: plain prompt and team-skill both passed 80/80. team-skill found a planted auth bypass in 3 of 3 runs, the plain prompt in 0 of 3. Cost about 1.3 to 2.4M tokens per feature against about 64k.
+- No design file needed: a Designer agent makes HTML mockups in light and dark.
+- MIT licence. Author: Mr. Nitin (github.com/mr-nitin8000).
+
+## Links
+- [GitHub repository](https://github.com/mr-nitin8000/team-skill): source, README, benchmark
+- [npm package](https://www.npmjs.com/package/team-skill): installer
+- [SKILL.md](https://github.com/mr-nitin8000/team-skill/blob/team-skill/SKILL.md): the skill entry point

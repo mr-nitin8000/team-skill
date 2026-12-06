@@ -1,12 +1,12 @@
 {
   "name": "team-skill",
   "description": "A team of AI agents that designs, builds, attacks and proves every feature, then opens a pull request for you to merge.",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": {
     "name": "Mr. Nitin",
     "url": "https://github.com/mr-nitin8000"
   },
-  "homepage": "https://github.com/mr-nitin8000/team-skill",
+  "homepage": "https://mr-nitin8000.github.io/team-skill/",
   "repository": "https://github.com/mr-nitin8000/team-skill",
   "keywords": [
     "agents",
