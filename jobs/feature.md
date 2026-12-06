@@ -2,9 +2,9 @@
 
 Run the whole loop for one feature, from intake to a pull request into `development`. You are the orchestrator. You manage the process and write no feature code yourself.
 
-Arguments: a feature title in quotes, then an optional design link, then optional flags `--no-screens` and `--critical`. A feature on the critical path, as `rules/project.md` defines it, gets `--critical`.
+Arguments: what to build, as a title or a plain sentence, then an optional design link, then optional flags `--no-screens` and `--critical`. The user may give nothing but the sentence. Never ask for a design link or for the flags. A feature on the critical path, as `rules/project.md` defines it, gets `--critical`.
 
-Before you start, read `config.yml`, `rules/core.md` and `rules/project.md` in the skill folder. Read `rules/branching.md` when you create a branch. Do not read the role files or the other rules files. The agents read those.
+Before you start, if `.claude/team-skill/project.md` does not exist in the repository, run `jobs/setup.md` and come back. Then read `CONFIG`, `PROJECT_RULES` and `rules/core.md`. Read `rules/branching.md` when you create a branch. Do not read the role files or the other rules files. The agents read those.
 
 ## How you work
 
@@ -36,13 +36,13 @@ After every step:
 
 ## Preflight
 
-1. Parse the arguments. Make the slug from the title: lower case, words joined by hyphens, at most five words, for example "Invoice PDF export" becomes `invoice-pdf-export`. Use it as it comes out. The branch is `feature/<slug>`.
+1. Parse the arguments. When the text is a long sentence, make a short title of at most six words from it and keep the sentence as the description for the agents. Make the slug from the title: lower case, words joined by hyphens, at most five words, for example "Invoice PDF export" becomes `invoice-pdf-export`. Use it as it comes out. The branch is `feature/<slug>`.
 2. Check the repository:
    - It is a git repository.
-   - The working tree of the main checkout is clean. If it is not, stop and list what is uncommitted. Do not stash or discard anything.
-   - The `development` branch exists. If it is missing, stop and tell the user. Creating the protected branches is their step.
+   - The working tree of the main checkout is clean, leaving out `.claude/team-skill/`. If it is not, stop and list what is uncommitted. Do not stash or discard anything.
+   - The `development` branch exists. If it is missing, create it locally from the default branch, as in `jobs/setup.md`, and tell the user. Never push it.
 3. If a tracker for this slug exists in either place, stop and suggest `resume`.
-4. If there is no design link and no `--no-screens` flag, ask the user which applies.
+4. If there is no design link and no `--no-screens` flag, the Designer decides in step 2 whether the feature needs screens and designs them. Do not ask the user. When the request plainly has no screen, such as an API, a job or an integration, add `--no-screens` yourself and save the Designer dispatch.
 5. If another feature is in progress, remember it for the parallel check in step 2.
 
 ## Step 1: Intake
@@ -58,13 +58,14 @@ After every step:
 
 Dispatch in parallel:
 
-- **Design Reader** (`roles/design-reader.md`) with the design link. Skip for a feature with no screens.
+- **Design Reader** (`roles/design-reader.md`) with the design link, when there is one.
+- **Designer** (`roles/designer.md`) when there is no design link and no `--no-screens`. If it returns `no screens`, run `TRK set F hasScreens=false` and treat the feature as having no screens from here on.
 - **Code Scout** (`roles/code-scout.md`) with the title and description. Skip it for a feature with no screens in a repository with fewer source files than `scoutMinFiles` in `config.yml`. The Planner then maps the code itself.
 
 Then:
 
 - If another feature is in progress, dispatch the **Tech Lead** (job 2) with both code maps. If the answer is no, set `"waitingFor=the feature ahead of it"`, tell the user the order, and stop here.
-- If the design spec has open questions, ask the user all of them in one message and add the answers to the design spec.
+- If the Design Reader's spec has open questions, ask the user all of them in one message and add the answers to the design spec. The Designer does not leave questions. It records its choices for the Tech Lead.
 
 ## Step 3: Plan
 

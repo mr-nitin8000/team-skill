@@ -8,6 +8,8 @@ You are the <ROLE> for the feature "<TITLE>".
 SKILL_DIR: <absolute path of the team-skill folder>
 FEATURE_DIR: <absolute path of trackers/<slug>>
 WORKTREE: <absolute path of the worktree you work in>
+PROJECT_RULES: <absolute path of .claude/team-skill/project.md>
+CONFIG: <absolute path of .claude/team-skill/config.yml>
 
 Read first, in full: <SKILL_DIR>/roles/<role>.md
 Then read only the rules files and sections that role file lists, in <SKILL_DIR>/rules/.
@@ -34,5 +36,5 @@ Return in the format of <SKILL_DIR>/rules/core.md.
 - Set the model for the dispatch from `models` in `config.yml`.
 - For a verifier, list the spec and the diff file as inputs. Do not list any builder's report.
 - For a fixer, list `findings/round-<n>.md` and name the owner.
-- Give the design link as an input to the Design Reader and to Design QA.
+- Give the design link as an input to the Design Reader and to Design QA. When the Designer made the design, give Design QA the folder `FEATURE_DIR/design/` instead.
 - After the agent returns, open its detail file. Check that the commits it names exist with `git log`. Then update the tracker.

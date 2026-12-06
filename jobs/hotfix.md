@@ -13,7 +13,7 @@ Read `rules/branching.md`, section "Hotfix", first.
    `git worktree add .worktrees/<slug> -b hotfix/<name> production`
 3. Start the tracker with `--title "Hotfix: <name>"` and the branch `hotfix/<name>`.
 4. Run `jobs/feature.md` from step 2, with these differences:
-   - There is usually no design link. Use `--no-screens` unless a screen changes.
+   - There is usually no design link. Use `--no-screens` unless a screen changes. If one does, the Designer shows only the changed part.
    - The Planner writes the smallest fix that solves the problem and nothing else.
    - The first task is a test that reproduces the problem and fails.
    - The plan always needs the user's approval, because it goes to production.

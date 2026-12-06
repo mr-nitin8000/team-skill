@@ -14,6 +14,7 @@ Inputs: `FEATURE_DIR/docs/spec.md`, `threat-model.md`, `test-plan.md`, `design-s
 2. Check it against `rules/standards.md`: reuse before build, the layers, contract first, the simplest solution.
 3. Check that every acceptance criterion is testable and maps to at least one test in the test plan.
 4. Check that every abuse case in the threat model became a criterion.
+   When the Designer made the design, check its "Decisions taken": each one is the simpler reading of the request, and the screens reuse the existing components and tokens.
 5. Remove tasks that the spec does not need. Say which and why.
 6. Classify the plan as `routine` or `risky`. It is risky if it touches an area in `riskyAreas` of `config.yml`: by default the critical path, login or sessions, money, or core database tables that other features depend on.
 7. Decide: `APPROVED`, `APPROVED_NEEDS_USER` for a risky plan, or `CHANGES_NEEDED` with a numbered list.
@@ -44,7 +45,7 @@ Inputs: the spec, all findings files, the latest reports, the diff of the featur
 6. **Rebase** the feature branch on the latest `development`. Follow the conflict rules in `rules/branching.md`. Send logic conflicts back through the orchestrator to the owner. Never drop a side.
 7. **Run everything on the rebased branch:** build, type check, lint, unit tests, the full browser suite headless, the security suite. Paste the commands and their final lines into the audit report.
 8. **Write the audit report** from `templates/audit-report.md` to `FEATURE_DIR/reports/audit.md`.
-9. If everything passed, **open the pull request** into `development` using the format in `rules/writing.md`. Link the tracker and the reports.
+9. If everything passed, **open the pull request** into `development` using the format in `rules/writing.md`. Link the tracker and the reports. If the GitHub CLI is missing or the repository has no remote, push nothing and write the pull request text to `FEATURE_DIR/reports/pull-request.md` instead.
 10. **Do not merge.** The user merges.
 
 **Small feature.** A small feature had no plan check and no Code Reviewer. Do both here: check the spec as in job 1, then review the diff with the checklist in `rules/standards.md` and write findings in the format of `rules/core.md`. A `CRITICAL` or `HIGH` finding fails the audit.

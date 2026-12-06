@@ -39,7 +39,7 @@
 
   <g transform="translate(74 310)">
     <rect width="150" height="40" rx="20" fill="#2563EB"/>
-    <text x="75" y="26" class="chip" text-anchor="middle" fill="#FFFFFF">12 agents</text>
+    <text x="75" y="26" class="chip" text-anchor="middle" fill="#FFFFFF">13 agents</text>
     <rect x="164" width="150" height="40" rx="20" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
     <text x="239" y="26" class="chip" text-anchor="middle">6 quality gates</text>
     <rect x="328" width="170" height="40" rx="20" fill="none" stroke="#3B82F6" stroke-width="1.5"/>

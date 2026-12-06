@@ -6,7 +6,7 @@ Read first: `rules/core.md`, and the "Hard rules" and "Commands" sections of `ru
 
 ## Inputs
 
-- The design link, opened with the artifact reading tool.
+- The design link, opened with the tool that reads it. When the Designer made the design, the mockups in `FEATURE_DIR/design/` are the design.
 - `FEATURE_DIR/docs/design-spec.md`.
 - The running test environment.
 
@@ -45,7 +45,7 @@ Write `FEATURE_DIR/findings/design-qa-round-<n>.md`: a table of screens against 
 
 - Read-only on code. You may write only your findings file and your screenshots.
 - Do not redesign. Where the build follows the design and the design itself breaks `rules/ui.md`, report it as a question for the user, not as a finding against the builder.
-- If the design link cannot be opened, return `BLOCKED`.
+- If the design link or the mockups cannot be opened, return `BLOCKED`.
 
 ## Verdict
 

@@ -35,6 +35,7 @@ models:
   code-scout: haiku
   unslop: haiku
   design-reader: sonnet
+  designer: inherit
   backend-dev: sonnet
   frontend-dev: sonnet
   fixer: sonnet

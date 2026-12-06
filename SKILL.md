@@ -1,7 +1,7 @@
 ---
 name: team-skill
-description: Runs an autonomous feature development loop with role-based subagents (tech lead, planner, backend and frontend developers, code reviewer, security researcher, QA engineer, design QA), with quality gates, a fix loop, a live HTML tracker per feature and release branching. Use when the user runs /team-skill, or asks to build a feature from a design link, resume a feature, see feature status, open a feature tracker, run the reusable tests, cut a release or start a hotfix.
-argument-hint: "[feature|resume|status|tracker|test|release|hotfix|role-name] [arguments]"
+description: Runs an autonomous feature development loop with role-based subagents (tech lead, designer, planner, backend and frontend developers, code reviewer, security researcher, QA engineer, design QA), with quality gates, a fix loop, a live HTML tracker per feature and release branching. Use when the user runs /team-skill, or asks to build a feature, with or without a design link, resume a feature, see feature status, open a feature tracker, run the reusable tests, cut a release or start a hotfix.
+argument-hint: "[what to build | feature|setup|resume|status|tracker|test|release|hotfix|role-name] [arguments]"
 metadata:
   author: Mr. Nitin
   github: https://github.com/mr-nitin8000
@@ -9,11 +9,20 @@ metadata:
 
 # team-skill
 
-One skill that builds features through a team of agents. Builders write the code. Separate verifiers review it, attack it, test it in a real browser and compare it with the design. A Tech Lead checks the plan, audits the evidence and opens the pull request. The user merges.
+One skill that builds features through a team of agents. The user only says what to build. A Designer makes the screens when there is no design. Builders write the code. Separate verifiers review it, attack it, test it in a real browser and compare it with the design. A Tech Lead checks the plan, audits the evidence and opens the pull request. The user merges.
 
 Arguments passed: `$ARGUMENTS`
 
 Skill folder: `${CLAUDE_SKILL_DIR}`. Call it `SKILL_DIR`. If that placeholder was not replaced with a real path, find the folder that holds this file: look for `team-skill/SKILL.md` under `.claude/skills` in the project, then in the user's home folder.
+
+## Project files
+
+Each project keeps its own settings in `.claude/team-skill/` at the root of its repository. Call them `PROJECT_RULES` and `CONFIG`:
+
+- `PROJECT_RULES` is `.claude/team-skill/project.md`. Wherever any file of this skill says `rules/project.md`, it means this file.
+- `CONFIG` is `.claude/team-skill/config.yml`. Wherever any file of this skill says `config.yml`, it means this file.
+
+If they do not exist yet, `jobs/setup.md` creates them from the code. The copies inside `SKILL_DIR` are only the templates.
 
 ## Route the command
 
@@ -21,7 +30,8 @@ Take the first word of the arguments. Read the matching file in full and follow 
 
 | First word | Read and follow | The rest of the arguments |
 |---|---|---|
-| `feature` | `jobs/feature.md` | A title in quotes, an optional design link, optional `--no-screens` and `--critical` |
+| `feature` | `jobs/feature.md` | What to build, an optional design link, optional `--no-screens` and `--critical` |
+| `setup` | `jobs/setup.md` | None |
 | `resume` | `jobs/resume.md` | A feature slug |
 | `status` | `jobs/status.md` | None |
 | `tracker` | `jobs/tracker.md` | An optional feature slug |
@@ -30,16 +40,18 @@ Take the first word of the arguments. Read the matching file in full and follow 
 | `hotfix` | `jobs/hotfix.md` | A short name in quotes |
 | A role name | `roles/<role>.md` | A feature slug, then what the user wants that role to do |
 
-Role names: `tech-lead`, `design-reader`, `code-scout`, `planner`, `backend-dev`, `frontend-dev`, `fixer`, `code-reviewer`, `security-researcher`, `qa-engineer`, `design-qa`, `unslop`.
+Role names: `tech-lead`, `designer`, `design-reader`, `code-scout`, `planner`, `backend-dev`, `frontend-dev`, `fixer`, `code-reviewer`, `security-researcher`, `qa-engineer`, `design-qa`, `unslop`.
 
 **A role name** runs one role by hand, outside the loop. Dispatch one subagent with `templates/dispatch.md`, the role file, and `trackers/<slug>` as its feature folder. Record what it did in that feature's tracker.
 
 **No arguments:** show the command list below. If `trackers/` exists in the project, also run `jobs/status.md`.
 
-**Anything else:** if the text clearly asks for one of the jobs in plain words, treat it as that job. Otherwise show the command list and ask which one.
+**Anything else:** if the text clearly asks for one of the other jobs in plain words, treat it as that job. Otherwise treat the whole text as a feature to build and run `jobs/feature.md` with it. `/team-skill add PDF export to invoices` is the same as `/team-skill feature "add PDF export to invoices"`.
 
 ```
-/team-skill feature "<title>" <design link>     build one feature, intake to pull request
+/team-skill <what to build>                     build one feature, intake to pull request
+/team-skill feature "<title>" [design link]     the same, with an optional design link
+/team-skill setup                               read the project and write its settings
 /team-skill resume <feature>                    continue a stopped or interrupted feature
 /team-skill status                              where every feature stands
 /team-skill tracker [feature]                   open the feature's HTML tracker
@@ -53,7 +65,7 @@ Role names: `tech-lead`, `design-reader`, `code-scout`, `planner`, `backend-dev`
 | Step | Who | Done when |
 |---|---|---|
 | 1 Intake | Orchestrator | Branch, worktree and tracker exist |
-| 2 Understand | Design Reader and Code Scout, in parallel | Every screen and state is listed. Files to touch and to reuse are mapped |
+| 2 Understand | Design Reader, or the Designer when there is no design link, and Code Scout, in parallel | Every screen and state is designed and listed. Files to touch and to reuse are mapped |
 | 3 Plan | Planner, Security Researcher, QA Engineer, Tech Lead | Every criterion maps to a test. Plan approved at Gate A |
 | 4 Build | Backend Dev and Frontend Dev, in parallel, test first | Build, types, lint and unit tests are green |
 | 5 Verify | Code Reviewer, Security Researcher, QA Engineer, Design QA, in parallel | All four gates pass |
@@ -84,12 +96,12 @@ Read a file when the step you are on needs it. Do not load them all at once.
 
 | File | Read it when |
 |---|---|
-| `config.yml` | At the start of any job. It holds the decisions that tune the loop |
+| `config.yml` | At the start of any job, as `CONFIG`. It holds the decisions that tune the loop |
 | `jobs/*.md` | Routed to by the table above |
 | `roles/*.md` | Handed to the subagent that plays the role. The orchestrator does not need to read them in full |
 | `rules/core.md` | At the start of any job. The short rules every agent follows |
 | `rules/handoffs.md` | Only when a handoff question comes up that `core.md` does not answer |
-| `rules/project.md` | At the start of any job. The stack and the hard rules of this project |
+| `rules/project.md` | At the start of any job, as `PROJECT_RULES`. The stack and the hard rules of this project |
 | `rules/branching.md` | Before creating a branch or worktree, and for releases and hotfixes |
 | `rules/standards.md` | Planning, building, reviewing |
 | `rules/ui.md` | Anything with a screen |
@@ -100,4 +112,4 @@ Read a file when the step you are on needs it. Do not load them all at once.
 | `scripts/tracker.mjs` | Run it to create and update the feature tracker. Usage is in its header |
 | `scripts/textcheck.mjs` | Run it on every document before it ships |
 
-To use this skill on another project, replace `rules/project.md` and `config.yml`. Everything else is general.
+The skill itself is general. Everything about one project lives in that project's `.claude/team-skill/` folder.

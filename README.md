@@ -4,21 +4,50 @@
 
 <p align="center">
   <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude%20Code-skill-2563EB?style=for-the-badge&labelColor=05070D">
-  <img alt="12 agents" src="https://img.shields.io/badge/agents-12-60A5FA?style=for-the-badge&labelColor=05070D">
+  <img alt="13 agents" src="https://img.shields.io/badge/agents-13-60A5FA?style=for-the-badge&labelColor=05070D">
   <img alt="6 quality gates" src="https://img.shields.io/badge/quality%20gates-6-60A5FA?style=for-the-badge&labelColor=05070D">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-FFFFFF?style=for-the-badge&labelColor=05070D">
   <img alt="Never merges" src="https://img.shields.io/badge/merges%20your%20code-never-FFFFFF?style=for-the-badge&labelColor=05070D">
 </p>
 
-<h3 align="center">You describe the feature. A team of agents plans it, builds it, attacks it, proves it and opens the pull request.<br>You stay the one who merges.</h3>
+<h3 align="center">You say what to build. A team of agents designs it, builds it, attacks it, proves it and opens the pull request.<br>You stay the one who merges.</h3>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> ·
+  <a href="#get-started-in-30-seconds">Get started</a> ·
   <a href="#proof-not-promises">Benchmark</a> ·
   <a href="#how-the-loop-works">How it works</a> ·
   <a href="#commands">Commands</a> ·
   <a href="#settings">Settings</a>
 </p>
+
+---
+
+## Get started in 30 seconds
+
+**1. Install once.** It works for every project on your machine.
+
+```bash
+# macOS and Linux
+git clone -b team-skill https://github.com/mr-nitin8000/team-skill ~/.claude/skills/team-skill
+```
+
+```powershell
+# Windows PowerShell
+git clone -b team-skill https://github.com/mr-nitin8000/team-skill "$HOME\.claude\skills\team-skill"
+```
+
+**2. Open Claude Code in your project and say what to build.**
+
+```
+/team-skill add PDF export to invoices
+```
+
+That is all. No forms, no config, no design file needed.
+
+> [!TIP]
+> **What happens on the first run.** The skill reads your project, finds the stack, the commands and the risky folders, and writes its settings to `.claude/team-skill/` in your repository. You can edit them later, but you never have to. If there is no `development` branch, it creates one locally.
+
+To update later, run `git pull` inside `~/.claude/skills/team-skill`.
 
 ---
 
@@ -57,6 +86,20 @@ One agent writing code and then telling you it works is a single point of failur
     <td valign="top">
       <h4>You keep control</h4>
       Plans that touch login, money, your critical path or core tables wait for your approval. The loop stops after three fix rounds and asks. It opens pull requests and never merges them.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h4>Just say what you want</h4>
+      One sentence is enough. The skill names the feature, decides whether it needs screens, and picks the right speed. It never asks for flags.
+    </td>
+    <td valign="top">
+      <h4>No design? It designs</h4>
+      Give a design link and the Design Reader follows it. Give none and the Designer agent designs every screen and state in your app's own style, as clickable mockups in light and dark.
+    </td>
+    <td valign="top">
+      <h4>Sets itself up</h4>
+      The first run reads your code and writes the project settings for you. One install serves every project on your machine.
     </td>
   </tr>
 </table>
@@ -104,7 +147,7 @@ The skill picks the speed for you. The Planner sizes every feature.
 | | **Lite** | **Full** |
 |---|---|---|
 | When | No screens, and no risky area touched | Screens, login, money, critical path or core tables |
-| Agents | Planner, Backend Dev, Security Researcher, QA Engineer, Tech Lead | All twelve roles |
+| Agents | Planner, Backend Dev, Security Researcher, QA Engineer, Tech Lead | All thirteen roles |
 | Plan check | Done by the Tech Lead during the audit | Its own gate, before any code is written |
 | Code review | Done by the Tech Lead during the audit | A separate Code Reviewer |
 | Cost | About half of full | The most checking per line of code |
@@ -116,22 +159,14 @@ If a lite feature turns out to touch a risky area, it switches to full by itself
 
 ---
 
-## Quick start
+## More ways to start
 
-1. Copy this folder into your project:
-   ```
-   <project>/.claude/skills/team-skill/
-   ```
-   Or into `~/.claude/skills/team-skill/` to use it in every project.
-2. Fill in two files for your project: [rules/project.md](rules/project.md), a short template for your stack, commands, hard rules, critical path and sandbox, and [config.yml](config.yml) for branches and settings. Nothing else is project specific.
-3. Open Claude Code and run:
-   ```
-   /team-skill feature "Invoice PDF export" <design link>
-   ```
-   For a backend feature with no screens:
-   ```
-   /team-skill feature "Payment retry rules" --no-screens --critical
-   ```
+```
+/team-skill add PDF export to invoices                     one sentence is enough
+/team-skill feature "Invoice PDF export" <design link>     follow your own design
+/team-skill feature "Payment retry rules" --critical       mark a high-stakes feature yourself
+/team-skill setup                                          read the project again after big changes
+```
 
 The skill prints the path of the feature's tracker page. Open it in a browser and watch the team work.
 
@@ -141,9 +176,8 @@ The skill prints the path of the feature's tracker page. Open it in a browser an
 |---|---|
 | Claude Code | Runs the skill and its agents |
 | Node.js 18 or newer | Runs the tracker and text check scripts |
-| git | Branches, worktrees, commits |
-| GitHub CLI, signed in | The Tech Lead opens pull requests with it |
-| A `development` branch | Every feature starts from it. The loop stops and tells you if it is missing |
+| git, in a repository with one commit | Branches, worktrees, commits |
+| GitHub CLI, optional | Opens the pull request. Without it the pull request text is saved to the feature's reports folder |
 
 ---
 
@@ -156,7 +190,7 @@ The skill prints the path of the feature's tracker page. Open it in a browser an
 | Step | Who works | What you get |
 |---|---|---|
 | 1 Intake | Orchestrator | Branch, worktree and tracker |
-| 2 Understand | Design Reader, Code Scout | A design spec and a map of the code to touch and reuse |
+| 2 Understand | Design Reader with your link, or the Designer without one, and the Code Scout | A design spec, clickable mockups, and a map of the code to touch and reuse |
 | 3 Plan | Planner, Security Researcher, QA Engineer, Tech Lead | A spec with testable criteria, a threat model and a test plan |
 | 4 Build | Backend Dev, Frontend Dev | Code and unit tests, written test first |
 | 5 Verify | Code Reviewer, Security Researcher, QA Engineer, Design QA | Four gates, each pass or fail, with proof |
@@ -181,7 +215,9 @@ An unslop pass after every step removes the usual tells of machine-made text, co
 
 | Command | What it does |
 |---|---|
-| `/team-skill feature "<title>" <design link>` | Builds one feature, from intake to a pull request |
+| `/team-skill <what to build>` | Builds one feature, from intake to a pull request |
+| `/team-skill feature "<title>" [design link]` | The same, with a title and an optional design link |
+| `/team-skill setup` | Reads the project and writes its settings to `.claude/team-skill/` |
 | `/team-skill resume <feature>` | Continues a stopped or interrupted feature |
 | `/team-skill status` | Where every feature stands and what is waiting for you |
 | `/team-skill tracker [feature]` | Opens the feature's HTML tracker, or the list of all features |
@@ -208,7 +244,7 @@ Test, security and audit reports sit in the `reports` folder beside each tracker
 
 ## Settings
 
-Change a line in [config.yml](config.yml) to change how the loop behaves.
+Settings live in your project at `.claude/team-skill/config.yml`, written on the first run from [config.yml](config.yml). Change a line to change how the loop behaves.
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -242,13 +278,19 @@ team-skill/
   config.yml      the decisions that tune the loop
   jobs/           one file per command
   roles/          one file per agent
-  rules/          core rules, standards, branching, security, testing, UI, writing, project
+  rules/          core rules, standards, branching, security, testing, UI, writing, and the project template
   templates/      spec, design spec, threat model, audit, feature and stop reports
   scripts/        tracker.mjs and textcheck.mjs, plain Node, nothing to install
   assets/         the images in this README
 ```
 
-To use it on another project, replace `rules/project.md` and `config.yml`. Everything else is general.
+The skill is general. Everything about one project lives in that project's `.claude/team-skill/` folder:
+
+```
+<your project>/.claude/team-skill/
+  project.md      stack, commands, hard rules, critical path, sandbox. Written by setup
+  config.yml      your settings. Written by setup
+```
 
 ---
 

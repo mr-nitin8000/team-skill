@@ -23,13 +23,13 @@
 </style></defs>
 <rect width="1280" height="660" rx="24" fill="#05070D"/>
 <text x="40" y="58" class="t">The team</text>
-<text x="40" y="86" class="s">Twelve roles. Each agent gets one role file and a fresh context. Nobody grades their own homework.</text>
+<text x="40" y="86" class="s">Thirteen roles. Each agent gets one role file and a fresh context. Nobody grades their own homework.</text>
 <rect x="40" y="110" width="1200" height="60" rx="14" fill="#111827" stroke="#475569"/>
 <text x="64" y="146" class="o">Orchestrator</text>
 <text x="190" y="146" class="os">dispatches every agent, checks their commits, keeps the tracker. Writes no feature code.</text>
 <path class="flow" marker-end="url(#ar)" d="M210 172V206"/><text x="40" y="230" class="h">THINK</text><text x="119" y="230" class="hs">before any code</text><g class="chip" style="animation-delay:0.03s"><rect x="40" y="250" width="340" height="54" rx="12" fill="#0B1630" stroke="#3B82F6" stroke-width="1.5"/>
-<text x="58" y="273" class="n" fill="#FFFFFF" style="fill:#FFFFFF">Design Reader</text>
-<text x="58" y="292" class="d" style="fill:#94A3B8">lists every screen, state and token</text></g><g class="chip" style="animation-delay:0.15s"><rect x="40" y="316" width="340" height="54" rx="12" fill="#0B1630" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="58" y="273" class="n" fill="#FFFFFF" style="fill:#FFFFFF">Designer or Design Reader</text>
+<text x="58" y="292" class="d" style="fill:#94A3B8">makes the design, or reads yours</text></g><g class="chip" style="animation-delay:0.15s"><rect x="40" y="316" width="340" height="54" rx="12" fill="#0B1630" stroke="#3B82F6" stroke-width="1.5"/>
 <text x="58" y="339" class="n" fill="#FFFFFF" style="fill:#FFFFFF">Code Scout</text>
 <text x="58" y="358" class="d" style="fill:#94A3B8">maps the files to touch and reuse</text></g><g class="chip" style="animation-delay:0.27s"><rect x="40" y="382" width="340" height="54" rx="12" fill="#0B1630" stroke="#3B82F6" stroke-width="1.5"/>
 <text x="58" y="405" class="n" fill="#FFFFFF" style="fill:#FFFFFF">Planner</text>

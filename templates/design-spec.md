@@ -1,6 +1,12 @@
 # Design spec: <feature title>
 
-Design link: <link> · Read on: <DD/MM/YYYY>
+Design link: <link, or "Designed by the Designer agent. Mockups: design/index.html"> · Written on: <DD/MM/YYYY>
+
+## Decisions taken
+
+Only when the Designer made the design: each choice the request left open, and why.
+
+- <choice>. <reason>
 
 ## Screens
 

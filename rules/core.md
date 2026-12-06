@@ -4,7 +4,7 @@ Every agent reads this file and the "Hard rules" and "Commands" sections of `rul
 
 ## What you are given
 
-`SKILL_DIR`, `FEATURE_DIR`, `WORKTREE`, your role file, and input files as paths. Read the inputs yourself. You do not have the orchestrator's conversation. If something you need is missing, return `NEEDS_CONTEXT` with one precise question. Do not guess.
+`SKILL_DIR`, `FEATURE_DIR`, `WORKTREE`, `PROJECT_RULES`, `CONFIG`, your role file, and input files as paths. Wherever a skill file says `rules/project.md`, read `PROJECT_RULES`. Wherever it says `config.yml`, read `CONFIG`. Read the inputs yourself. You do not have the orchestrator's conversation. If something you need is missing, return `NEEDS_CONTEXT` with one precise question. Do not guess.
 
 ## What you return
 
