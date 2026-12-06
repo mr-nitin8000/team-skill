@@ -1,11 +1,15 @@
 #!/usr/bin/env node
 // team-skill installer. No dependencies. Node 18 or newer.
 //
-//   npx team-skill              install for every project on this machine
-//   npx team-skill --project    install into ./.claude/skills of this project only
-//   npx team-skill update       replace an installed copy with this version
-//   npx team-skill uninstall    remove the installed copy
-//   npx team-skill where        print where it is installed
+//   npx team-skill                       install for Claude Code, for every project on this machine
+//   npx team-skill --agent cursor        install for another agent (see "npx team-skill agents")
+//   npx team-skill --agent cursor,codex  several agents at once
+//   npx team-skill --agent all           every agent in the list
+//   npx team-skill --project             install into this project only, not for the whole machine
+//   npx team-skill update                replace an installed copy with this version
+//   npx team-skill uninstall             remove the installed copy
+//   npx team-skill where                 print where it is installed
+//   npx team-skill agents                list the agents and their folders
 
 import { cpSync, existsSync, rmSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -16,55 +20,123 @@ const SOURCE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PARTS = ['SKILL.md', 'config.yml', 'CREDITS.md', 'jobs', 'roles', 'rules', 'templates', 'scripts'];
 const VERSION = JSON.parse(readFileSync(join(SOURCE, 'package.json'), 'utf8')).version;
 
-const args = process.argv.slice(2);
-const command = args.find(a => !a.startsWith('-')) || 'install';
-const isProject = args.includes('--project');
-const target = isProject
-  ? join(process.cwd(), '.claude', 'skills', 'team-skill')
-  : join(homedir(), '.claude', 'skills', 'team-skill');
+// Skill folders each agent reads, from its own documentation.
+// global: under the home folder. project: under the project root.
+const AGENTS = {
+  'claude-code': { name: 'Claude Code', global: '.claude/skills', project: '.claude/skills' },
+  cursor: { name: 'Cursor', global: '.cursor/skills', project: '.cursor/skills' },
+  antigravity: { name: 'Google Antigravity', global: '.gemini/config/skills', project: '.agents/skills' },
+  codex: { name: 'OpenAI Codex', global: '.agents/skills', project: '.agents/skills' },
+  'gemini-cli': { name: 'Gemini CLI', global: '.gemini/skills', project: '.gemini/skills' },
+  copilot: { name: 'GitHub Copilot', global: '.copilot/skills', project: '.github/skills' },
+  windsurf: { name: 'Windsurf', global: '.agents/skills', project: '.agents/skills' },
+  cline: { name: 'Cline', global: '.cline/skills', project: '.cline/skills' },
+  opencode: { name: 'OpenCode', global: '.config/opencode/skills', project: '.opencode/skills' },
+  kiro: { name: 'Kiro', global: '.kiro/skills', project: '.kiro/skills' },
+  roo: { name: 'Roo Code', global: '.roo/skills', project: '.roo/skills' },
+  amp: { name: 'Amp', global: '.agents/skills', project: '.agents/skills' },
+  goose: { name: 'Goose', global: '.agents/skills', project: '.agents/skills' },
+  universal: { name: 'Other agents', global: '.agents/skills', project: '.agents/skills' },
+};
+const ALIASES = { claude: 'claude-code', gemini: 'gemini-cli', 'github-copilot': 'copilot', vscode: 'copilot', 'kiro-cli': 'kiro', 'roo-code': 'roo', agents: 'universal', devin: 'windsurf' };
 
-function copy() {
+const args = process.argv.slice(2);
+const command = args.find((a, i) => !a.startsWith('-') && args[i - 1] !== '--agent' && args[i - 1] !== '-a') || 'install';
+const isProject = args.includes('--project');
+
+function readAgents() {
+  const at = args.findIndex(a => a === '--agent' || a === '-a');
+  const inline = args.find(a => a.startsWith('--agent='));
+  const value = inline ? inline.slice(8) : at >= 0 ? args[at + 1] : 'claude-code';
+  if (!value) fail('Give an agent after --agent. Run "npx team-skill agents" to see the list.');
+  if (value === 'all') return Object.keys(AGENTS);
+  return value.split(',').map(v => v.trim().toLowerCase()).filter(Boolean).map(v => {
+    const id = ALIASES[v] || v;
+    if (!AGENTS[id]) fail(`Unknown agent "${v}". Run "npx team-skill agents" to see the list.`);
+    return id;
+  });
+}
+
+function fail(message) {
+  console.log(message);
+  process.exit(1);
+}
+
+function targetFor(id) {
+  const base = isProject ? process.cwd() : homedir();
+  return join(base, AGENTS[id][isProject ? 'project' : 'global'], 'team-skill');
+}
+
+// Several agents can share one folder. Each folder is handled once.
+function targets() {
+  const byFolder = new Map();
+  for (const id of readAgents()) {
+    const folder = targetFor(id);
+    if (!byFolder.has(folder)) byFolder.set(folder, []);
+    byFolder.get(folder).push(AGENTS[id].name);
+  }
+  return byFolder;
+}
+
+function copy(target) {
   mkdirSync(target, { recursive: true });
   for (const part of PARTS) cpSync(join(SOURCE, part), join(target, part), { recursive: true });
 }
 
-function done(verb) {
-  console.log(`team-skill ${VERSION} ${verb} in ${target}`);
+function nextStep() {
   console.log('');
-  console.log('Next: open Claude Code in your project and type');
+  console.log('Next: open your agent in your project and ask for the skill, for example');
   console.log('  /team-skill add PDF export to invoices');
   console.log('');
   console.log('The first run reads your project and writes its settings to .claude/team-skill/.');
 }
 
+function listAgents() {
+  console.log('Agent id        Agent                 Global folder (~)          Project folder');
+  for (const [id, a] of Object.entries(AGENTS)) {
+    console.log(`${id.padEnd(15)} ${a.name.slice(0, 21).padEnd(21)} ${a.global.padEnd(26)} ${a.project}`);
+  }
+  console.log('');
+  console.log('Use several with commas, for example --agent cursor,codex. Use --agent all for every one.');
+}
+
 switch (command) {
   case 'install':
-    if (existsSync(join(target, 'SKILL.md'))) {
-      console.log(`team-skill is already installed in ${target}`);
-      console.log('Run "npx team-skill update" to replace it with this version.');
-      process.exit(0);
+  case 'update': {
+    let changed = false;
+    for (const [target, names] of targets()) {
+      const label = names.join(', ');
+      if (command === 'install' && existsSync(join(target, 'SKILL.md'))) {
+        console.log(`Already installed for ${label} in ${target}. Run "npx team-skill update" to replace it.`);
+        continue;
+      }
+      if (command === 'update' && existsSync(target)) rmSync(target, { recursive: true, force: true });
+      copy(target);
+      changed = true;
+      console.log(`team-skill ${VERSION} ${command === 'install' ? 'installed' : 'updated'} for ${label} in ${target}`);
     }
-    copy();
-    done('installed');
+    if (changed) nextStep();
     break;
-  case 'update':
-    if (existsSync(target)) rmSync(target, { recursive: true, force: true });
-    copy();
-    done('updated');
-    break;
+  }
   case 'uninstall':
-    if (!existsSync(join(target, 'SKILL.md'))) {
-      console.log(`Nothing to remove. team-skill is not installed in ${target}`);
-      process.exit(0);
+    for (const [target, names] of targets()) {
+      if (!existsSync(join(target, 'SKILL.md'))) {
+        console.log(`Nothing to remove for ${names.join(', ')}. Not installed in ${target}`);
+        continue;
+      }
+      rmSync(target, { recursive: true, force: true });
+      console.log(`Removed ${target}`);
     }
-    rmSync(target, { recursive: true, force: true });
-    console.log(`Removed ${target}`);
     console.log('Project settings in .claude/team-skill/ of your projects were left as they are.');
     break;
   case 'where':
-    console.log(existsSync(join(target, 'SKILL.md')) ? target : `Not installed in ${target}`);
+    for (const [target, names] of targets()) {
+      console.log(`${names.join(', ')}: ${existsSync(join(target, 'SKILL.md')) ? target : 'not installed in ' + target}`);
+    }
+    break;
+  case 'agents':
+    listAgents();
     break;
   default:
-    console.log('Usage: npx team-skill [install | update | uninstall | where] [--project]');
-    process.exit(1);
+    fail('Usage: npx team-skill [install | update | uninstall | where | agents] [--agent <id>[,<id>] | all] [--project]');
 }

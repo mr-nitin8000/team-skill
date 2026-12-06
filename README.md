@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/team-skill"><img alt="npm" src="https://img.shields.io/npm/v/team-skill?style=for-the-badge&labelColor=05070D&color=2563EB"></a>
   <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude%20Code-skill-2563EB?style=for-the-badge&labelColor=05070D">
+  <a href="#works-with-your-agent"><img alt="Works with Cursor, Codex, Antigravity and more" src="https://img.shields.io/badge/works%20with-Cursor%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20%2B10-2563EB?style=for-the-badge&labelColor=05070D"></a>
   <img alt="13 agents" src="https://img.shields.io/badge/agents-13-60A5FA?style=for-the-badge&labelColor=05070D">
   <img alt="6 quality gates" src="https://img.shields.io/badge/quality%20gates-6-60A5FA?style=for-the-badge&labelColor=05070D">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-FFFFFF?style=for-the-badge&labelColor=05070D">
@@ -16,6 +17,7 @@
 
 <p align="center">
   <a href="#get-started-in-30-seconds">Get started</a> ·
+  <a href="#works-with-your-agent">Other agents</a> ·
   <a href="#proof-not-promises">Benchmark</a> ·
   <a href="#how-the-loop-works">How it works</a> ·
   <a href="#commands">Commands</a> ·
@@ -27,10 +29,10 @@
 ## Get started in 30 seconds
 
 <p align="center">
-  <img src="assets/terminal.svg" alt="A terminal: install once, then type /team-skill add PDF export to invoices and watch it run to a pull request" width="100%">
+  <img src="assets/terminal.svg" alt="A terminal: install once for every agent, then type /team-skill add PDF export to invoices and watch it run to a pull request" width="100%">
 </p>
 
-**1. Install once.** Pick one. Each works for every project on your machine.
+**1. Install once.** Pick one. Each works for every project on your machine. Using Cursor, Codex, Antigravity, Gemini CLI, Copilot or another agent? See [Works with your agent](#works-with-your-agent).
 
 As a Claude Code plugin, inside Claude Code:
 
@@ -55,6 +57,8 @@ team-skill
 |---|---|
 | `team-skill` | Installs the skill for every project on this machine |
 | `team-skill --project` | Installs it only in the current project |
+| `team-skill --agent cursor` | Installs it for another agent. Several: `--agent cursor,codex`. Every one: `--agent all` |
+| `team-skill agents` | Lists the agents and the folders they read |
 | `team-skill update` | Replaces the installed skill with this version |
 | `team-skill where` | Shows where the skill is installed |
 | `team-skill uninstall` | Removes the installed skill |
@@ -97,6 +101,42 @@ That is all. No forms, no config, no design file needed. Installed as a plugin, 
 > **What happens on the first run.** The skill reads your project, finds the stack, the commands and the risky folders, and writes its settings to `.claude/team-skill/` in your repository. You can edit them later, but you never have to. If there is no `development` branch, it creates one locally.
 
 To update: `/plugin update team-skill`, `npx team-skill@latest update`, `npm update -g team-skill && team-skill update` for a global install, or `git pull` inside `~/.claude/skills/team-skill` for a git install.
+
+---
+
+## Works with your agent
+
+team-skill is a standard [Agent Skill](https://agentskills.io): one `SKILL.md` and plain Markdown files. Any coding agent that loads skills can run it. Install it for yours with one command.
+
+| Agent | Install for every project | Parallel agents |
+|---|---|:---:|
+| **Claude Code** | `npx team-skill` | ✅ |
+| **Cursor** | `npx team-skill --agent cursor` | ✅ |
+| **Google Antigravity** | `npx team-skill --agent antigravity` | ✅ |
+| **OpenAI Codex** | `npx team-skill --agent codex` | ✅ |
+| **Gemini CLI** | `npx team-skill --agent gemini-cli` | ✅ |
+| **GitHub Copilot** (VS Code, CLI) | `npx team-skill --agent copilot` | ✅ |
+| **Windsurf** | `npx team-skill --agent windsurf` | ⚪ one at a time |
+| **Cline** | `npx team-skill --agent cline` | ⚪ one at a time |
+| **OpenCode** | `npx team-skill --agent opencode` | ✅ |
+| **Kiro** | `npx team-skill --agent kiro` | ✅ |
+| **Roo Code** | `npx team-skill --agent roo` | ⚪ one at a time |
+| **Amp** | `npx team-skill --agent amp` | ✅ |
+| **Goose** | `npx team-skill --agent goose` | ✅ |
+| **Any other agent** that reads `.agents/skills` | `npx team-skill --agent universal` | depends |
+
+Use several at once with `--agent cursor,codex,gemini-cli`, or `--agent all` for every agent above. Add `--project` to install into the current repository only, so your whole team gets it from git.
+
+Prefer the open skills installer? It knows about 70 agents and asks which ones you use:
+
+```bash
+npx skills add mr-nitin8000/team-skill
+```
+
+Then ask your agent for the skill in plain words, for example *"use team-skill to add PDF export to invoices"*. Where the agent supports slash commands, `/team-skill add PDF export to invoices` works too.
+
+> [!NOTE]
+> **Where it runs best.** The loop sends work to separate agents and runs the verifiers side by side. Agents marked ✅ can do that. On the ones marked ⚪ the skill plays each role in turn, starting every role fresh so a checker never sees the builder's notes. The gates are the same, it just takes longer. Model names in the settings (`haiku`, `sonnet`, `opus`) map to your agent's small, balanced and strongest model. The benchmark below was run on Claude Code.
 
 ---
 
@@ -192,7 +232,7 @@ The skill prints the path of the feature's tracker page. Open it in a browser an
 
 | Need | Why |
 |---|---|
-| Claude Code | Runs the skill and its agents |
+| Claude Code, or [another agent that loads skills](#works-with-your-agent) | Runs the skill and its agents |
 | Node.js 18 or newer | Runs the tracker and text check scripts |
 | git, in a repository with one commit | Branches, worktrees, commits |
 | GitHub CLI, optional | Opens the pull request. Without it the pull request text is saved to the feature's reports folder |

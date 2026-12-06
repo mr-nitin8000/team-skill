@@ -13,7 +13,18 @@ One skill that builds features through a team of agents. The user only says what
 
 Arguments passed: `$ARGUMENTS`
 
-Skill folder: `${CLAUDE_SKILL_DIR}`. Call it `SKILL_DIR`. Installed as a plugin, the same folder is `${CLAUDE_PLUGIN_ROOT}`. If neither placeholder was replaced with a real path, find the folder that holds this file: look for `team-skill/SKILL.md` under `.claude/skills` in the project, then in the user's home folder, then under `~/.claude/plugins`.
+If `$ARGUMENTS` above was not replaced with text, the arguments are whatever the user wrote after naming this skill.
+
+Skill folder: `${CLAUDE_SKILL_DIR}`. Call it `SKILL_DIR`. Installed as a plugin, the same folder is `${CLAUDE_PLUGIN_ROOT}`. If neither placeholder was replaced with a real path, `SKILL_DIR` is the folder that holds this file. If you do not know where that is, look for `team-skill/SKILL.md` under these folders, in the project first and then in the user's home folder: `.claude/skills`, `.agents/skills`, `.cursor/skills`, `.gemini/skills`, `.gemini/config/skills`, `.github/skills`, `.copilot/skills`, `.cline/skills`, `.opencode/skills`, `.config/opencode/skills`, `.kiro/skills`, `.roo/skills`, `.windsurf/skills`, `.goose/skills`, then under `~/.claude/plugins`.
+
+## Running outside Claude Code
+
+The skill works in any agent that loads Agent Skills: Cursor, Antigravity, Codex, Gemini CLI, GitHub Copilot, Windsurf, Cline, OpenCode, Kiro, Roo Code, Amp, Goose and others. Where a file says something in Claude Code terms, read it this way:
+
+- **Subagents.** Where a step says to dispatch a subagent, use the host's own subagent or task tool, and run in parallel what the step runs in parallel. If the host has no such tool, play each role yourself, one at a time. Start every role fresh from its role file and the dispatch brief, as if you knew nothing else. A verifier never reads the builder's notes, even when you played the builder.
+- **Models.** In `CONFIG`, `haiku` means the host's small fast model, `sonnet` its balanced model, `opus` its strongest, and `inherit` the model you are running on. If the host cannot choose a model per agent, use the current one.
+- **Paths.** Project files stay in `.claude/team-skill/` whatever the host, so every agent on the team reads the same settings.
+- **Commands.** `/team-skill <text>` means the user asked for this skill with that text, however the host names skills.
 
 ## Project files
 
