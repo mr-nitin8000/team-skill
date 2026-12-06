@@ -2,39 +2,61 @@
 
 The orchestrator fills this in for every agent it starts. Replace each `<…>` with a real value. Paths are absolute. Leave out a line that does not apply. Never paste file contents or conversation history into a dispatch.
 
-```
-You are the <ROLE> for the feature "<TITLE>".
+## Fixed order: stable first, task last
 
+Model providers cache the start of a prompt. A cache hit needs that start to match byte for byte, and everything after the first difference is read at full price. So every dispatch has the same two parts in the same order:
+
+- **Part 1, the shared prefix.** The same bytes for every agent of the feature. It holds the core rules, the return format, the paths of the project files and the standing instructions.
+- **Part 2, the task.** The only part that changes: the role, the job, the round, the worktree and the inputs.
+
+Rules for the orchestrator:
+
+- Build Part 1 once per feature and copy it unchanged into every dispatch. Do not reword it, reorder it, or add a date, a round number, a role name or a path that differs between agents.
+- Anything that differs between two dispatches goes in Part 2, at the end.
+- Start Part 2 only after the last line of Part 1. Do not put task text above it.
+- Agents of one feature that start close together share the cache. A dispatch that breaks the prefix costs full price for the whole prompt.
+
+```
 SKILL_DIR: <absolute path of the team-skill folder>
 FEATURE_DIR: <absolute path of trackers/<slug>>
-WORKTREE: <absolute path of the worktree you work in>
 PROJECT_RULES: <absolute path of .claude/team-skill/project.md>
 CONFIG: <absolute path of .claude/team-skill/config.yml>
+CACHE_DIR: <absolute path of .claude/team-skill/cache>
 
-Read first, in full: <SKILL_DIR>/roles/<role>.md
-Then read only the rules files and sections that role file lists, in <SKILL_DIR>/rules/.
+Read in full before anything else: <SKILL_DIR>/rules/core.md. It holds the return format and the handoff rules.
+Then read the "Hard rules" and "Commands" sections of PROJECT_RULES.
+`rules/project.md` means PROJECT_RULES, the project's own file. `config.yml` means CONFIG.
 If <FEATURE_DIR>/../lessons.md exists, read it too.
+Inputs are paths. Where an input names a section, read only that section.
+Check the gate cache in CACHE_DIR before you rerun build, types, lint, unit tests or the text check.
+Work only inside WORKTREE. Ask before you start if anything you need is missing.
+Return in the format of <SKILL_DIR>/rules/core.md.
+
+--- end of the shared prefix, the task follows ---
+
+You are the <ROLE> for the feature "<TITLE>".
+WORKTREE: <absolute path of the worktree you work in>
+Read next, in full: <SKILL_DIR>/roles/<role>.md
+Then read only the rules files that role file lists under Read, and none of those it lists under Skip.
 
 Job: <the job name from the role file, when the role has more than one>
 Round: <n, for fix rounds and re-checks>
 
-Inputs:
-- <absolute path>
+Inputs, each a path with the section to read:
+- <absolute path> (section "<heading>")
 - <absolute path>
 
 Decisions already taken that the inputs do not show:
 - <one line each>
-
-Your file scope is the one in your role file. Work only inside WORKTREE.
-Ask before you start if anything you need is missing.
-Return in the format of <SKILL_DIR>/rules/core.md.
 ```
 
 ## Notes for the orchestrator
 
 - One role per agent. Do not ask one agent to build and to verify.
-- Set the model for the dispatch from `models` in `config.yml`.
-- For a verifier, list the spec and the diff file as inputs. Do not list any builder's report.
-- For a fixer, list `findings/round-<n>.md` and name the owner.
+- Set the model for the dispatch from `models` in `config.yml`, with `smallModels` or `leanModels` on top for a small or lean feature.
+- Pass by path, not by paste. The spec, plan, threat model, test plan and findings are files under `FEATURE_DIR`. Name the section each agent needs, such as `spec.md` section "Contract" for a backend task, or `findings/round-2.md` section "backend-dev" for a fixer. An agent that reads a whole document to find one section pays for the rest on every turn.
+- For a verifier, list the spec sections and the diff file as inputs. Do not list any builder's report.
+- For a fixer, list its own section of `findings/round-<n>.md` and name the owner.
 - Give the design link as an input to the Design Reader and to Design QA. When the Designer made the design, give Design QA the folder `FEATURE_DIR/design/` instead.
-- After the agent returns, open its detail file. Check that the commits it names exist with `git log`. Then update the tracker.
+- On a re-check round, list the files changed since the previous round and the files that depend on them. The agent re-checks those and nothing else.
+- After the agent returns, open its detail file. Check that the commits it names exist with `git log`. Record the tokens it used. Then update the tracker.

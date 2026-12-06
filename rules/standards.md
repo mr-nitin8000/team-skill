@@ -58,6 +58,8 @@ apps/web/
 
 ## 3. Reuse: backend and shared code
 
+This layout is an example. The project's own layout in `PROJECT_RULES` wins. Without a shared package or zod, use what the project has.
+
 ```
 packages/shared/
   schemas/      zod schemas: one source for client and server

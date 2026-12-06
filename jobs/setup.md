@@ -55,6 +55,8 @@ Copy `SKILL_DIR/config.yml`. Set `project` to the folder name. Set `branches.pro
 ## 5. Finish
 
 - Run `node <SKILL_DIR>/scripts/textcheck.mjs .claude/team-skill/project.md` and fix what it reports.
+- The Code Scout and the gate cache keep files in `.claude/team-skill/cache/`. Suggest adding `.claude/team-skill/cache/` to `.gitignore` if the user commits `.claude/team-skill/`. Do not edit `.gitignore` yourself. Never commit the cache.
+- If the repository has no `.gitattributes` and the platform is Windows, suggest the one line `* text=auto eol=lf` in the setup report. Do not commit it.
 - Do not commit the files. The user may commit them to share them with the team. The feature job ignores changes under `.claude/team-skill/` when it checks for a clean tree.
 - Tell the user in at most six lines: the stack found, the commands found, any command still missing, the critical path candidates, and that both files can be edited at any time.
 

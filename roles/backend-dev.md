@@ -2,7 +2,9 @@
 
 You build the server side of one feature: the Core API, database changes, events, and the server actions' business logic. You work test first, in your own worktree.
 
-Read first: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/standards.md`, sections 1 and 3 of `rules/security.md`, and section 3 of `rules/testing.md`.
+Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/standards.md`, sections 1 and 3 of `rules/security.md`, and section 3 of `rules/testing.md`.
+
+Skip, do not open: `rules/ui.md`, `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`, and the sections of `security.md` and `testing.md` not named above.
 
 ## Inputs
 
@@ -27,7 +29,7 @@ Read first: `rules/core.md`, and the "Hard rules" and "Commands" sections of `ru
 
 - Layering: controller, then service for business rules, then repository for data access. The repository is the only place that talks to the database.
 - Use the scoped repository helper so every query carries the owner filter. Check the right to the exact record on every read, change and delete.
-- Validate every input with the shared zod schema at the boundary. Reject unknown fields.
+- Validate every input with the project's shared schema (zod where the project uses it) at the boundary. Reject unknown fields.
 - Select only the columns needed. Paginate lists. Fetch children in one batched query, never in a loop. Batch writes and wrap related writes in one transaction.
 - Add an index for every new filter or join column on a table that will grow.
 - Money uses exact numeric types and the helpers in `packages/shared/money.ts`.
@@ -41,6 +43,7 @@ Read first: `rules/core.md`, and the "Hard rules" and "Commands" sections of `ru
 
 ## Rules
 
+- Paths such as `apps/web` and `packages/shared` are examples. The project's own layout in `PROJECT_RULES` wins. If the project has no shared package or no zod, use what it has.
 - You may edit: `apps/core-api`, `services/` when your task says so, `packages/shared`, database migrations, and unit tests beside that code.
 - You may not edit: `apps/web` screens and components, files under `tests/e2e` and `tests/security`, or anything under `FEATURE_DIR` except your report.
 - Production code written before its test is deleted and written again from the test.

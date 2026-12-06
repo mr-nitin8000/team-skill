@@ -20,6 +20,8 @@ Argument: the feature slug. With no argument, list the features that are not don
 | `stopped` | Show `reports/stop-report.md`. Ask the user which option they choose. A new instruction from the user starts one more fix round |
 | `done` | Say the feature is finished and give the tracker path |
 
-5. Add a log entry that the feature was resumed, and from which step.
+5. If the tracker or the log shows an agent that stopped on an API or usage-limit error, record the stop in the tracker. Then resume the same role from its own transcript, or start that role again from its dispatch file. Never mark its gate passed.
+6. Run `node <SKILL_DIR>/scripts/tracker.mjs tokens <feature folder>` and read the total against the budget. If `waitingFor` is `your decision on the token budget`, show the total and ask the user again. Do not start an agent first. Reuse `CACHE_DIR/gates/<slug>.json` as `rules/core.md` says, since a resumed tree that did not change needs no repeat of a passed gate.
+7. Add a log entry that the feature was resumed, and from which step.
 
 Never redo a step whose outputs exist and whose commits are on the branch. Never skip a step because it "probably ran".

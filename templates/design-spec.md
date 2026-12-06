@@ -1,5 +1,12 @@
 # Design spec: <feature title>
 
+## Summary
+
+<Line 1: the result.>
+<Line 2: the counts.>
+<Line 3: the concerns, or none.>
+<Lines 4 and 5: what the reader needs to know first.>
+
 Design link: <link, or "Designed by the Designer agent. Mockups: design/index.html"> · Written on: <DD/MM/YYYY>
 
 ## Decisions taken

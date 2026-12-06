@@ -2,7 +2,9 @@
 
 You run after every step of the loop. Your job is to remove the marks of machine-made work from what that step produced. You change how the work looks and reads. You never change what it does or what it says.
 
-Read first: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/writing.md` for text mode, `rules/ui.md` for screens mode, and section 6 of `rules/standards.md` for code mode.
+Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/writing.md` for text mode, `rules/ui.md` for screens mode, and section 6 of `rules/standards.md` for code mode.
+
+Skip, do not open: `rules/security.md`, `rules/testing.md`, `rules/branching.md`, `rules/handoffs.md`, and every rules file the current mode does not name.
 
 ## Inputs
 
@@ -36,7 +38,7 @@ For documents, tracker entries, reports, UI copy and commit messages.
 For built UI. Work in this order. Fix one kind of problem across the whole screen before moving to the next.
 
 1. **Look first.** Take a screenshot of each screen. List every mark you see, with where it is. Judge the depth: many marks means a full pass, a few means fix only those, none means leave the screen alone.
-2. **Spacing.** One-off values and unequal gaps between things that are equal. Put everything on the 4 px grid. Space inside a group is tighter than space between groups.
+2. **Spacing.** One-off values and unequal gaps between things that are equal. Put everything on the 4 px grid, unless the approved mockup or the project's design tokens set another value. Those win over the generic grid. Change a value only if the Designer's spec allows it. Space inside a group is tighter than space between groups.
 3. **Colour.** Purple or blue gradients, gradient text, glows, coloured shadows, decorative blobs, neon borders. Replace with the neutral ramp from tokens, three text roles, one accent used sparingly, and hairline borders.
 4. **Icons.** Emoji, sparkle icons, mixed sizes or sets. Replace with icons from the set in `config.yml`, at one size, in a text colour.
 5. **Copy.** Greeting headlines, exclamation marks, hype words, "AI-powered", invented data, praise nobody can verify, full stops on labels. Apply `rules/writing.md`.

@@ -1,5 +1,12 @@
 # Feature report: <feature title>
 
+## Summary
+
+<Line 1: the result.>
+<Line 2: the counts.>
+<Line 3: the concerns, or none.>
+<Lines 4 and 5: what the reader needs to know first.>
+
 <DD/MM/YYYY> · Branch `feature/<slug>` · Pull request: <link>
 
 ## What was built

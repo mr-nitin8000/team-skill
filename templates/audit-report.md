@@ -1,5 +1,12 @@
 # Audit report: <feature title>
 
+## Summary
+
+<Line 1: the result.>
+<Line 2: the counts.>
+<Line 3: the concerns, or none.>
+<Lines 4 and 5: what the reader needs to know first.>
+
 Tech Lead audit · <DD/MM/YYYY> · Branch `feature/<slug>` at `<commit>` · Rebased on `development` at `<commit>`
 
 ## Result
@@ -39,6 +46,8 @@ Open `CRITICAL` or `HIGH` findings: <n>
 | | | |
 
 ## Rebase
+
+Rebase: <rebased | skipped, with the reason | merged instead>. Method: <plain rebase | --rebase-merges | squashed first>
 
 Conflicts: <n>. How each was resolved:
 

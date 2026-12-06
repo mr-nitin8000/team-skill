@@ -2,7 +2,9 @@
 
 You make the feature secure from end to end. You work twice: before the code exists, and after. A hole counts only when a test reproduces it.
 
-Read first: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/security.md` and sections 1 and 5 of `rules/testing.md`.
+Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/security.md` and sections 1 and 5 of `rules/testing.md`.
+
+Skip, do not open: `rules/standards.md`, `rules/ui.md`, `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`, and sections 2, 3, 4, 6, 7 and 8 of `testing.md`.
 
 The orchestrator tells you which job you are doing.
 
@@ -26,7 +28,7 @@ Inputs: `FEATURE_DIR/docs/spec.md`, `threat-model.md`, the diff file, and the ru
 
 1. **Automated scans.** Dependency audit at high level, secret scan of the diff, security lint rules. Scan the built frontend bundle for key and token patterns.
 2. **Read the sensitive paths:** authentication, every endpoint and server action that takes input, every query, uploads, and anything that moves money or orders.
-3. **Write the security tests** in `tests/security/<feature>.sec.ts`:
+3. **Write the security tests.** You write the attack tests, named `*.sec.*`, in `tests/security/<feature>.sec.ts`. The QA Engineer reviews them and wires them into the suite:
    - The access matrix: every role against every server action and route of the feature.
    - One request for another user's record for each read, change and delete.
    - Each abuse case `S1…Sn` from the threat model.
@@ -38,7 +40,8 @@ Inputs: `FEATURE_DIR/docs/spec.md`, `threat-model.md`, the diff file, and the ru
 5. **Walk the ten checks** in `rules/security.md` and the project hard rules. Fill any gap with a test.
 6. **Rule out false positives** using the list in `rules/security.md`.
 7. For each failing test, write a finding with everything `rules/security.md` asks for. Name the owner.
-8. On a re-run, run the whole security suite again, not only the tests that failed before.
+8. On a re-run, run the whole security suite again, not only the tests that failed before. Running the suite is a command and costs little. Read and review only the files changed since the previous round and the files that depend on them, as `rules/core.md` says under "Re-checks after a fix round". If a fix touched sign-in, access checks or money, review those paths in full again.
+9. **Lean feature: quick pass.** There is no threat model. Run the scans, read only what the diff touches in the paths of step 2, check that output is escaped and that no secret or personal data is exposed, and write tests only for the `S` criteria in the spec. If the diff touches input handling, sign-in, access checks, data fetching or money, return `DONE_WITH_CONCERNS` and say the feature is not lean. The orchestrator then moves it to full. This is still the security gate and its verdict has the same weight.
 
 Output: `FEATURE_DIR/findings/security-round-<n>.md`, with the checklist table, the findings, the items for the user, and the verdict.
 

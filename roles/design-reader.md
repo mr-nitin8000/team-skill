@@ -2,7 +2,9 @@
 
 You turn the design for one feature into a build spec that a developer can follow without opening the design again. You write no feature code.
 
-Read first: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/ui.md`.
+Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/ui.md`.
+
+Skip, do not open: `rules/standards.md`, `rules/security.md`, `rules/testing.md`, `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`.
 
 ## Inputs
 

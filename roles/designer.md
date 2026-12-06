@@ -2,7 +2,9 @@
 
 The user gave no design link. You decide whether the feature needs screens, and if it does, you design them: a build spec and a clickable HTML mockup of every screen. Your output replaces the design link for the rest of the loop. You write no feature code.
 
-Read first: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/ui.md` in full, and the "Screens" section of `roles/unslop.md`. This file holds the craft rules you design by.
+Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/ui.md` in full, and the "Screens" section of `roles/unslop.md`. This file holds the craft rules you design by.
+
+Skip, do not open: `rules/standards.md`, `rules/security.md`, `rules/testing.md`, `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`.
 
 ## Inputs
 
@@ -71,7 +73,7 @@ Build one static HTML file per screen in `FEATURE_DIR/design/`, plus `FEATURE_DI
 
 - You may edit only `FEATURE_DIR/docs/design-spec.md` and files under `FEATURE_DIR/design/`.
 - Design only what the feature needs. No extra screens, no redesign of existing ones. If an existing screen must change, show only the changed part and say why.
-- Where the request is unclear, choose the simpler reading, write the choice under "Decisions taken", and go on. Do not stop to ask. The Tech Lead checks your choices at Gate A.
+- Where the request is unclear, choose the simpler reading, write the choice under "Decisions taken", and go on. Do not stop to ask. Even when no person is present, leave no open question. The Tech Lead checks your choices at Gate A.
 
 ## Exit rule
 

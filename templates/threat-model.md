@@ -1,5 +1,12 @@
 # Threat model: <feature title>
 
+## Summary
+
+<Line 1: the result.>
+<Line 2: the counts.>
+<Line 3: the concerns, or none.>
+<Lines 4 and 5: what the reader needs to know first.>
+
 Written: <DD/MM/YYYY>
 
 ## What is worth protecting

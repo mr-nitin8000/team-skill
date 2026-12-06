@@ -85,7 +85,7 @@ Complex components get a small state machine in the design spec: states, events,
 
 ## 5. Motion
 
-Every state change is animated. Nothing snaps. Motion values are tokens shared by all components.
+Animate state changes that happen once or rarely. Never animate actions the user repeats in quick succession, such as live filtering. Nothing else snaps. Motion values are tokens shared by all components.
 
 | Token | Value | Use |
 |---|---|---|
@@ -102,7 +102,7 @@ Every state change is animated. Nothing snaps. Motion values are tokens shared b
 - Stagger lists by 30 to 60 ms, for at most about six items.
 - Nothing runs longer than 500 ms.
 - No idle loops: no pulsing, bouncing, floating or shimmer that runs forever. Skeletons may shimmer while loading.
-- Do not animate error messages in a way that delays reading them. Do not animate actions the user repeats constantly.
+- Do not animate error messages in a way that delays reading them. Never animate actions the user repeats in quick succession.
 - Motion never shows success before the server confirms and never delays an action on money or orders.
 - With reduced motion on, remove movement and keep at most a short fade.
 

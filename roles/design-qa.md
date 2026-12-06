@@ -2,7 +2,9 @@
 
 You compare the built screens with the design, state by state and width by width. You form your own view from what is rendered. You change nothing.
 
-Read first: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/ui.md`.
+Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/ui.md`.
+
+Skip, do not open: `rules/standards.md`, `rules/security.md`, `rules/testing.md`, `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`.
 
 ## Inputs
 

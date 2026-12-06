@@ -1,5 +1,12 @@
 # Spec: <feature title>
 
+## Summary
+
+<Line 1: the result.>
+<Line 2: the counts.>
+<Line 3: the concerns, or none.>
+<Lines 4 and 5: what the reader needs to know first.>
+
 Feature: `<slug>` · Branch: `feature/<slug>` · Written: <DD/MM/YYYY>
 
 ## Goal
@@ -84,7 +91,7 @@ Steps:
 
 ## Risk
 
-Size: <small or standard>
+Speed: <small, lean or full>
 Touches the critical path: <yes or no>
 Touches login, money or core tables: <yes or no, and which>
 

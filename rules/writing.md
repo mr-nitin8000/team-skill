@@ -75,4 +75,4 @@ Run the text check on every document you write or change:
 node <SKILL_DIR>/scripts/textcheck.mjs <file or folder>
 ```
 
-It reports semicolons outside code, exclamation marks, hype words, attribution lines and names from the banned list in `config.yml`. Fix every finding. The check is mechanical, so also read the text once for the rules it cannot see.
+It skips fenced code blocks, `data:` URIs and the folders in `writing.ignorePaths` in `config.yml`. It accepts `--config <path>`, looks for the config next to the main worktree when the working folder has none, and prints which config it used. It reports semicolons outside code, exclamation marks, hype words, attribution lines and names from the banned list in `config.yml`. Fix every finding. The check is mechanical, so also read the text once for the rules it cannot see.

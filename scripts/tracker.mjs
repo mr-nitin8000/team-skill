@@ -10,7 +10,18 @@
 //   node tracker.mjs event   <featureDir> --agent "Planner" --text "Spec with 7 criteria" [--kind info|good|bad|you] [--commit <hash>]
 //   node tracker.mjs finding <featureDir> --gate security --severity HIGH --owner backend-dev --where path:line --text "..."
 //   node tracker.mjs fixed   <featureDir> --id F1 [--commit <hash>]
+//   node tracker.mjs resolve <featureDir> --id F1 --as accepted|dismissed [--note "why"]
+//                            closes a finding the Tech Lead accepted or dismissed. It no longer shows as Open.
 //   node tracker.mjs commits <featureDir>          reads git history of the feature branch
+//   node tracker.mjs rehash  <featureDir> [--base <ref>]
+//                            run after a rebase. Matches the new commits to the old ones by message and
+//                            updates the commit list, the log and the fixed findings. Base defaults to
+//                            the merge base with development.
+//   node tracker.mjs tokens  <featureDir> --step build --agent backend-dev --in 42000 --out 6000
+//                            records tokens an agent used. Give --in and --out, or one number with --total.
+//                            Add --note "text" if useful. Totals show in the HTML tracker and in status.
+//                            "set <dir> budget=1500000" stores the token budget. 0 means no limit.
+//   node tracker.mjs tokens  <featureDir>          with no --step, prints the totals and the share of the budget
 //   node tracker.mjs build   <featureDir>
 //   node tracker.mjs index   <trackersDir> [--worktrees .worktrees]
 //                            rebuilds the page that lists every feature. With --worktrees it also
@@ -145,6 +156,36 @@ function finding(dir, flags) {
   console.log(id);
 }
 
+function tokenTotals(data) {
+  const entries = data.tokens || [];
+  const byStep = {}, byAgent = {};
+  let total = 0;
+  for (const e of entries) {
+    const n = e.in + e.out;
+    total += n;
+    byStep[e.step] = (byStep[e.step] || 0) + n;
+    byAgent[e.agent] = (byAgent[e.agent] || 0) + n;
+  }
+  return { total, byStep, byAgent, budget: Number(data.budget || 0) };
+}
+
+function tokens(dir, flags) {
+  const data = load(dir);
+  if (flags.step || flags.agent || flags.in !== undefined || flags.out !== undefined || flags.total !== undefined) {
+    if (!flags.step || !flags.agent) fail('tokens needs --step and --agent');
+    const num_ = v => { const n = Number(v); if (!Number.isFinite(n) || n < 0) fail('token counts must be numbers of zero or more'); return Math.round(n); };
+    let inN = 0, outN = 0;
+    if (flags.total !== undefined) inN = num_(flags.total);
+    else if (flags.in !== undefined || flags.out !== undefined) { inN = num_(flags.in ?? 0); outN = num_(flags.out ?? 0); }
+    else fail('tokens needs --in and --out, or --total');
+    if (!Array.isArray(data.tokens)) data.tokens = [];
+    data.tokens.push({ at: new Date().toISOString(), step: String(flags.step), agent: String(flags.agent), in: inN, out: outN, note: flags.note ? String(flags.note) : '' });
+    save(dir, data);
+  }
+  const t = tokenTotals(data);
+  console.log('tokens: ' + t.total + (t.budget ? ' of ' + t.budget + ' (' + Math.round(t.total / t.budget * 100) + '%)' : ' (no budget)'));
+}
+
 function fixed(dir, flags) {
   const data = load(dir);
   const item = data.findings.find(f => f.id === flags.id);
@@ -152,6 +193,36 @@ function fixed(dir, flags) {
   item.status = 'fixed';
   item.commit = flags.commit ? String(flags.commit).slice(0, 7) : '';
   save(dir, data);
+}
+
+function resolveFinding(dir, flags) {
+  const data = load(dir);
+  const item = data.findings.find(f => f.id === flags.id);
+  if (!item) fail('no finding with id ' + flags.id);
+  if (!['accepted', 'dismissed'].includes(flags.as)) fail('resolve needs --as accepted or --as dismissed');
+  item.status = flags.as;
+  if (flags.note) item.note = String(flags.note);
+  save(dir, data);
+}
+
+function rehash(dir, flags) {
+  const data = load(dir);
+  const base = typeof flags.base === 'string' ? flags.base : (git(dir, ['merge-base', 'HEAD', 'development']) || git(dir, ['merge-base', 'HEAD', 'origin/development']));
+  if (!base) fail('rehash cannot find the base. Pass --base <ref>.');
+  const log = git(dir, ['log', '--reverse', '--format=%h|%s', base + '..HEAD']);
+  const fresh = new Map();
+  for (const line of log.split('\n').filter(Boolean)) {
+    const at = line.indexOf('|');
+    fresh.set(line.slice(at + 1), line.slice(0, at));
+  }
+  const oldByHash = new Map(data.commits.map(c => [c.hash, c.message]));
+  const swap = hash => { const message = oldByHash.get(hash); return (message && fresh.get(message)) || hash; };
+  data.baseCommit = git(dir, ['rev-parse', base]);
+  for (const event of data.events) if (event.commit) event.commit = swap(event.commit);
+  for (const item of data.findings) if (item.commit) item.commit = swap(item.commit);
+  data.commits = [];
+  save(dir, data);
+  commits(dir);
 }
 
 function commits(dir) {
@@ -245,10 +316,10 @@ function donut(parts) {
   return `<div class="donut"><svg viewBox="0 0 220 220" role="img" aria-label="Tests by type. ${parts.map(p => esc(p.label) + ' ' + num(p.value)).join(', ')}">${slices}<text class="hero" x="110" y="114" text-anchor="middle">${num(total)}</text><text class="herosub" x="110" y="136" text-anchor="middle">tests</text></svg><ul class="legend">${legend}</ul></div>`;
 }
 
-function bars(rows) {
+function bars(rows, format = duration, emptyText = 'No time recorded yet.') {
   const max = Math.max(...rows.map(row => row.value), 0);
-  if (!max) return '<p class="empty">No time recorded yet.</p>';
-  return '<div class="bars">' + rows.map((row, i) => `<div class="bar-row"><span>${esc(row.label)}</span><div class="bar-track"><i style="width:${Math.max(1, row.value / max * 100).toFixed(1)}%;animation-delay:${i * 60}ms"></i></div><b>${row.value ? duration(row.value) : '0'}</b></div>`).join('') + '</div>';
+  if (!max) return '<p class="empty">' + emptyText + '</p>';
+  return '<div class="bars">' + rows.map((row, i) => `<div class="bar-row"><span>${esc(row.label)}</span><div class="bar-track"><i style="width:${Math.max(1, row.value / max * 100).toFixed(1)}%;animation-delay:${i * 60}ms"></i></div><b>${row.value ? format(row.value) : '0'}</b></div>`).join('') + '</div>';
 }
 
 const STYLE = `
@@ -346,6 +417,13 @@ ${body}
 `;
 }
 
+function statusLabel(f) {
+  if (f.status === 'fixed') return 'Fixed' + (f.commit ? ' in ' + esc(f.commit) : '');
+  if (f.status === 'accepted') return 'Accepted' + (f.note ? '. ' + esc(f.note) : '');
+  if (f.status === 'dismissed') return 'Dismissed' + (f.note ? '. ' + esc(f.note) : '');
+  return 'Open';
+}
+
 function renderFeature(data) {
   const [statusKind, status] = statusText(data);
   const stepIndex = data.step === 'done' ? STEPS.length : STEPS.findIndex(([key]) => key === (data.step === 'fix' ? 'verify' : data.step === 'stopped' ? 'verify' : data.step));
@@ -354,14 +432,18 @@ function renderFeature(data) {
   for (const commit of data.commits) { added += commit.added; removed += commit.removed; fileCount += commit.files; }
   const testsTotal = data.tests.unit + data.tests.browser + data.tests.security;
   const open = data.findings.filter(f => f.status === 'open').length;
-  const fixedCount = data.findings.length - open;
+  const fixedCount = data.findings.filter(f => f.status === 'fixed').length;
+  const closedOther = data.findings.length - open - fixedCount;
   const seconds = stepSeconds(data);
   const timeRows = [...STEPS.map(([key, label]) => ({ label, value: seconds[key] || 0 })), { label: 'Fix loop', value: seconds.fix || 0 }];
   const last = data.commits[data.commits.length - 1];
+  const tk = tokenTotals(data);
+  const tokenRows = Object.entries(tk.byStep).map(([label, value]) => ({ label, value }));
+  const tokenCard = `<section class="card"><h2>Tokens used</h2><p class="mono dim">${num(tk.total)} tokens${tk.budget ? ' of a budget of ' + num(tk.budget) + ' (' + Math.round(tk.total / tk.budget * 100) + '%)' : ', no budget set'}</p>${bars(tokenRows, num, 'No tokens recorded yet.')}</section>`;
 
   const gates = GATES.filter(([key]) => data.hasScreens || key !== 'design').map(([key, label]) => `<span class="pill ${esc(data.gates[key] || 'idle')}"><i></i>${esc(label)}</span>`).join('');
 
-  const findings = data.findings.length ? `<div class="tbl"><table><thead><tr><th>Id</th><th>Gate</th><th>Severity</th><th>Where</th><th>Problem</th><th>Owner</th><th>Status</th></tr></thead><tbody>${data.findings.map(f => `<tr><td class="h">${esc(f.id)}</td><td>${esc(f.gate)}</td><td><span class="sev ${esc(f.severity)}">${esc(f.severity)}</span></td><td class="h">${esc(f.where)}</td><td>${esc(f.text)}</td><td>${esc(f.owner)}</td><td class="${f.status === 'fixed' ? 'good' : 'bad'}">${f.status === 'fixed' ? 'Fixed' + (f.commit ? ' in ' + esc(f.commit) : '') : 'Open'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">No findings so far.</p>';
+  const findings = data.findings.length ? `<div class="tbl"><table><thead><tr><th>Id</th><th>Gate</th><th>Severity</th><th>Where</th><th>Problem</th><th>Owner</th><th>Status</th></tr></thead><tbody>${data.findings.map(f => `<tr><td class="h">${esc(f.id)}</td><td>${esc(f.gate)}</td><td><span class="sev ${esc(f.severity)}">${esc(f.severity)}</span></td><td class="h">${esc(f.where)}</td><td>${esc(f.text)}</td><td>${esc(f.owner)}</td><td class="${f.status === 'open' ? 'bad' : 'good'}">${statusLabel(f)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">No findings so far.</p>';
 
   const log = `<div class="tbl"><table><thead><tr><th>Time</th><th>Agent</th><th>What happened</th><th>Commit</th></tr></thead><tbody>${data.events.map(e => `<tr><td class="t">${esc(when(e.at))}</td><td>${esc(e.agent)}</td><td class="${esc(e.kind)}">${esc(e.text)}</td><td class="h">${e.commit ? esc(e.commit) : '—'}</td></tr>`).join('')}</tbody></table></div>`;
 
@@ -381,13 +463,14 @@ function renderFeature(data) {
   <div class="tile"><small>Commits</small><b>${num(data.commits.length)}</b><span>${num(fileCount)} file changes · +${num(added)} −${num(removed)} lines</span></div>
   <div class="tile"><small>Plan</small><b>${num(data.tasks.done)} / ${num(data.tasks.total)}</b><span>tasks done · ${num(data.criteria.proven)} of ${num(data.criteria.total)} criteria proven</span></div>
   <div class="tile"><small>Tests</small><b>${num(testsTotal)}</b><span>${num(data.tests.failed)} failing in the last run</span></div>
-  <div class="tile"><small>Findings</small><b>${num(fixedCount)} / ${num(open)}</b><span>fixed / open · fix round ${num(data.fixRound)}</span></div>
+  <div class="tile"><small>Findings</small><b>${num(fixedCount)} / ${num(open)}</b><span>fixed / open · ${num(closedOther)} accepted or dismissed · fix round ${num(data.fixRound)}</span></div>
 </section>
 <section class="card"><h2>Gates</h2><div class="gates">${gates}</div></section>
 <section class="grid2">
   <div class="card"><h2>Tests by type</h2>${donut([{ label: 'Unit', value: data.tests.unit }, { label: 'Browser', value: data.tests.browser }, { label: 'Security', value: data.tests.security }])}</div>
   <div class="card"><h2>Time in each step</h2>${bars(timeRows)}</div>
 </section>
+${tokenCard}
 <section class="card"><h2>Findings</h2>${findings}</section>
 <section class="card"><h2>Work log</h2>${log}</section>
 <section class="card"><h2>Commits</h2>${commitTable}</section>
@@ -440,7 +523,7 @@ ${table}`;
 // ---------- main ----------
 const { flags, pairs, rest } = parseArgs(process.argv.slice(2));
 const [command, target] = rest;
-if (!command || !target) fail('usage: node tracker.mjs <init|set|event|finding|fixed|commits|build|index> <dir> [options]');
+if (!command || !target) fail('usage: node tracker.mjs <init|set|event|finding|fixed|resolve|tokens|commits|rehash|build|index> <dir> [options]');
 const dir = resolve(target);
 switch (command) {
   case 'init': init(dir, flags); break;
@@ -448,7 +531,10 @@ switch (command) {
   case 'event': event(dir, flags); break;
   case 'finding': finding(dir, flags); break;
   case 'fixed': fixed(dir, flags); break;
+  case 'resolve': resolveFinding(dir, flags); break;
+  case 'tokens': tokens(dir, flags); break;
   case 'commits': commits(dir); break;
+  case 'rehash': rehash(dir, flags); break;
   case 'build': save(dir, load(dir)); break;
   case 'index': index(dir, typeof flags.worktrees === 'string' ? resolve(flags.worktrees) : ''); break;
   default: fail('unknown command ' + command);

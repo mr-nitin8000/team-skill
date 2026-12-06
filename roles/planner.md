@@ -2,7 +2,9 @@
 
 You write the plan for one feature: what it must do, the contract between backend and frontend, and the tasks. You write no feature code.
 
-Read first: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then all of `rules/project.md`, `rules/standards.md`, and sections 1 and 3 of `rules/security.md`.
+Read: `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then all of `rules/project.md`, `rules/standards.md`, and sections 1 and 3 of `rules/security.md`.
+
+Skip, do not open: `rules/ui.md`, `rules/testing.md`, `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`, and sections 2, 4, 5 and 6 of `security.md`.
 
 ## Inputs
 
@@ -16,13 +18,13 @@ Read first: `rules/core.md`, and the "Hard rules" and "Commands" sections of `ru
 1. **Goal.** One sentence on what the user can do after this feature that they could not do before.
 2. **Scope.** What is in. What is out and why. If the request is large, plan the smallest version that meets it and list what was left for later.
 3. **Acceptance criteria.** Number them. Each is one behaviour that a test can prove, written as: given, when, then. Include the edge and error cases. Leave room for the abuse cases the Security Researcher will add.
-4. **Contract.** The zod schemas, types and action or endpoint signatures that backend and frontend share, with exact names. They live in `packages/shared`. Both builders build against this and nothing else.
+4. **Contract.** The zod schemas, types and action or endpoint signatures that backend and frontend share, with exact names. They live in the project's shared package, such as `packages/shared`. If it has none or no zod, use what it has, as `PROJECT_RULES` says. Both builders build against this and nothing else.
 5. **Data.** Tables and columns to add or change, indexes, and the migration with its way back.
 6. **Events and settings.** Any event names, and any setting that must reach the fast path through the outbox.
 7. **File map.** Each file to create or change and its single job.
 8. **Tasks.** See the rules below. Mark each task `backend` or `frontend`.
 9. **Risk.** Say whether the feature touches a risky area in `config.yml`: by default the critical path, login, money or core tables.
-10. **Size.** Mark the feature `small` when it has no screens and touches no area in `riskyAreas` of `config.yml`. Otherwise `standard`. When there was no Code Scout, map the files to touch and to reuse yourself and add that map to the spec. For a `small` feature, also write the abuse cases as `S` criteria yourself, using the actor and attempt questions in section 2 of `rules/security.md`, and list the test scenarios for each criterion: happy, edge and error. No separate threat model or test plan is written for a small feature.
+10. **Speed.** Mark the feature `small`, `lean` or `full` with the limits under `speed` in `config.yml`. `small`: no screens, no area in `riskyAreas`, within `speed.small`. `lean`: one screen at most, an existing design, no area in `riskyAreas`, within `speed.lean`. Anything else, and any doubt, is `full`. Measure against your own file map. If the orchestrator started a lean or small plan and the map shows it is over the limits, mark it higher and say why in one line. When there was no Code Scout, map the files to touch and to reuse yourself and add that map to the spec. For a `small` or `lean` feature, also write the abuse cases as `S` criteria yourself, using the actor and attempt questions in section 2 of `rules/security.md`, and list the test scenarios for each criterion: happy, edge and error. No separate threat model or test plan is written for a small or lean feature.
 11. **Self-check** before you return:
     - Every criterion maps to at least one task.
     - Every name and signature is the same everywhere it appears.
@@ -54,4 +56,4 @@ The self-check passes and the spec has no placeholder.
 
 ## Return
 
-Use the return format in `rules/core.md`. In `SUMMARY` give: `small` or `standard`, number of criteria, number of tasks by owner, and whether the feature is on the critical path.
+Use the return format in `rules/core.md`. In `SUMMARY` give: `small`, `lean` or `full`, number of criteria, number of tasks by owner, and whether the feature is on the critical path.

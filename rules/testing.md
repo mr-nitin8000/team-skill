@@ -25,7 +25,7 @@ tests/
 trackers/<feature>/reports/<run-id>/   index.html, videos, traces, screenshots
 ```
 
-Unit tests sit beside the code they test.
+Unit tests follow the project's existing test location. Where there is none, put them beside the code they test.
 
 ## 2. Commands
 
@@ -56,15 +56,19 @@ Pure business rules such as sizing, risk checks and date maths get table-style t
 
 ## 4. Browser tests
 
-- Run **headed** during the loop. Headless is for the pipeline only.
+- Run **headed** in the loop where a display exists. Run headless in CI and unattended runs. Record which was used.
 - One spec file per feature. One `test` per acceptance criterion, named as a sentence: `blocks upload when the file is larger than 5 MB`.
 - Arrange, act, assert. `beforeEach` signs in and navigates.
 - Page objects: one class per page, locators as fields, methods named for what the user does.
 - Selector order: test id, then role, then label or unique text. Avoid classes and long paths.
 - Wait on a real condition: a URL, an element state or a specific network response. Start the wait before the click that triggers it. Never use a fixed sleep.
-- Capture console errors and page errors. Any console error fails the test.
+- Capture console errors and page errors. Any console error fails the test, except an expected one. Chromium logs its own error for a request a test fails on purpose. A test that forces a failed request may list the exact console message it expects, and only that message is allowed.
 - Cover three widths: 390, 768 and 1440.
 - For each journey write the happy case, the edge cases such as empty and limit states, and the error cases such as validation and network failure. Do the riskiest journeys first: login, money, orders.
+
+An unattended run must not open the report. The `qa` script opens it, which blocks. Set the report's `open` option to `never`, or pass `--reporter=line` plus `html` with open set to `never`.
+
+Set `testMatch` in the Playwright config so every suffix runs: `*.spec.*`, `*.sec.*` and `*.api.*`. The default does not run `.sec.ts` or `.api.ts`. Check with `playwright test --list` that the counts match the files.
 
 Settings worth keeping in the Playwright config:
 
@@ -81,7 +85,7 @@ use: {
   actionTimeout: 10_000,
   navigationTimeout: 30_000,
 },
-reporter: [['html'], ['json'], ['junit']],
+reporter: [['html', { open: 'never' }], ['json'], ['junit']],
 ```
 
 ## 5. Test data and login

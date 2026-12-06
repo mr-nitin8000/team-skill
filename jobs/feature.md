@@ -2,21 +2,27 @@
 
 Run the whole loop for one feature, from intake to a pull request into `development`. You are the orchestrator. You manage the process and write no feature code yourself.
 
-Arguments: what to build, as a title or a plain sentence, then an optional design link, then optional flags `--no-screens` and `--critical`. The user may give nothing but the sentence. Never ask for a design link or for the flags. A feature on the critical path, as `rules/project.md` defines it, gets `--critical`.
+Arguments: what to build, as a title or a plain sentence, then an optional design link, then optional flags `--no-screens`, `--critical` and `--speed full|lean|small`. The user may give nothing but the sentence. Never ask for a design link or for the flags. A feature on the critical path, as `rules/project.md` defines it, gets `--critical`.
 
 Before you start, if `.claude/team-skill/project.md` does not exist in the repository, run `jobs/setup.md` and come back. Then read `CONFIG`, `PROJECT_RULES` and `rules/core.md`. Read `rules/branching.md` when you create a branch. Do not read the role files or the other rules files. The agents read those.
 
 ## How you work
 
-- **You dispatch, agents do.** Each agent is a fresh subagent given one role file. Use `templates/dispatch.md` for every dispatch. Pass paths, never pasted content. Never pass your own conversation.
+- **You dispatch, agents do.** Each agent is a fresh subagent given one role file. Use `templates/dispatch.md` for every dispatch. Never pass your own conversation.
+- **Same order every time.** A dispatch has a shared prefix first, identical byte for byte for every agent, and the task last. See "Fixed order" in `templates/dispatch.md`. The provider caches the prefix, so a prefix that drifts costs full price.
+- **Pass by path, not by paste.** The spec, plan, threat model, test plan and findings are files in `F/docs` and `F/findings`. A dispatch names the file and the section the agent needs, for example `spec.md` section "Contract" for a backend task, or `findings/round-2.md` section "frontend-dev" for a fixer. The agent reads that section and no more. You read only the summary at the top of each file.
 - **Agents that do not share files run in parallel.** Send their dispatches in one message. Agents that could touch the same file run one after another.
 - **Verifiers never see the builders' reports.** They get the spec and the code.
-- **After every agent returns,** check that the commits it names exist with `git log`. Read only the five-line summary at the top of its detail file. Open the rest only when the status is not `DONE` or a gate failed. Then update the tracker.
-- **Model per agent.** Pass the model that `config.yml` lists under `models` for that role on every dispatch. `inherit` means the model of this session. Cheap roles run on a small model on purpose.
-- **Spend tokens where judgement is needed.** Scripts do the mechanical work: the tracker, the text check, the diff file. Never ask an agent to do what a script does.
+- **After every agent returns,** check that the commits it names exist with `git log`. Read only the five-line summary at the top of its detail file. Open the rest only when the status is not `DONE` or a gate failed. Record the tokens it used (see "Token budget"). Then update the tracker.
+- **Model per agent.** Pass the model that `config.yml` lists under `models` for that role on every dispatch, with `smallModels` or `leanModels` on top for a small or lean feature. `inherit` means the model of this session. Cheap roles run on a small model on purpose. Mechanical work that still needs an agent, such as fixing text check lines or rerunning a gate the cache says is stale, uses the `mechanical` model.
+- **Spend tokens where judgement is needed.** Scripts do the mechanical work: the tracker, the text check, the diff file. Never ask an agent to do what a script does. Gates that are mechanical use the gate result cache in `rules/core.md`: an unchanged tree is not checked twice. The cache never stands in for browser tests, the security suite, design QA, code review or the audit.
 - **`NEEDS_CONTEXT`:** answer from the spec or the rules if you can. If not, ask the Tech Lead. If the Tech Lead cannot answer, ask the user one precise question. Then dispatch again with the answer.
 - **`BLOCKED`:** change something before trying again: more context, a smaller task, or the Tech Lead's view. Never repeat the same dispatch unchanged.
 - **Keep your own messages to the user short.** Say which step finished and what comes next. The tracker holds the detail.
+
+## When an agent dies
+
+A subagent can stop on an API error or a usage limit. Record the stop in the tracker with `TRK event`. Then either resume the same role from its own transcript, or start that role again from its dispatch file. Never mark its gate passed. A gate passes only on a finished verdict.
 
 ## Where the tracker lives
 
@@ -24,54 +30,61 @@ While a feature is in progress its tracker is in the feature worktree: `.worktre
 
 Tracker commands are run with the feature worktree as the working directory. `TRK` below means `node <SKILL_DIR>/scripts/tracker.mjs` and `F` means `trackers/<slug>` inside that worktree. `FEATURE_DIR` in a dispatch is the absolute path of `F`.
 
+A sub-worktree, such as `--backend` or `--frontend`, has the same `FEATURE_DIR`. Reports and tracker files are always written to the feature worktree's `trackers/<slug>/` folder by absolute path, never into a sub-worktree. In this file `F/docs` means `trackers/<slug>/docs`, the feature's documents. It is not the repository's own `docs/` folder.
+
+Every dispatch gives absolute paths to `PROJECT_RULES` and `CONFIG`. They live in the main checkout and are not committed, so a worktree does not have them.
+
 To find every feature, look in both places: `trackers/*/data.json` in the main checkout and `.worktrees/*/trackers/*/data.json`. When a slug appears in both, the one updated last is current. A feature is **in progress** when its `step` is anything but `done`.
 
 After every step:
 
 1. `TRK commits F` to record new commits.
-2. `TRK set F step=<next step>` and any counts that changed.
+2. `TRK set F step=<next step>` and any counts that changed. Run `TRK tokens F` and follow "Token budget".
 3. `TRK event F --agent "<who>" --text "<what happened>"` for each thing worth a line in the log. Write these as plain sentences with no semicolons.
 4. Run the unslop pass for that step, as the table in "Unslop pass" says. For most steps it is a script, not an agent.
 5. Commit the tracker folder: `docs(tracker): <slug> after <step>`.
 
 ## Preflight
 
-1. Parse the arguments. When the text is a long sentence, make a short title of at most six words from it and keep the sentence as the description for the agents. Make the slug from the title: lower case, words joined by hyphens, at most five words, for example "Invoice PDF export" becomes `invoice-pdf-export`. Use it as it comes out. The branch is `feature/<slug>`.
+1. Parse the arguments. When the text is a long sentence, make a short title of at most six words from it and keep the sentence as the description for the agents. Make the slug from the title: lower case, words joined by hyphens, at most five words, for example "Invoice PDF export" becomes `invoice-pdf-export`. Use it as it comes out. The branch is `feature/<slug>`. A module prefix, as in `feature/<module>-<slug>`, is optional.
 2. Check the repository:
    - It is a git repository.
    - The working tree of the main checkout is clean, leaving out `.claude/team-skill/`. If it is not, stop and list what is uncommitted. Do not stash or discard anything.
    - The `development` branch exists. If it is missing, create it locally from the default branch, as in `jobs/setup.md`, and tell the user. Never push it.
 3. If a tracker for this slug exists in either place, stop and suggest `resume`.
-4. If there is no design link and no `--no-screens` flag, the Designer decides in step 2 whether the feature needs screens and designs them. Do not ask the user. When the request plainly has no screen, such as an API, a job or an integration, add `--no-screens` yourself and save the Designer dispatch.
-5. If another feature is in progress, remember it for the parallel check in step 2.
+4. **Choose the speed**, as in "Choosing the speed" below. Record it right after `TRK init` in step 1.
+5. If there is no design link and no `--no-screens` flag, the Designer decides in step 2 whether the feature needs screens and designs them. Do not ask the user. When the request plainly has no screen, such as an API, a job or an integration, add `--no-screens` yourself and save the Designer dispatch.
+6. If another feature is in progress, remember it for the parallel check in step 2.
 
 ## Step 1: Intake
 
 1. Make sure `.worktrees/` and `trackers/index.html` are ignored. If neither `.gitignore` nor `.git/info/exclude` lists them, add both lines to `.git/info/exclude` now. Also add them to `.gitignore` on the feature branch in step 3 below, so the rule reaches `development` through the pull request.
 2. Get the latest `development`. If the repository has a remote, run `git fetch origin development` and use `origin/development` as the start point. With no remote, use the local `development`.
    `git worktree add .worktrees/<slug> -b feature/<slug> <start point>`
-3. In the worktree, install dependencies and run the baseline with the commands in `rules/project.md`, section "Commands". If the baseline fails, stop and report it. In a repository with no code yet there is no baseline. Say so in the log and continue.
-4. `TRK init F --title "<title>" --branch feature/<slug> [--design <link>] [--no-screens] [--critical]`
-5. Tell the user the full path of the tracker page: `.worktrees/<slug>/trackers/<slug>/index.html`.
+3. On Windows run `git config core.longpaths true` in the repository. In the worktree, install dependencies from the main lockfile and run the baseline with the commands in `rules/project.md`, section "Commands". Use the scripts that exist. Mark a missing script as `none` and skip it without failing. If there is no build script, record `no build script` in the tracker. Save each passing baseline command in the gate cache (`rules/core.md`), so the first build check does not repeat it on an unchanged tree. If a baseline that exists fails, stop and report it. In a repository with no code yet there is no baseline. Say so in the log and continue.
+4. **Test tooling.** Install the test tooling the plan needs, such as Playwright and its browser, once, here. Commit the lockfile and the generated config as a `chore` commit. This tooling counts as approved. Any other new dependency needs a Tech Lead decision. If `npm install` made files such as `package-lock.json`, commit them in the same `chore` commit.
+5. `TRK init F --title "<title>" --branch feature/<slug> [--design <link>] [--no-screens] [--critical]`
+6. `TRK set F speed=<full|lean|small> budget=<budget.tokens from CONFIG>`. Make `CACHE_DIR` (`.claude/team-skill/cache/`) if it is missing.
+7. Tell the user the full path of the tracker page: `.worktrees/<slug>/trackers/<slug>/index.html`.
 
 ## Step 2: Understand
 
 Dispatch in parallel:
 
 - **Design Reader** (`roles/design-reader.md`) with the design link, when there is one.
-- **Designer** (`roles/designer.md`) when there is no design link and no `--no-screens`. If it returns `no screens`, run `TRK set F hasScreens=false` and treat the feature as having no screens from here on.
-- **Code Scout** (`roles/code-scout.md`) with the title and description. Skip it for a feature with no screens in a repository with fewer source files than `scoutMinFiles` in `config.yml`. The Planner then maps the code itself.
+- **Designer** (`roles/designer.md`) when there is no design link and no `--no-screens`, and the speed is not `lean`. A lean feature uses the existing design and tokens and never gets a Designer. If it returns `no screens`, run `TRK set F hasScreens=false` and treat the feature as having no screens from here on.
+- **Code Scout** (`roles/code-scout.md`) with the title and description. Skip it for a feature with no screens in a repository with fewer source files than `scoutMinFiles` in `config.yml`. The Planner then maps the code itself. The Scout keeps the repository map in `CACHE_DIR/map.md` with the git hash it describes. On a later feature, if the hash is the same it scans nothing, and if it differs it re-scans only `git diff --name-only <cached hash> HEAD`. `CACHE_DIR` is not committed.
 
 Then:
 
 - If another feature is in progress, dispatch the **Tech Lead** (job 2) with both code maps. If the answer is no, set `"waitingFor=the feature ahead of it"`, tell the user the order, and stop here.
-- If the Design Reader's spec has open questions, ask the user all of them in one message and add the answers to the design spec. The Designer does not leave questions. It records its choices for the Tech Lead.
+- If the Design Reader's spec has open questions, ask the user all of them in one message and add the answers to the design spec. In an unattended run follow "When the user cannot be asked" in `rules/core.md`. The Designer does not leave questions. It records its choices for the Tech Lead.
 
 ## Step 3: Plan
 
-1. Dispatch the **Planner** (`roles/planner.md`). It marks the feature `small` or `standard` in the spec.
-2. For a `standard` feature, dispatch in parallel the **Security Researcher** (job 1, threat model) and the **QA Engineer** (job 1, test plan). For a `small` feature skip both. Ids stay apart: the threat model numbers its cases `S1`, `S2` and so on, the test plan numbers its cases `Q1`, `Q2` and so on. The Planner has already written the abuse cases and the test scenarios into the spec, and both agents still verify the result in step 5.
-3. For a `standard` feature, dispatch the **Tech Lead** (job 1, plan check). A `small` feature goes straight to step 4.
+1. Dispatch the **Planner** (`roles/planner.md`). It marks the speed `small`, `lean` or `full` in the spec.
+2. For a `full` feature, the order is fixed: the **Security Researcher** (job 1, threat model) first, after the Planner has returned, because it reads the spec. When it returns, the **QA Engineer** (job 1, test plan, from `templates/test-plan.md`), because the test plan maps the `S` cases from the threat model. Never run them in parallel and never start the test plan first, or the plan is checked and reworked twice. For a `small` or `lean` feature skip both. Ids stay apart: the threat model numbers its cases `S1`, `S2` and so on, the test plan numbers its cases `Q1`, `Q2` and so on. The Planner has already written the abuse cases and the test scenarios into the spec, and both agents still verify the result in step 5.
+3. For a `full` feature, dispatch the **Tech Lead** (job 1, plan check, written from `templates/plan-check.md`) only now, after both the threat model and the test plan exist, so the plan is checked once. A `small` or `lean` feature goes straight to step 4.
    - `CHANGES_NEEDED`: send each numbered change to the author of that document. Spec changes go to the Planner, test plan changes to the QA Engineer, threat model changes to the Security Researcher. Then run the plan check again. After two rounds of changes, ask the user.
    - `APPROVED`: a routine plan. Record `Gate A: routine plan, approved by the Tech Lead`.
    - `APPROVED_NEEDS_USER`: a risky plan. Set `"waitingFor=your plan approval"`. Show the user the goal, the criteria, the risk reason and the path of the spec. Wait. Apply any change they ask for through the Planner.
@@ -91,17 +104,44 @@ A `small` feature has no screens and touches no risky area. Most of the cost of 
 | Verify | Security Researcher and QA Engineer in parallel. No Code Reviewer |
 | Audit | Tech Lead, who also does the plan check and the code review |
 
-Use `smallModels` from `config.yml` for these roles. The Planner runs before the size is known, so give it `smallModels.planner` whenever the feature has no screens and is not marked `--critical`. If it then marks the feature `standard`, the rest of the loop uses `models`. If the Tech Lead, a verifier or a fix finds that the feature touches a risky area after all, switch it to `standard`: set `risk=risky`, ask the user for plan approval and run the missing agents before going on.
+Use `smallModels` from `config.yml` for these roles. The Planner runs before the size is known, so give it `smallModels.planner` whenever the feature has no screens and is not marked `--critical`. If it then marks the feature `full`, the rest of the loop uses `models`. If the Tech Lead, a verifier or a fix finds that the feature touches a risky area after all, switch it to `full`: set `risk=risky`, ask the user for plan approval and run the missing agents before going on.
+
+## Choosing the speed
+
+The speed decides how many agents run. It never decides whether a gate runs. Review, security, QA, design and the audit all happen at every speed, merged into fewer agents at `lean` and `small`. The limits are under `speed` in `config.yml`.
+
+1. If the user gave `--speed`, or `speed.mode` in `CONFIG` is not `auto`, use that. A risky area still forces `full`.
+2. Otherwise, in preflight, pick a provisional speed from the request:
+   - `--critical`, or a request that names an area in `riskyAreas`: `full`.
+   - No screens and plainly small, such as one endpoint or one job: `small`.
+   - A change to one existing screen with no new data, such as a text, a color, a spacing fix, one component or one screen tweak: `lean`.
+   - Anything else, and any doubt: `full`.
+3. The Planner confirms it in the spec with the limits in `speed.small` or `speed.lean`: files to touch, changed lines estimated, screens, new dependency, API or schema change. Over a limit, the speed goes up to `full`. Record the confirmed speed with `TRK set F speed=<speed>`.
+4. Speed only goes up. If the Tech Lead, a verifier or a fix finds a risky area, a second screen, a new API, a schema change or a new dependency, switch to `full`: set `risk=risky` when it is a risky area, ask the user for plan approval, and run the agents that were left out before going on.
+
+## Lean features
+
+A lean feature is a small change to an existing screen: a text, a color, a spacing fix, one component, one screen tweak, with no risky area. It uses the design and tokens the project already has, so most of the cost of a full run, the Designer, the threat model, the test plan, the plan check and three verifiers, is not needed. The gates stay. They are merged.
+
+| Step | Lean feature |
+|---|---|
+| Understand | No Designer. Design Reader only when the user gave a design link. Code Scout only above `scoutMinFiles`, from the cached map |
+| Plan | Planner only, on `leanModels.planner`. A short spec with the goal, the criteria, the abuse cases as `S` criteria, the one screen and the files. No threat model, no test plan, no plan check. Record `Gate A: lean plan, checked at the audit` |
+| Build | One small Frontend Dev dispatch in the feature worktree, with the existing design and tokens. No contract task, no Backend Dev, no sub-worktrees. Text check by script. One unslop agent in `screens` mode |
+| Verify | In parallel: the **Lean Verifier** (`roles/lean-verifier.md`), one agent that does the code review, the accessibility check and the design check and sets `gates.review` and `gates.design`. The **Security Researcher**, quick pass (job 2, lean). The **QA Engineer**, affected tests only (job 2, lean) |
+| Audit | Tech Lead: plan check, code check, audit, rebase and pull request, as for a small feature |
+
+The fix loop is the same as for any speed. The Security quick pass and the Lean Verifier return `DONE_WITH_CONCERNS` when they find the change is not lean, and step 4 of "Choosing the speed" applies.
 
 ## Step 4: Build
 
-A feature with no screens skips items 1, 2 and 4. One Backend Dev dispatch builds everything in the feature worktree.
+A lean feature skips items 1 to 4 and uses one Frontend Dev dispatch in the feature worktree. A feature with no screens skips items 1, 2 and 4. One Backend Dev dispatch builds everything in the feature worktree. Parallel agents follow "Parallel agents and processes" in `rules/core.md`: own worktree, own `QA_PORT`, no shared stores.
 
 1. **Contract first.** Dispatch the **Backend Dev** with only the contract task, in the feature worktree. It commits the shared schemas and types.
 2. **Sub-worktrees.** From that commit create `feature/<slug>--backend` and `feature/<slug>--frontend`, each in its own worktree under `.worktrees/`.
 3. Dispatch in parallel the **Backend Dev** (`roles/backend-dev.md`) and the **Frontend Dev** (`roles/frontend-dev.md`), each with its own worktree. A feature with no screens gets only the Backend Dev and needs no sub-worktrees.
 4. When both return `DONE`, merge both sub-branches into the feature branch, remove the sub-worktrees and delete the sub-branches.
-5. **Build check** in the feature worktree: build, type check, lint, the whole unit suite. If it fails, send the failure to the owner as a fix and repeat.
+5. **Build check** in the feature worktree: build, type check, lint, the whole unit suite. Use the scripts that exist and skip missing ones as `none`. Use the gate result cache in `rules/core.md`: a gate that passed on this tree is cited, not run again. After a build step the tree has changed, so expect a real run. The build check does not run browser tests. A failure goes to the owner as a fix, written to `F/findings/build-check.md`. Fixes there follow the fix loop rules but do not count as a verify round. Repeat until it passes.
 6. `TRK set F tasks.done=<n> tests.unit=<n>`.
 
 ## Step 5: Verify
@@ -109,14 +149,14 @@ A feature with no screens skips items 1, 2 and 4. One Backend Dev dispatch build
 1. Write the diff file `F/docs/diff-round-<n>.md`: the commit list, the stat, and `git diff -U10 <base>..HEAD` leaving out `trackers/`.
 2. If `rules/project.md` names a sandbox, make sure the test environment runs in it.
 3. `TRK set F step=verify gates.review=running gates.security=running gates.qa=running gates.design=running`.
-4. Dispatch all four in parallel. A `small` feature gets only the Security Researcher and the QA Engineer, and the review gate is left idle until the audit:
+4. Dispatch all four in parallel. A `small` feature gets only the Security Researcher and the QA Engineer, and the review gate is left idle until the audit. A `lean` feature gets the Lean Verifier, the Security Researcher and the QA Engineer, as in "Lean features". Give each the sections it needs, not the whole spec:
    - **Code Reviewer** (`roles/code-reviewer.md`) with the spec and the diff file
    - **Security Researcher** (job 2)
    - **QA Engineer** (job 2)
    - **Design QA** (`roles/design-qa.md`). Skip for a feature with no screens and leave that gate idle.
 5. For a critical-path feature, the QA dispatch also asks for the extra checks that `rules/project.md` lists for the critical path.
 6. Record each gate result with `TRK set F gates.<name>=pass|fail`. Record every finding with `TRK finding F ...`. Update `tests.browser`, `tests.security`, `tests.failed` and `criteria.proven`.
-7. Run the whole test suite in the feature worktree, including the tests the verifiers committed. A red suite counts as a failed gate for the owner of the failing test.
+7. Screenshots for review go to a per-run folder, `F/reports/run-<n>/`. The committed set is overwritten only by the final run. Run the whole test suite in the feature worktree, including the tests the verifiers committed. A red suite counts as a failed gate for the owner of the failing test.
 8. If every gate passed and the suite is green, go to step 6. Otherwise enter the fix loop.
 
 ## Fix loop
@@ -124,12 +164,12 @@ A feature with no screens skips items 1, 2 and 4. One Backend Dev dispatch build
 The limit is `fixRounds` in `config.yml`.
 
 1. Increase the round: `TRK set F step=fix fixRound=<n>`.
-2. Write `F/findings/round-<n>.md`: every open finding, grouped by owner, with the verifier's file and the failing test for each. Include all `CRITICAL`, `HIGH` and `MEDIUM` findings. List `LOW` findings at the end as optional.
+2. Write `F/findings/round-<n>.md`: every open finding, grouped under one `## <owner>` heading per owner so each Fixer reads only its own section, with the verifier's file and the failing test for each. Include all `CRITICAL`, `HIGH` and `MEDIUM` findings. List `LOW` findings at the end as optional.
 3. Dispatch the **Fixer** (`roles/fixer.md`) for each owner that has findings. Run them one after another in the feature worktree.
-4. A finding marked `Disputed` goes to the **Tech Lead** (job 3). Follow the decision.
+4. A finding marked `Disputed` goes to the **Tech Lead** (job 3), who writes the ruling from `templates/dispute-ruling.md`. Follow the decision. On `UPHELD` the ruling names the role that changes the test, which is the verifier who owns it. That change is its own commit and comes before the fix.
 5. Run the build check.
 6. Mark fixed findings: `TRK fixed F --id <id> --commit <hash>`.
-7. Run again only the gates that failed, each with a fresh agent that is given `round-<n>.md`. When only the audit failed, run the gate that owns each failing item. The security gate also runs again, with its whole suite, whenever a fix touched sign-in, access checks or money.
+7. After any fix round, run the full unit suite and the fast gates: build, types, lint and unit tests, through the gate result cache. Give the Code Reviewer the fix diff. Browser, design and security gates run again only when the diff touches what they cover. The Tech Lead decides this and it is written in the tracker, in a re-check document from `templates/recheck.md`. Each re-run gate uses a fresh agent that is given `round-<n>.md`. Every verifier and QA re-check covers only the files changed since the previous round, `git diff --name-only <previous round head>..HEAD`, and the files that depend on them, as `rules/core.md` says under "Re-checks after a fix round". Put the list of both in the dispatch as an input file, `F/docs/changed-round-<n>.md`. Record the head of each round in `F/docs/diff-round-<n>.md`. The first round was a full read, and nothing is skipped that a fix could have affected. When only the audit failed, run the gate that owns each failing item. The security gate also runs again, with its whole suite, whenever a fix touched sign-in, access checks or money.
    If a fix touches an area in `riskyAreas` that the approved plan did not, ask the user before the fix is committed.
 8. All gates pass: go to step 6. A gate still fails and rounds remain: next round. No rounds remain: stop.
 
@@ -141,17 +181,28 @@ The limit is `fixRounds` in `config.yml`.
 2. Dispatch the **Tech Lead** (job 4).
 3. `AUDIT_FAILED`: treat the failing items as findings and go to the fix loop. It counts as a round.
 4. `AUDIT_PASSED`: the pull request is open.
+   - The Tech Lead's rebase changes commit hashes the tracker has recorded. After the rebase run `TRK rehash F` so the links stay true.
    - Write `F/reports/feature-report.md` from `templates/feature-report.md`.
    - `TRK set F gates.audit=pass "waitingFor=your merge" prUrl=<pull request link>` and add the final log entries.
    - Run the unslop pass in text mode. Commit the tracker folder, and push it when the project has a remote, so the pull request shows it.
    - Rebuild the list of all features from the main checkout: `TRK index trackers --worktrees .worktrees`.
 5. Tell the user: the pull request link, the tracker path, and the three report paths. Say plainly that the loop does not merge.
 
+## Token budget
+
+`budget` in `config.yml` sets `tokens` and `ask_at`. `tokens: 0` means no limit and this section is skipped.
+
+1. After every agent returns, record what it used: `TRK tokens F --step <step> --agent <role> --in <n> --out <n>`. Use the usage the host reports for that agent. If the host gives one number, use `--total <n>`. If it gives none, use `--total` with `--note estimate` and an estimate from the size of the files the agent read and wrote. Record your own use as agent `orchestrator` at the end of each phase.
+2. After each phase run `TRK tokens F`. The phases are Understand, Plan, Build, Verify, each fix round and Audit. It prints the total and the share of the budget.
+3. At or above `ask_at` of the budget, stop before the next phase. Run `TRK set F "waitingFor=your decision on the token budget"`. Tell the user the total, the budget, the phase that just finished, the phases left and a rough estimate of what they cost, marked as an estimate. Offer two choices: raise the budget and go on, or stop here. Wait for the answer. A pause never skips or shortens a gate. If the user raises the budget, run `TRK set F budget=<new>` and clear `waitingFor`.
+4. At 100 percent ask again, even if the user already said to go on at `ask_at`, unless they raised the budget. Never start an agent past the budget without an answer. Never exceed it silently.
+5. In an unattended run follow "When the user cannot be asked" in `rules/core.md`. Write the question, finish the phase that is running, then stop with a stop report that says the budget was reached. Do not start the next phase.
+
 ## After the merge
 
 When the user says the pull request is merged, or `resume` finds it merged:
 
-1. Remove the feature's worktrees and local branches. Run `git worktree prune`.
+1. Check for leftover processes the agents started and stop them. Then remove the feature's worktrees and local branches. On Windows, clean `node_modules` in a worktree before removing it. Run `git worktree prune`.
 2. `TRK set F step=done waitingFor=` on `development` after pulling, then commit the tracker.
 3. **Lessons.** If the same kind of finding appeared in two rounds, or in an earlier feature too, add one line to `trackers/lessons.md` saying what to do differently. Planner and builders read that file at the start of every feature.
 
@@ -164,7 +215,7 @@ The pass runs after every step. To keep cost low, text is checked by a script an
 | Intake | Nothing. It produces only the tracker |
 | Understand | Script: `node <SKILL_DIR>/scripts/textcheck.mjs F/docs` |
 | Plan | Script, on `F/docs` |
-| Build | Script on `F/docs`. Then one **unslop agent** (`roles/unslop.md`) in `code` mode for a standard feature, plus `screens` mode when the feature has screens |
+| Build | Script on `F/docs`. Then one **unslop agent** (`roles/unslop.md`) in `code` mode for a `full` feature, plus `screens` mode when the feature has screens. A lean feature gets `screens` mode only. The script result goes through the gate cache, so an unchanged folder is not checked again |
 | Each fix round | Script on `F/findings`. The unslop agent in `screens` mode only when a screen changed |
 | Audit and pull request | Script, on `F/reports` and `F/docs` |
 
@@ -178,5 +229,5 @@ The unslop agent's commits are recorded like any other. If it reports something 
 - Touch production systems or call a third-party system the project marks as off limits
 - Skip a gate, lower a severity or start a round beyond the limit
 - Skip git hooks or force push
-- Add infrastructure or a dependency outside the approved list without asking
+- Add infrastructure or a dependency without asking, other than the test tooling installed at intake
 - Let a builder verify its own work

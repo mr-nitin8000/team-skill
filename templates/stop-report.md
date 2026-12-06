@@ -1,5 +1,12 @@
 # Stop report: <feature title>
 
+## Summary
+
+<Line 1: the result.>
+<Line 2: the counts.>
+<Line 3: the concerns, or none.>
+<Lines 4 and 5: what the reader needs to know first.>
+
 <DD/MM/YYYY> · Branch `feature/<slug>` · Stopped after fix round <n> of <limit>
 
 The loop stopped because a gate is still failing after the allowed number of fix rounds. No more work will be done until you choose.

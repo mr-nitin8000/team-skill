@@ -33,6 +33,8 @@ Each project keeps its own settings in `.claude/team-skill/` at the root of its 
 - `PROJECT_RULES` is `.claude/team-skill/project.md`. Wherever any file of this skill says `rules/project.md`, it means this file.
 - `CONFIG` is `.claude/team-skill/config.yml`. Wherever any file of this skill says `config.yml`, it means this file.
 
+`CACHE_DIR` is `.claude/team-skill/cache/`. It holds the Code Scout's repository map and the gate result cache. It is never committed.
+
 If they do not exist yet, `jobs/setup.md` creates them from the code. The copies inside `SKILL_DIR` are only the templates.
 
 ## Route the command
@@ -41,7 +43,7 @@ Take the first word of the arguments. Read the matching file in full and follow 
 
 | First word | Read and follow | The rest of the arguments |
 |---|---|---|
-| `feature` | `jobs/feature.md` | What to build, an optional design link, optional `--no-screens` and `--critical` |
+| `feature` | `jobs/feature.md` | What to build, an optional design link, optional `--no-screens`, `--critical` and `--speed full|lean|small` |
 | `setup` | `jobs/setup.md` | None |
 | `resume` | `jobs/resume.md` | A feature slug |
 | `status` | `jobs/status.md` | None |
@@ -51,7 +53,7 @@ Take the first word of the arguments. Read the matching file in full and follow 
 | `hotfix` | `jobs/hotfix.md` | A short name in quotes |
 | A role name | `roles/<role>.md` | A feature slug, then what the user wants that role to do |
 
-Role names: `tech-lead`, `designer`, `design-reader`, `code-scout`, `planner`, `backend-dev`, `frontend-dev`, `fixer`, `code-reviewer`, `security-researcher`, `qa-engineer`, `design-qa`, `unslop`.
+Role names: `tech-lead`, `designer`, `design-reader`, `code-scout`, `planner`, `backend-dev`, `frontend-dev`, `fixer`, `code-reviewer`, `security-researcher`, `qa-engineer`, `design-qa`, `lean-verifier`, `unslop`.
 
 **A role name** runs one role by hand, outside the loop. Dispatch one subagent with `templates/dispatch.md`, the role file, and `trackers/<slug>` as its feature folder. Record what it did in that feature's tracker.
 
@@ -86,6 +88,10 @@ Role names: `tech-lead`, `designer`, `design-reader`, `code-scout`, `planner`, `
 The unslop pass runs after every step. The tracker is updated after every commit.
 
 A small feature, with no screens and no risky area, runs a shorter loop of five agents: Planner, Backend Dev, Security Researcher, QA Engineer and Tech Lead. See "Small features" in `jobs/feature.md`.
+
+A lean feature, a small change to one existing screen with no risky area, has no Designer and one combined verifier for review, accessibility and design. It runs a Planner, a Frontend Dev, the Lean Verifier, a Security quick pass, QA on the affected tests and the Tech Lead. `speed` in `config.yml` sets the limits, and `auto` picks full, lean or small. The gates are the same at every speed. See "Choosing the speed" and "Lean features" in `jobs/feature.md`.
+
+Tokens are recorded per agent in the tracker and compared with `budget` in `config.yml` after every phase. At `ask_at` of the budget the loop pauses and asks. Mechanical gates reuse a cached pass when nothing changed. Both are described in `jobs/feature.md` and `rules/core.md`.
 
 ## Rules that hold in every job
 

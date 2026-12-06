@@ -11,7 +11,7 @@ Three protected branches map to the three environments. Nothing is pushed to the
 | `production` | What runs live | none | none | none | User |
 | `staging` | The release candidate, in the sandbox | none | `production` | Merge commit, same commits | User |
 | `development` | Finished, audited features | none | `staging`, through a release branch | none | User |
-| `feature/<module>-<name>` | One feature, built by the loop | `development` | `development` | Squash, one commit per feature | Tech Lead opens the pull request. User merges |
+| `feature/<slug>` | One feature, built by the loop | `development` | `development` | Squash, one commit per feature | Tech Lead opens the pull request. User merges |
 | `release/vX.Y.Z` | A frozen set of features for one version | `development` | `staging` | Merge commit | User |
 | `hotfix/<name>` | An urgent fix for production | `production` | `production`, then `staging` and `development` | Merge commit | User |
 
@@ -19,12 +19,12 @@ Three protected branches map to the three environments. Nothing is pushed to the
 
 ## Feature branch
 
-1. The orchestrator creates `feature/<module>-<name>` from the latest `development`, in its own worktree under `.worktrees/`.
-2. When backend and frontend build in parallel, each gets a sub-branch and worktree: `feature/<module>-<name>--backend` and `--frontend`. Their file scopes do not overlap. The orchestrator merges both sub-branches into the feature branch after the build check and deletes them.
+1. The orchestrator creates `feature/<slug>` from the latest `development`, in its own worktree under `.worktrees/`.
+2. When backend and frontend build in parallel, each gets a sub-branch and worktree: `feature/<slug>--backend` and `--frontend`. Their file scopes do not overlap. The orchestrator merges both sub-branches into the feature branch after the build check and deletes them.
 3. The loop builds and verifies on the feature branch in small commits.
 4. After the four gates are green, the Tech Lead audits, then rebases the feature branch on the latest `development`.
 5. Conflicts are resolved one feature at a time. The Tech Lead resolves mechanical conflicts. A conflict in logic goes back to the agent that owns the file. Neither side's change is dropped.
-6. A rebase changes the code under test, so the whole suite runs again on the rebased branch.
+6. A rebase changes the code under test, so the whole suite runs again on the rebased branch. If the branch has merge commits from the build step, rebase with `--rebase-merges` or squash the branch first, and record which. A rebase changes commit hashes, so run `tracker.mjs rehash` afterwards.
 7. The Tech Lead opens the pull request into `development` with the audit, test and security reports linked.
 8. The user merges. The worktrees and the feature branch are removed after the merge.
 
@@ -34,6 +34,12 @@ Worktree safety:
 - After creating a worktree, install dependencies and run the baseline with the commands in `rules/project.md`. Report any baseline failure before changing code.
 - Remove only worktrees this feature created. Run `git worktree prune` afterwards.
 - Never work directly on `development`, `staging` or `production`.
+
+### Windows
+
+- Set `git config core.longpaths true` in the repository at intake. Without it `git add` of screenshots and `git worktree remove` can fail with "Filename too long".
+- Keep `node_modules` out of worktrees by installing from the main lockfile, or clean them before removal.
+- Remove a worktree only after every process in it is stopped.
 
 ## Release
 
@@ -67,7 +73,7 @@ If these protections are missing, say so in the report. Setting them needs repos
 ## Names and versions
 
 ```
-feature/invoices-pdf-export     feature/<module>-<name>
+feature/invoice-pdf-export      feature/<slug>, a module prefix is optional
 release/v1.3.0                  one per version
 hotfix/otp-rate-limit           from production
 ```

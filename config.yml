@@ -29,9 +29,12 @@ productionApproval: user
 deployWindow: any time
 
 # Model for each role. "inherit" is the model of the session that runs the loop.
-# Search and clean-up run on the smallest model. Building and checking run on the middle one.
+# Search, clean-up and mechanical checks run on the smallest model. Building and checking run on the middle one.
 # Planning, security and the Tech Lead keep the strongest, because their mistakes cost the most.
+# "mechanical" is for any agent whose only job is to run a command and report it: a text check fix,
+# a tracker update, a lint, test or build rerun after the gate cache says it is needed. Do not use it for judgement.
 models:
+  mechanical: haiku
   code-scout: haiku
   unslop: haiku
   design-reader: sonnet
@@ -42,6 +45,7 @@ models:
   code-reviewer: sonnet
   qa-engineer: sonnet
   design-qa: sonnet
+  lean-verifier: sonnet
   planner: inherit
   security-researcher: inherit
   tech-lead: inherit
@@ -52,6 +56,35 @@ smallModels:
   planner: sonnet
   security-researcher: sonnet
   tech-lead: sonnet
+
+# A lean feature is a small change to an existing screen. It uses the models above, with these
+# roles changed. Security and the Tech Lead keep the strongest.
+leanModels:
+  planner: sonnet
+
+# How big a feature is decides how many agents it needs. The gates are the same at every speed.
+# Lean and small only merge the work into fewer agents. See "Choosing the speed" in jobs/feature.md.
+#   mode: auto picks full, lean or small from the limits below. full, lean or small forces that speed.
+#   A feature that touches an area in riskyAreas is always full. Speed can go up during a run, never down.
+speed:
+  mode: auto
+  # No screens, no risky area, and within these limits.
+  small:
+    maxFiles: 8
+    maxChangedLines: 300
+  # Small UI change on an existing design: a text, a color, a spacing fix, one component, one screen tweak.
+  lean:
+    maxScreens: 1
+    maxFiles: 6
+    maxChangedLines: 200
+    newDependency: false
+    apiOrSchemaChange: false
+
+# Token budget for one feature. The orchestrator compares the tracker total with it after every phase.
+# At ask_at (0.8 is 80 percent) it pauses and asks the user before it goes on. 0 tokens means no limit.
+budget:
+  tokens: 1500000
+  ask_at: 0.8
 
 # A repository with fewer source files than this skips the Code Scout for a feature with
 # no screens. The Planner reads the code itself.
@@ -81,5 +114,7 @@ motion:
 
 writing:
   noSemicolonsInText: true
+  # Folders the text check skips. Generated reports and dependencies hold text no one writes by hand.
+  ignorePaths: [playwright-report, test-results, node_modules]
   # Names that must never appear in documents, tracker text or UI copy. The text check reads this line.
   bannedNames: []
