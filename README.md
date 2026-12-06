@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/team-skill"><img alt="npm" src="https://img.shields.io/npm/v/team-skill?style=for-the-badge&labelColor=05070D&color=2563EB"></a>
   <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude%20Code-skill-2563EB?style=for-the-badge&labelColor=05070D">
   <img alt="13 agents" src="https://img.shields.io/badge/agents-13-60A5FA?style=for-the-badge&labelColor=05070D">
   <img alt="6 quality gates" src="https://img.shields.io/badge/quality%20gates-6-60A5FA?style=for-the-badge&labelColor=05070D">
