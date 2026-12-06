@@ -13,7 +13,7 @@ One skill that builds features through a team of agents. The user only says what
 
 Arguments passed: `$ARGUMENTS`
 
-Skill folder: `${CLAUDE_SKILL_DIR}`. Call it `SKILL_DIR`. If that placeholder was not replaced with a real path, find the folder that holds this file: look for `team-skill/SKILL.md` under `.claude/skills` in the project, then in the user's home folder.
+Skill folder: `${CLAUDE_SKILL_DIR}`. Call it `SKILL_DIR`. Installed as a plugin, the same folder is `${CLAUDE_PLUGIN_ROOT}`. If neither placeholder was replaced with a real path, find the folder that holds this file: look for `team-skill/SKILL.md` under `.claude/skills` in the project, then in the user's home folder, then under `~/.claude/plugins`.
 
 ## Project files
 

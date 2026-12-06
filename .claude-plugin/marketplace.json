@@ -1,0 +1,11 @@
+{
+  "name": "team-skill",
+  "owner": { "name": "mr-nitin8000", "url": "https://github.com/mr-nitin8000" },
+  "plugins": [
+    {
+      "name": "team-skill",
+      "source": ".",
+      "description": "A team of AI agents that designs, builds, attacks and proves every feature, then opens a pull request for you to merge."
+    }
+  ]
+}

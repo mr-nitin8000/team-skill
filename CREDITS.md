@@ -12,7 +12,7 @@ team-skill is self-contained and does not load any other skill. Its instructions
 
 | Source | Author | Licence | What it informed |
 |---|---|---|---|
-| unslop | Damir Sokolovsky | CC BY 4.0 | The screens checklist in `roles/unslop.md` |
+| unslop | Damir Sokolovsky | CC BY 4.0 | The screens checklist in `roles/unslop.md`, and the direction and craft rules the Designer follows in `roles/designer.md` |
 | superpowers | Jesse Vincent | MIT | Subagent dispatch, worktrees, planning, test-first building, debugging, review, verification |
 | caveman | Julius Brussee | MIT | Short handoffs between agents, one-line findings, commit format |
 | playwright-skill | lackeyjb | MIT | Browser test structure and settings |

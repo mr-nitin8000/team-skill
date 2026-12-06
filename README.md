@@ -24,17 +24,43 @@
 
 ## Get started in 30 seconds
 
-**1. Install once.** It works for every project on your machine.
+<p align="center">
+  <img src="assets/terminal.svg" alt="A terminal: install once, then type /team-skill add PDF export to invoices and watch it run to a pull request" width="100%">
+</p>
+
+**1. Install once.** Pick one. Each works for every project on your machine.
+
+As a Claude Code plugin, inside Claude Code:
+
+```
+/plugin install team-skill --marketplace mr-nitin8000/team-skill
+```
+
+<details>
+<summary>Older Claude Code, the terminal, or plain git</summary>
+
+```
+/plugin marketplace add mr-nitin8000/team-skill
+/plugin install team-skill@team-skill
+```
 
 ```bash
-# macOS and Linux
+# terminal
+claude plugin marketplace add mr-nitin8000/team-skill
+claude plugin install team-skill@team-skill
+```
+
+```bash
+# plain git, macOS and Linux
 git clone -b team-skill https://github.com/mr-nitin8000/team-skill ~/.claude/skills/team-skill
 ```
 
 ```powershell
-# Windows PowerShell
+# plain git, Windows PowerShell
 git clone -b team-skill https://github.com/mr-nitin8000/team-skill "$HOME\.claude\skills\team-skill"
 ```
+
+</details>
 
 **2. Open Claude Code in your project and say what to build.**
 
@@ -42,12 +68,12 @@ git clone -b team-skill https://github.com/mr-nitin8000/team-skill "$HOME\.claud
 /team-skill add PDF export to invoices
 ```
 
-That is all. No forms, no config, no design file needed.
+That is all. No forms, no config, no design file needed. Installed as a plugin, Claude Code may list the command as `/team-skill:team-skill`. It is the same skill.
 
 > [!TIP]
 > **What happens on the first run.** The skill reads your project, finds the stack, the commands and the risky folders, and writes its settings to `.claude/team-skill/` in your repository. You can edit them later, but you never have to. If there is no `development` branch, it creates one locally.
 
-To update later, run `git pull` inside `~/.claude/skills/team-skill`.
+To update: `/plugin update team-skill`, or `git pull` inside `~/.claude/skills/team-skill` for a git install.
 
 ---
 
@@ -103,6 +129,10 @@ One agent writing code and then telling you it works is a single point of failur
     </td>
   </tr>
 </table>
+
+<p align="center">
+  <img src="assets/designer.svg" alt="You type one sentence. The Designer writes a five line direction and draws mockups in light and dark with every state" width="100%">
+</p>
 
 <p align="center">
   <img src="assets/team.svg" alt="The team: think, build and check groups, with a wall between builders and checkers" width="100%">
