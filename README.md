@@ -44,6 +44,21 @@ With npm, in any terminal:
 npx team-skill
 ```
 
+Or install the `team-skill` command globally, then run it:
+
+```bash
+npm install -g team-skill
+team-skill
+```
+
+| Command | What it does |
+|---|---|
+| `team-skill` | Installs the skill for every project on this machine |
+| `team-skill --project` | Installs it only in the current project |
+| `team-skill update` | Replaces the installed skill with this version |
+| `team-skill where` | Shows where the skill is installed |
+| `team-skill uninstall` | Removes the installed skill |
+
 <details>
 <summary>Older Claude Code, the terminal, or plain git</summary>
 
@@ -81,7 +96,7 @@ That is all. No forms, no config, no design file needed. Installed as a plugin, 
 > [!TIP]
 > **What happens on the first run.** The skill reads your project, finds the stack, the commands and the risky folders, and writes its settings to `.claude/team-skill/` in your repository. You can edit them later, but you never have to. If there is no `development` branch, it creates one locally.
 
-To update: `/plugin update team-skill`, `npx team-skill@latest update`, or `git pull` inside `~/.claude/skills/team-skill` for a git install.
+To update: `/plugin update team-skill`, `npx team-skill@latest update`, `npm update -g team-skill && team-skill update` for a global install, or `git pull` inside `~/.claude/skills/team-skill` for a git install.
 
 ---
 
