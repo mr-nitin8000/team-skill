@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" role="img" aria-labelledby="t d">
 <title id="t">No design? The Designer makes one</title>
 <desc id="d">You type one sentence. The Designer agent writes a five line direction, then draws clickable mockups in the app's own style, in light and dark, with every state.</desc>
-<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3B82F6"/></marker><style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E58A32"/></marker><style>
 .t{font:800 30px "Segoe UI",Inter,system-ui,sans-serif;fill:#FFFFFF}
-.s{font:400 16px "Segoe UI",Inter,system-ui,sans-serif;fill:#94A3B8}
-.h{font:800 13px "Segoe UI",Inter,system-ui,sans-serif;fill:#60A5FA;letter-spacing:2px}
+.s{font:400 16px "Segoe UI",Inter,system-ui,sans-serif;fill:#A39F97}
+.h{font:800 13px "Segoe UI",Inter,system-ui,sans-serif;fill:#FFB366;letter-spacing:2px}
 .k{font:700 14px "Segoe UI",Inter,system-ui,sans-serif;fill:#FFFFFF}
-.v{font:400 14px "Segoe UI",Inter,system-ui,sans-serif;fill:#CBD5E1}
+.v{font:400 14px "Segoe UI",Inter,system-ui,sans-serif;fill:#D9D3C7}
 .mt{font:600 15px "Segoe UI",Inter,system-ui,sans-serif}
 .mr{font:400 12.5px "Segoe UI",Inter,system-ui,sans-serif}
 .mn{font:500 12.5px Consolas,Menlo,monospace}
@@ -16,7 +16,7 @@
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 .pen{transform-box:fill-box;transform-origin:20% 90%;animation:draw .5s ease-in-out infinite alternate}
 @keyframes draw{to{transform:rotate(-14deg)}}
-.flow{stroke:#3B82F6;stroke-width:2;fill:none;stroke-dasharray:5 9;animation:dash 1.2s linear infinite}
+.flow{stroke:#E58A32;stroke-width:2;fill:none;stroke-dasharray:5 9;animation:dash 1.2s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-14}}
 @keyframes light{0%,32.86%{opacity:0}37.14%,60.00%{opacity:1}64.29%,100%{opacity:0}}
 @keyframes dark{0%,60.00%{opacity:0}64.29%,94.29%{opacity:1}98.57%,100%{opacity:0}}
@@ -30,29 +30,29 @@
 @keyframes r3{0%,20.00%{opacity:0;transform:translateX(-8px)}22.86%,95.71%{opacity:1;transform:translateX(0)}99.29%,100%{opacity:0}}
 @keyframes r4{0%,24.29%{opacity:0;transform:translateX(-8px)}27.14%,95.71%{opacity:1;transform:translateX(0)}99.29%,100%{opacity:0}}
 </style></defs>
-<rect width="1280" height="500" rx="24" fill="#05070D"/>
+<rect width="1280" height="500" rx="24" fill="#0F1117"/>
 <text x="40" y="58" class="t">No design? It designs.</text>
 <text x="40" y="86" class="s">One sentence in. A direction, then mockups in your app's own style, light and dark, with every state.</text>
 
 <rect x="40" y="200" width="240" height="64" rx="16" fill="#FFFFFF"/>
 <path d="M70 263L62 282L90 263Z" fill="#FFFFFF"/>
-<text x="60" y="228" style="font:400 12px 'Segoe UI',sans-serif;fill:#64748B">you</text>
-<text x="60" y="250" style="font:700 15px 'Segoe UI',sans-serif;fill:#0B1630">add PDF export to invoices</text>
+<text x="60" y="228" style="font:400 12px 'Segoe UI',sans-serif;fill:#8A857C">you</text>
+<text x="60" y="250" style="font:700 15px 'Segoe UI',sans-serif;fill:#1A1D26">add PDF export to invoices</text>
 <path class="flow" marker-end="url(#ar)" d="M284 232H318"/>
 
 <g transform="translate(380 260)">
-<line x1="0" y1="-74" x2="0" y2="-90" stroke="#FFFFFF" stroke-width="4"/><circle cy="-94" r="6" fill="#60A5FA"/>
+<line x1="0" y1="-74" x2="0" y2="-90" stroke="#FFFFFF" stroke-width="4"/><circle cy="-94" r="6" fill="#FFB366"/>
 <rect x="-30" y="-6" width="60" height="42" rx="14" fill="#FFFFFF"/>
 <rect x="-42" y="-76" width="84" height="66" rx="24" fill="#FFFFFF"/>
-<rect x="-32" y="-64" width="64" height="42" rx="16" fill="#DBEAFE"/>
-<g class="eye"><ellipse cx="-13" cy="-45" rx="7" ry="8" fill="#0B1630"/><ellipse cx="13" cy="-45" rx="7" ry="8" fill="#0B1630"/></g>
-<path d="M-8 -32Q0 -26 8 -32" stroke="#0B1630" stroke-width="3" fill="none" stroke-linecap="round"/>
-<g class="pen"><rect x="30" y="-4" width="8" height="40" rx="3" fill="#2563EB" transform="rotate(30 34 16)"/><path d="M44 30l6 10-10-4z" fill="#0B1630"/></g>
+<rect x="-32" y="-64" width="64" height="42" rx="16" fill="#F5F0E8"/>
+<g class="eye"><ellipse cx="-13" cy="-45" rx="7" ry="8" fill="#1A1D26"/><ellipse cx="13" cy="-45" rx="7" ry="8" fill="#1A1D26"/></g>
+<path d="M-8 -32Q0 -26 8 -32" stroke="#1A1D26" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g class="pen"><rect x="30" y="-4" width="8" height="40" rx="3" fill="#E58A32" transform="rotate(30 34 16)"/><path d="M44 30l6 10-10-4z" fill="#1A1D26"/></g>
 </g>
-<text x="380" y="330" text-anchor="middle" style="font:700 14px 'Segoe UI',sans-serif;fill:#CBD5E1">Designer</text>
+<text x="380" y="330" text-anchor="middle" style="font:700 14px 'Segoe UI',sans-serif;fill:#D9D3C7">Designer</text>
 <path class="flow" marker-end="url(#ar)" d="M436 232H466"/>
 
-<rect x="470" y="116" width="336" height="300" rx="14" fill="#0B1630" stroke="#1E3A8A"/>
+<rect x="470" y="116" width="336" height="300" rx="14" fill="#1A1D26" stroke="#2A2F3A"/>
 <text x="492" y="148" class="h">THE DIRECTION</text>
 <g class="a row" style="animation-name:r0"><text x="492" y="186" class="k">Product</text><text x="492" y="206" class="v">invoices for small studios</text></g>
 <g class="a row" style="animation-name:r1"><text x="492" y="232" class="k">Character</text><text x="492" y="252" class="v">calm, exact, a little warm</text></g>
@@ -67,7 +67,7 @@
 <circle cx="858" cy="133" r="4" fill="#E7E5E0"/><circle cx="872" cy="133" r="4" fill="#E7E5E0"/><circle cx="886" cy="133" r="4" fill="#E7E5E0"/>
 <text x="860" y="184" class="mt" style="fill:#1C1B19">Invoices</text>
 <text x="860" y="203" class="mr" style="fill:#6B6860">October 2026 · 4 invoices</text>
-<rect x="1116" y="168" width="104" height="32" rx="8" fill="#1D4ED8"/>
+<rect x="1116" y="168" width="104" height="32" rx="8" fill="#C96F1E"/>
 <text x="1168" y="189" class="chip" style="fill:#FFFFFF;font-size:13px">Export PDF</text><rect x="860" y="226" width="360" height="36" rx="8" fill="#FFFFFF" stroke="#E7E5E0"/><line x1="866" y1="230" x2="866" y2="258" stroke="#6B6860" stroke-dasharray="2 3"/><text x="876" y="249" class="mn" style="fill:#6B6860">INV-0142</text>
 <text x="956" y="249" class="mr" style="fill:#1C1B19">Northwind Studio</text>
 <text x="1148" y="249" class="mn" text-anchor="end" style="fill:#1C1B19">$1,240.00</text>
@@ -103,12 +103,12 @@
 <text x="1148" y="381" class="mn" text-anchor="end" style="fill:#F2F1EE">$640.00</text>
 <text x="1206" y="381" class="mr" text-anchor="end" style="fill:#F97066">Overdue</text></g>
 <g transform="translate(840 440)">
-<rect x="0" y="-16" width="384" height="32" rx="16" fill="#0B1630" stroke="#1E3A8A"/>
-<rect class="hl" x="4" y="-12" width="88" height="24" rx="12" fill="#2563EB"/>
+<rect x="0" y="-16" width="384" height="32" rx="16" fill="#1A1D26" stroke="#2A2F3A"/>
+<rect class="hl" x="4" y="-12" width="88" height="24" rx="12" fill="#E58A32"/>
 <text x="48" y="4" class="chip" style="fill:#FFFFFF">default</text>
-<text x="144" y="4" class="chip" style="fill:#CBD5E1">loading</text>
-<text x="240" y="4" class="chip" style="fill:#CBD5E1">empty</text>
-<text x="336" y="4" class="chip" style="fill:#CBD5E1">error</text>
+<text x="144" y="4" class="chip" style="fill:#D9D3C7">loading</text>
+<text x="240" y="4" class="chip" style="fill:#D9D3C7">empty</text>
+<text x="336" y="4" class="chip" style="fill:#D9D3C7">error</text>
 </g>
-<text x="40" y="470" style="font:400 14px 'Segoe UI',sans-serif;fill:#94A3B8">Craft rules adapted from unslop by Damir Sokolovsky, CC BY 4.0.</text>
+<text x="40" y="470" style="font:400 14px 'Segoe UI',sans-serif;fill:#A39F97">Craft rules adapted from unslop by Damir Sokolovsky, CC BY 4.0.</text>
 </svg>

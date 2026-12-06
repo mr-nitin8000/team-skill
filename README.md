@@ -1,16 +1,20 @@
 <p align="center">
+  <img src="brand/logo.svg" alt="team-skill logo" width="96" height="96">
+</p>
+
+<p align="center">
   <img src="assets/banner.svg" alt="team-skill: a whole dev team in one command" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/team-skill"><img alt="npm" src="https://img.shields.io/npm/v/team-skill?style=for-the-badge&labelColor=05070D&color=2563EB"></a>
-  <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude%20Code-skill-2563EB?style=for-the-badge&labelColor=05070D">
-  <a href="#works-with-your-agent"><img alt="Works with Cursor, Codex, Antigravity and more" src="https://img.shields.io/badge/works%20with-Cursor%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20%2B10-2563EB?style=for-the-badge&labelColor=05070D"></a>
-  <img alt="13 agents" src="https://img.shields.io/badge/agents-13-60A5FA?style=for-the-badge&labelColor=05070D">
-  <img alt="6 quality gates" src="https://img.shields.io/badge/quality%20gates-6-60A5FA?style=for-the-badge&labelColor=05070D">
-  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-FFFFFF?style=for-the-badge&labelColor=05070D">
-  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-FFFFFF?style=for-the-badge&labelColor=05070D">
-  <img alt="Never merges" src="https://img.shields.io/badge/merges%20your%20code-never-FFFFFF?style=for-the-badge&labelColor=05070D">
+  <a href="https://www.npmjs.com/package/team-skill"><img alt="npm" src="https://img.shields.io/npm/v/team-skill?style=for-the-badge&labelColor=0F1117&color=E58A32"></a>
+  <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude%20Code-skill-E58A32?style=for-the-badge&labelColor=0F1117">
+  <a href="#works-with-your-agent"><img alt="Works with Cursor, Codex, Antigravity and more" src="https://img.shields.io/badge/works%20with-Cursor%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20%2B10-E58A32?style=for-the-badge&labelColor=0F1117"></a>
+  <img alt="13 agents" src="https://img.shields.io/badge/agents-13-FFB366?style=for-the-badge&labelColor=0F1117">
+  <img alt="6 quality gates" src="https://img.shields.io/badge/quality%20gates-6-FFB366?style=for-the-badge&labelColor=0F1117">
+  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-FFFFFF?style=for-the-badge&labelColor=0F1117">
+  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-FFFFFF?style=for-the-badge&labelColor=0F1117">
+  <img alt="Never merges" src="https://img.shields.io/badge/merges%20your%20code-never-FFFFFF?style=for-the-badge&labelColor=0F1117">
 </p>
 
 <h3 align="center">You say what to build. A team of agents designs it, builds it, attacks it, proves it and opens the pull request.<br>You stay the one who merges.</h3>

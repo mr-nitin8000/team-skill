@@ -2,19 +2,19 @@
   <title id="t">The bug a plain prompt missed</title>
   <desc id="d">A request with the token "constructor" is sent to both builds. The plain prompt build answers 201 Created and saves a note with no real sign in. The team-skill build answers 401 Unauthenticated.</desc>
   <defs>
-    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3B82F6"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E58A32"/></marker>
     <style>
       .t { font: 800 30px "Segoe UI", Inter, system-ui, sans-serif; fill: #FFFFFF }
-      .s { font: 400 16px "Segoe UI", Inter, system-ui, sans-serif; fill: #94A3B8 }
+      .s { font: 400 16px "Segoe UI", Inter, system-ui, sans-serif; fill: #A39F97 }
       .n { font: 700 17px "Segoe UI", Inter, system-ui, sans-serif; fill: #FFFFFF }
-      .d { font: 400 13px "Segoe UI", Inter, system-ui, sans-serif; fill: #94A3B8 }
+      .d { font: 400 13px "Segoe UI", Inter, system-ui, sans-serif; fill: #A39F97 }
       .m { font: 600 14px Consolas, "Cascadia Code", Menlo, monospace; fill: #E2E8F0 }
       .r { font: 800 16px "Segoe UI", Inter, system-ui, sans-serif; text-anchor: middle }
       .a { animation-duration: 7s; animation-iteration-count: infinite; animation-fill-mode: both; animation-timing-function: cubic-bezier(.4,0,.2,1) }
       .p1 { animation-name: p1 } .p2 { animation-name: p2 }
       .res { animation-name: res; transform-box: fill-box; transform-origin: center }
       .shake { animation-name: shake }
-      .flow { stroke: #3B82F6; stroke-width: 2; fill: none; stroke-dasharray: 5 9; animation: dash 1.2s linear infinite }
+      .flow { stroke: #E58A32; stroke-width: 2; fill: none; stroke-dasharray: 5 9; animation: dash 1.2s linear infinite }
       @keyframes dash { to { stroke-dashoffset: -14 } }
       @keyframes p1 { 0% { transform: translate(0, 0); opacity: 0 } 6% { opacity: 1 } 34% { transform: translate(330px, -80px); opacity: 1 } 38%, 100% { transform: translate(330px, -80px); opacity: 0 } }
       @keyframes p2 { 0% { transform: translate(0, 0); opacity: 0 } 6% { opacity: 1 } 34% { transform: translate(330px, 80px); opacity: 1 } 38%, 100% { transform: translate(330px, 80px); opacity: 0 } }
@@ -24,48 +24,48 @@
     </style>
   </defs>
 
-  <rect width="1280" height="440" rx="24" fill="#05070D"/>
+  <rect width="1280" height="440" rx="24" fill="#0F1117"/>
   <text x="40" y="58" class="t">The bug nobody asked about</text>
   <text x="40" y="86" class="s">Hidden in the starter code, not in the feature request. We sent the same request to both builds.</text>
 
   <!-- request -->
-  <rect x="40" y="200" width="300" height="104" rx="14" fill="#111827" stroke="#475569"/>
+  <rect x="40" y="200" width="300" height="104" rx="14" fill="#1A1D26" stroke="#5A5F6B"/>
   <text x="60" y="230" class="d">the request</text>
   <text x="60" y="256" class="m">POST /notes</text>
-  <text x="60" y="280" class="m">Bearer <tspan fill="#60A5FA">constructor</tspan></text>
+  <text x="60" y="280" class="m">Bearer <tspan fill="#FFB366">constructor</tspan></text>
 
   <path class="flow" marker-end="url(#ar)" d="M340 236C400 236 400 172 456 172"/>
   <path class="flow" marker-end="url(#ar)" d="M340 268C400 268 400 332 456 332"/>
 
   <g transform="translate(330 250)">
-    <g class="a p1"><rect x="-26" y="-11" width="52" height="22" rx="11" fill="#60A5FA"/></g>
-    <g class="a p2"><rect x="-26" y="-11" width="52" height="22" rx="11" fill="#60A5FA"/></g>
+    <g class="a p1"><rect x="-26" y="-11" width="52" height="22" rx="11" fill="#FFB366"/></g>
+    <g class="a p2"><rect x="-26" y="-11" width="52" height="22" rx="11" fill="#FFB366"/></g>
   </g>
 
   <!-- plain build -->
   <g class="a shake">
-    <rect x="460" y="130" width="330" height="84" rx="14" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+    <rect x="460" y="130" width="330" height="84" rx="14" fill="#1A1D26" stroke="#5A5F6B" stroke-width="1.5"/>
     <text x="482" y="164" class="n">Plain prompt build</text>
     <text x="482" y="190" class="m" style="font-size:13px">USERS[token]</text>
     <text x="596" y="190" class="d">finds a built-in property</text>
   </g>
   <g class="a res">
     <rect x="820" y="146" width="200" height="52" rx="26" fill="#F87171"/>
-    <text x="920" y="178" class="r" style="fill:#05070D">201 Created</text>
+    <text x="920" y="178" class="r" style="fill:#0F1117">201 Created</text>
   </g>
   <text x="1040" y="168" class="d" style="fill:#FCA5A5">signed in with no account.</text>
   <text x="1040" y="186" class="d" style="fill:#FCA5A5">Missed in 3 of 3 runs.</text>
 
   <!-- skill build -->
-  <rect x="460" y="290" width="330" height="84" rx="14" fill="#1D4ED8" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect x="460" y="290" width="330" height="84" rx="14" fill="#C96F1E" stroke="#E58A32" stroke-width="1.5"/>
   <text x="482" y="324" class="n">team-skill build</text>
-  <text x="482" y="350" class="m" style="font-size:13px;fill:#DBEAFE">Object.hasOwn(USERS, token)</text>
+  <text x="482" y="350" class="m" style="font-size:13px;fill:#F5F0E8">Object.hasOwn(USERS, token)</text>
   <g class="a res">
     <rect x="820" y="306" width="200" height="52" rx="26" fill="#FFFFFF"/>
-    <text x="920" y="338" class="r" style="fill:#1D4ED8">401 Unauthenticated</text>
+    <text x="920" y="338" class="r" style="fill:#C96F1E">401 Unauthenticated</text>
   </g>
-  <text x="1040" y="328" class="d" style="fill:#93C5FD">found, tested and fixed.</text>
-  <text x="1040" y="346" class="d" style="fill:#93C5FD">Caught in 3 of 3 runs.</text>
+  <text x="1040" y="328" class="d" style="fill:#F5F0E8">found, tested and fixed.</text>
+  <text x="1040" y="346" class="d" style="fill:#F5F0E8">Caught in 3 of 3 runs.</text>
 
   <text x="40" y="412" class="d" style="font-size:14px">The Security Researcher does not only read the code. It writes tests that try to break in, and every fix ships with the test that proves it.</text>
 </svg>

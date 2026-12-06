@@ -1,54 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Benchmark: normal prompting against team-skill lite and full on three backend features">
 <style>
 .t{font:700 20px "Segoe UI",Inter,system-ui,sans-serif;fill:#FFFFFF}
-.n{font:400 14px "Segoe UI",Inter,system-ui,sans-serif;fill:#94A3B8}
-.l{font:600 14px "Segoe UI",Inter,system-ui,sans-serif;fill:#CBD5E1}
+.n{font:400 14px "Segoe UI",Inter,system-ui,sans-serif;fill:#A39F97}
+.l{font:600 14px "Segoe UI",Inter,system-ui,sans-serif;fill:#D9D3C7}
 .v{font:700 14px "Segoe UI",Inter,system-ui,sans-serif;fill:#FFFFFF}
 .h{font:800 30px "Segoe UI",Inter,system-ui,sans-serif;fill:#FFFFFF}
 .bar{transform-box:fill-box;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes grow{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.bar{animation:none}}
 </style>
-<rect width="100%" height="100%" rx="24" fill="#05070D"/>
+<rect width="100%" height="100%" rx="24" fill="#0F1117"/>
 <text x="40" y="58" class="h">Same features. Same hidden tests.</text>
-<text x="40" y="88" class="n" style="font-size:16px">Three backend features, built once with a plain prompt and once with team-skill. Scored by tests none of the agents saw.</text><g transform="translate(40 110)"><rect width="600" height="230" rx="16" fill="#0B1630" stroke="#1E3A8A"/>
+<text x="40" y="88" class="n" style="font-size:16px">Three backend features, built once with a plain prompt and once with team-skill. Scored by tests none of the agents saw.</text><g transform="translate(40 110)"><rect width="600" height="230" rx="16" fill="#1A1D26" stroke="#2A2F3A"/>
 <text x="24" y="38" class="t">Hidden tests passed</text><text x="24" y="60" class="n">tests the agents never saw</text><text x="24" y="107" class="l">Normal prompt</text>
 <rect x="150" y="88" width="300" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05"/>
-<rect class="bar" style="animation-delay:0s" x="150" y="88" width="300" height="28" rx="6" fill="#94A3B8"/>
+<rect class="bar" style="animation-delay:0s" x="150" y="88" width="300" height="28" rx="6" fill="#A39F97"/>
 <text x="464" y="107" class="v">100%</text><text x="24" y="153" class="l">team-skill lite</text>
 <rect x="150" y="134" width="300" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05"/>
-<rect class="bar" style="animation-delay:0.15s" x="150" y="134" width="300" height="28" rx="6" fill="#60A5FA"/>
+<rect class="bar" style="animation-delay:0.15s" x="150" y="134" width="300" height="28" rx="6" fill="#FFB366"/>
 <text x="464" y="153" class="v">100%</text><text x="24" y="199" class="l">team-skill full</text>
 <rect x="150" y="180" width="300" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05"/>
-<rect class="bar" style="animation-delay:0.3s" x="150" y="180" width="300" height="28" rx="6" fill="#2563EB"/>
-<text x="464" y="199" class="v">100%</text></g><g transform="translate(680 110)"><rect width="600" height="230" rx="16" fill="#0B1630" stroke="#1E3A8A"/>
+<rect class="bar" style="animation-delay:0.3s" x="150" y="180" width="300" height="28" rx="6" fill="#E58A32"/>
+<text x="464" y="199" class="v">100%</text></g><g transform="translate(680 110)"><rect width="600" height="230" rx="16" fill="#1A1D26" stroke="#2A2F3A"/>
 <text x="24" y="38" class="t">Tests left in your repo</text><text x="24" y="60" class="n">average per feature</text><text x="24" y="107" class="l">Normal prompt</text>
 <rect x="150" y="88" width="300" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05"/>
-<rect class="bar" style="animation-delay:0.1s" x="150" y="88" width="27.692307692307693" height="28" rx="6" fill="#94A3B8"/>
+<rect class="bar" style="animation-delay:0.1s" x="150" y="88" width="27.692307692307693" height="28" rx="6" fill="#A39F97"/>
 <text x="464" y="107" class="v">~12</text><text x="24" y="153" class="l">team-skill lite</text>
 <rect x="150" y="134" width="300" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05"/>
-<rect class="bar" style="animation-delay:0.25s" x="150" y="134" width="253.84615384615384" height="28" rx="6" fill="#60A5FA"/>
+<rect class="bar" style="animation-delay:0.25s" x="150" y="134" width="253.84615384615384" height="28" rx="6" fill="#FFB366"/>
 <text x="464" y="153" class="v">~110</text><text x="24" y="199" class="l">team-skill full</text>
 <rect x="150" y="180" width="300" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05"/>
-<rect class="bar" style="animation-delay:0.4s" x="150" y="180" width="290.7692307692308" height="28" rx="6" fill="#2563EB"/>
-<text x="464" y="199" class="v">~126</text></g><g transform="translate(40 370)"><rect width="600" height="230" rx="16" fill="#0B1630" stroke="#1E3A8A"/>
+<rect class="bar" style="animation-delay:0.4s" x="150" y="180" width="290.7692307692308" height="28" rx="6" fill="#E58A32"/>
+<text x="464" y="199" class="v">~126</text></g><g transform="translate(40 370)"><rect width="600" height="230" rx="16" fill="#1A1D26" stroke="#2A2F3A"/>
 <text x="24" y="38" class="t">Hidden auth bypass caught</text><text x="24" y="60" class="n">a bug in the starter code, not in the spec</text><text x="24" y="107" class="l">Normal prompt</text>
 <rect x="150" y="88" width="300" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05"/>
-<rect class="bar" style="animation-delay:0.2s" x="150" y="88" width="0" height="28" rx="6" fill="#94A3B8"/>
+<rect class="bar" style="animation-delay:0.2s" x="150" y="88" width="0" height="28" rx="6" fill="#A39F97"/>
 <text x="464" y="107" class="v">0 of 3 runs</text><text x="24" y="153" class="l">team-skill lite</text>
 <rect x="150" y="134" width="300" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05"/>
-<rect class="bar" style="animation-delay:0.35s" x="150" y="134" width="300" height="28" rx="6" fill="#60A5FA"/>
+<rect class="bar" style="animation-delay:0.35s" x="150" y="134" width="300" height="28" rx="6" fill="#FFB366"/>
 <text x="464" y="153" class="v">1 of 1, reported</text><text x="24" y="199" class="l">team-skill full</text>
 <rect x="150" y="180" width="300" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05"/>
-<rect class="bar" style="animation-delay:0.5s" x="150" y="180" width="300" height="28" rx="6" fill="#2563EB"/>
-<text x="464" y="199" class="v">3 of 3, fixed</text></g><g transform="translate(680 370)"><rect width="600" height="230" rx="16" fill="#0B1630" stroke="#1E3A8A"/>
+<rect class="bar" style="animation-delay:0.5s" x="150" y="180" width="300" height="28" rx="6" fill="#E58A32"/>
+<text x="464" y="199" class="v">3 of 3, fixed</text></g><g transform="translate(680 370)"><rect width="600" height="230" rx="16" fill="#1A1D26" stroke="#2A2F3A"/>
 <text x="24" y="38" class="t">Tokens per feature</text><text x="24" y="60" class="n">the price of the extra checking</text><text x="24" y="107" class="l">Normal prompt</text>
 <rect x="150" y="88" width="300" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05"/>
-<rect class="bar" style="animation-delay:0.30000000000000004s" x="150" y="88" width="10.666666666666666" height="28" rx="6" fill="#94A3B8"/>
+<rect class="bar" style="animation-delay:0.30000000000000004s" x="150" y="88" width="10.666666666666666" height="28" rx="6" fill="#A39F97"/>
 <text x="464" y="107" class="v">64k</text><text x="24" y="153" class="l">team-skill lite</text>
 <rect x="150" y="134" width="300" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05"/>
-<rect class="bar" style="animation-delay:0.45000000000000007s" x="150" y="134" width="105.16666666666667" height="28" rx="6" fill="#60A5FA"/>
+<rect class="bar" style="animation-delay:0.45000000000000007s" x="150" y="134" width="105.16666666666667" height="28" rx="6" fill="#FFB366"/>
 <text x="464" y="153" class="v">631k</text><text x="24" y="199" class="l">team-skill full</text>
 <rect x="150" y="180" width="300" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05"/>
-<rect class="bar" style="animation-delay:0.6000000000000001s" x="150" y="180" width="300" height="28" rx="6" fill="#2563EB"/>
+<rect class="bar" style="animation-delay:0.6000000000000001s" x="150" y="180" width="300" height="28" rx="6" fill="#E58A32"/>
 <text x="464" y="199" class="v">1.8M</text></g></svg>

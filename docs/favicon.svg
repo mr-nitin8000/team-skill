@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2563EB"/><circle cx="11" cy="12" r="3.2" fill="#fff"/><circle cx="21" cy="12" r="3.2" fill="#fff"/><circle cx="16" cy="21" r="3.2" fill="#93C5FD"/><path d="M11 12 L16 21 L21 12" stroke="#fff" stroke-width="1.6" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="team-skill">
+  <defs>
+    <linearGradient id="ts-term" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0993F"/>
+      <stop offset="1" stop-color="#B4531C"/>
+    </linearGradient>
+    <radialGradient id="ts-glow" cx="1" cy="1" r="0.7">
+      <stop offset="0" stop-color="#E58A32" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#E58A32" stop-opacity="0"/>
+    </radialGradient>
+    <path id="ts-spark" d="M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z" fill="#FFB366"/>
+  </defs>
+  <rect width="256" height="256" rx="58" fill="#0F1117"/>
+  <rect width="256" height="256" rx="58" fill="url(#ts-glow)"/>
+  <g fill="none" stroke="#F5F0E8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62 94 L104 52 H170" stroke-width="22"/>
+    <path d="M62 162 L104 204 H170" stroke-width="22"/>
+    <path d="M90 128 H110" stroke-width="5"/>
+    <path d="M158 128 H188 M172 128 V98 Q172 88 182 88 H188 M172 128 V158 Q172 168 182 168 H188" stroke-width="5"/>
+  </g>
+  <rect x="44" y="106" width="46" height="44" rx="12" fill="#F5F0E8"/>
+  <circle cx="67" cy="120" r="7" fill="#0F1117"/>
+  <path d="M54 143 Q54 131 67 131 Q80 131 80 143 Z" fill="#0F1117"/>
+  <rect x="110" y="104" width="48" height="48" rx="12" fill="url(#ts-term)" stroke="#F5F0E8" stroke-width="4"/>
+  <path d="M121 119 L131 127 L121 135" fill="none" stroke="#F5F0E8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 138 H148" stroke="#F5F0E8" stroke-width="4.5" stroke-linecap="round"/>
+  <g stroke="#F5F0E8" stroke-width="4" fill="#1A1D26">
+    <rect x="188" y="70" width="40" height="36" rx="10"/>
+    <rect x="188" y="110" width="40" height="36" rx="10"/>
+    <rect x="188" y="150" width="40" height="36" rx="10"/>
+  </g>
+  <use href="#ts-spark" x="208" y="88"/>
+  <use href="#ts-spark" x="208" y="128"/>
+  <use href="#ts-spark" x="208" y="168"/>
+</svg>
