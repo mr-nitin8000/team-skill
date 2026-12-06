@@ -1,0 +1,44 @@
+{
+  "name": "team-skill",
+  "version": "1.1.0",
+  "description": "A Claude Code skill: a team of AI agents that designs, builds, attacks and proves every feature, then opens a pull request for you to merge.",
+  "type": "module",
+  "bin": {
+    "team-skill": "bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "SKILL.md",
+    "config.yml",
+    "CREDITS.md",
+    "jobs/",
+    "roles/",
+    "rules/",
+    "templates/",
+    "scripts/",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-skill",
+    "ai-agents",
+    "multi-agent",
+    "code-review",
+    "security",
+    "tdd",
+    "pull-request"
+  ],
+  "author": "Mr. Nitin (https://github.com/mr-nitin8000)",
+  "license": "MIT",
+  "homepage": "https://github.com/mr-nitin8000/team-skill#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mr-nitin8000/team-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mr-nitin8000/team-skill/issues"
+  }
+}

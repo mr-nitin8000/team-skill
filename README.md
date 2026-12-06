@@ -7,6 +7,7 @@
   <img alt="13 agents" src="https://img.shields.io/badge/agents-13-60A5FA?style=for-the-badge&labelColor=05070D">
   <img alt="6 quality gates" src="https://img.shields.io/badge/quality%20gates-6-60A5FA?style=for-the-badge&labelColor=05070D">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-FFFFFF?style=for-the-badge&labelColor=05070D">
+  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-FFFFFF?style=for-the-badge&labelColor=05070D">
   <img alt="Never merges" src="https://img.shields.io/badge/merges%20your%20code-never-FFFFFF?style=for-the-badge&labelColor=05070D">
 </p>
 
@@ -34,6 +35,12 @@ As a Claude Code plugin, inside Claude Code:
 
 ```
 /plugin install team-skill --marketplace mr-nitin8000/team-skill
+```
+
+With npm, in any terminal:
+
+```bash
+npx team-skill
 ```
 
 <details>
@@ -73,7 +80,7 @@ That is all. No forms, no config, no design file needed. Installed as a plugin, 
 > [!TIP]
 > **What happens on the first run.** The skill reads your project, finds the stack, the commands and the risky folders, and writes its settings to `.claude/team-skill/` in your repository. You can edit them later, but you never have to. If there is no `development` branch, it creates one locally.
 
-To update: `/plugin update team-skill`, or `git pull` inside `~/.claude/skills/team-skill` for a git install.
+To update: `/plugin update team-skill`, `npx team-skill@latest update`, or `git pull` inside `~/.claude/skills/team-skill` for a git install.
 
 ---
 
@@ -325,5 +332,5 @@ The skill is general. Everything about one project lives in that project's `.cla
 ---
 
 <p align="center">
-  Created by <b>Mr. Nitin</b> · GitHub <a href="https://github.com/mr-nitin8000">@mr-nitin8000</a> · see <a href="CREDITS.md">CREDITS.md</a>
+  Created by <b>Mr. Nitin</b> · GitHub <a href="https://github.com/mr-nitin8000">@mr-nitin8000</a> · <a href="LICENSE">MIT licence</a> · see <a href="CREDITS.md">CREDITS.md</a>
 </p>
