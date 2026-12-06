@@ -108,22 +108,26 @@ To update: `/plugin update team-skill`, `npx team-skill@latest update`, `npm upd
 
 team-skill is a standard [Agent Skill](https://agentskills.io): one `SKILL.md` and plain Markdown files. Any coding agent that loads skills can run it. Install it for yours with one command.
 
-| Agent | Install for every project | Parallel agents |
-|---|---|:---:|
-| **Claude Code** | `npx team-skill` | ✅ |
-| **Cursor** | `npx team-skill --agent cursor` | ✅ |
-| **Google Antigravity** | `npx team-skill --agent antigravity` | ✅ |
-| **OpenAI Codex** | `npx team-skill --agent codex` | ✅ |
-| **Gemini CLI** | `npx team-skill --agent gemini-cli` | ✅ |
-| **GitHub Copilot** (VS Code, CLI) | `npx team-skill --agent copilot` | ✅ |
-| **Windsurf** | `npx team-skill --agent windsurf` | ⚪ one at a time |
-| **Cline** | `npx team-skill --agent cline` | ⚪ one at a time |
-| **OpenCode** | `npx team-skill --agent opencode` | ✅ |
-| **Kiro** | `npx team-skill --agent kiro` | ✅ |
-| **Roo Code** | `npx team-skill --agent roo` | ⚪ one at a time |
-| **Amp** | `npx team-skill --agent amp` | ✅ |
-| **Goose** | `npx team-skill --agent goose` | ✅ |
-| **Any other agent** that reads `.agents/skills` | `npx team-skill --agent universal` | depends |
+<p align="center">
+  <img src="assets/works-with.svg" alt="team-skill works with Claude Code, Cursor, Antigravity, OpenAI Codex, Gemini CLI, GitHub Copilot, OpenCode, Kiro, Amp and Goose with parallel agents, and with Windsurf, Cline and Roo Code one role at a time, plus any agent that reads .agents/skills" width="100%">
+</p>
+
+```bash
+npx team-skill                          # Claude Code
+npx team-skill --agent cursor           # Cursor
+npx team-skill --agent antigravity      # Google Antigravity
+npx team-skill --agent codex            # OpenAI Codex
+npx team-skill --agent gemini-cli       # Gemini CLI
+npx team-skill --agent copilot          # GitHub Copilot, VS Code and CLI
+npx team-skill --agent opencode         # OpenCode
+npx team-skill --agent kiro             # Kiro
+npx team-skill --agent amp              # Amp
+npx team-skill --agent goose            # Goose
+npx team-skill --agent windsurf         # Windsurf
+npx team-skill --agent cline            # Cline
+npx team-skill --agent roo              # Roo Code
+npx team-skill --agent universal        # any other agent that reads .agents/skills
+```
 
 Use several at once with `--agent cursor,codex,gemini-cli`, or `--agent all` for every agent above. Add `--project` to install into the current repository only, so your whole team gets it from git.
 
@@ -136,7 +140,7 @@ npx skills add mr-nitin8000/team-skill
 Then ask your agent for the skill in plain words, for example *"use team-skill to add PDF export to invoices"*. Where the agent supports slash commands, `/team-skill add PDF export to invoices` works too.
 
 > [!NOTE]
-> **Where it runs best.** The loop sends work to separate agents and runs the verifiers side by side. Agents marked ✅ can do that. On the ones marked ⚪ the skill plays each role in turn, starting every role fresh so a checker never sees the builder's notes. The gates are the same, it just takes longer. Model names in the settings (`haiku`, `sonnet`, `opus`) map to your agent's small, balanced and strongest model. The benchmark below was run on Claude Code.
+> **Where it runs best.** The loop sends work to separate agents and runs the verifiers side by side. Agents marked "parallel agents" can do that. On the ones marked "one role at a time" the skill plays each role in turn, starting every role fresh so a checker never sees the builder's notes. The gates are the same, it just takes longer. Model names in the settings (`haiku`, `sonnet`, `opus`) map to your agent's small, balanced and strongest model. The benchmark below was run on Claude Code.
 
 ---
 

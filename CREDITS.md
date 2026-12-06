@@ -23,3 +23,7 @@ team-skill is self-contained and does not load any other skill. Its instructions
 | ui-ux-pro-max | Its author | See its repository | Component states, accessibility and motion values |
 
 The unslop skill asks that its credit stays with any adaptation. Keep this file with the skill.
+
+## README artwork
+
+The agent logos in `assets/works-with.svg` come from [Simple Icons](https://simpleicons.org) (CC0). Agents without a Simple Icons logo are shown as letter badges. All product names and logos belong to their owners and are shown only to say which tools the skill installs into. No endorsement is implied.
