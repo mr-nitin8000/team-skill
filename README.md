@@ -108,50 +108,15 @@ One agent writing code and then telling you it works is a single point of failur
   <img src="assets/agents.svg" alt="Cute robot agents passing messages: spec, approval, build, a security finding, the fix, QA proof, the pull request, and you merge" width="100%">
 </p>
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h4>Builders and checkers are different agents</h4>
-      A Backend Dev and a Frontend Dev write the code, test first. A Code Reviewer, a Security Researcher, a QA Engineer and a Design QA check it, with no access to the builders' notes.
-    </td>
-    <td width="33%" valign="top">
-      <h4>Security that attacks, not only reads</h4>
-      The Security Researcher writes a threat model, then writes tests that try to break in. In our benchmark it found an auth bypass hidden in the starter code in every run. A plain prompt missed it every time.
-    </td>
-    <td width="33%" valign="top">
-      <h4>Evidence, not claims</h4>
-      "Done" means a check ran in this session and passed. Every gate writes the command and its output. The Tech Lead re-runs everything on the rebased branch before opening the pull request.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h4>A test suite that stays</h4>
-      Each feature leaves around a hundred tests in your repository: API, security and browser tests that keep catching regressions long after the feature ships.
-    </td>
-    <td valign="top">
-      <h4>A live tracker for every feature</h4>
-      An HTML page from the first minute, updated after every commit. Current step, gates, findings, tests, time per step and the full work log. Anyone on the team can open it.
-    </td>
-    <td valign="top">
-      <h4>You keep control</h4>
-      Plans that touch login, money, your critical path or core tables wait for your approval. The loop stops after three fix rounds and asks. It opens pull requests and never merges them.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h4>Just say what you want</h4>
-      One sentence is enough. The skill names the feature, decides whether it needs screens, and picks the right speed. It never asks for flags.
-    </td>
-    <td valign="top">
-      <h4>No design? It designs</h4>
-      Give a design link and the Design Reader follows it. Give none and the Designer agent designs every screen and state in your app's own style, as clickable mockups in light and dark.
-    </td>
-    <td valign="top">
-      <h4>Sets itself up</h4>
-      The first run reads your code and writes the project settings for you. One install serves every project on your machine.
-    </td>
-  </tr>
-</table>
+- **Builders and checkers are different agents.** A Backend Dev and a Frontend Dev write the code, test first. A Code Reviewer, a Security Researcher, a QA Engineer and a Design QA check it, with no access to the builders' notes.
+- **Security that attacks, not only reads.** The Security Researcher writes a threat model, then writes tests that try to break in. In our benchmark it found an auth bypass hidden in the starter code in every run. A plain prompt missed it every time.
+- **Evidence, not claims.** "Done" means a check ran in this session and passed. Every gate writes the command and its output. The Tech Lead re-runs everything on the rebased branch before opening the pull request.
+- **A test suite that stays.** Each feature leaves around a hundred tests in your repository: API, security and browser tests that keep catching regressions long after the feature ships.
+- **A live tracker for every feature.** An HTML page from the first minute, updated after every commit. Current step, gates, findings, tests, time per step and the full work log. Anyone on the team can open it.
+- **You keep control.** Plans that touch login, money, your critical path or core tables wait for your approval. The loop stops after three fix rounds and asks. It opens pull requests and never merges them.
+- **Just say what you want.** One sentence is enough. The skill names the feature, decides whether it needs screens, and picks the right speed. It never asks for flags.
+- **No design? It designs.** Give a design link and the Design Reader follows it. Give none and the Designer agent designs every screen and state in your app's own style, as clickable mockups in light and dark.
+- **Sets itself up.** The first run reads your code and writes the project settings for you. One install serves every project on your machine.
 
 <p align="center">
   <img src="assets/designer.svg" alt="You type one sentence. The Designer writes a five line direction and draws mockups in light and dark with every state" width="100%">
