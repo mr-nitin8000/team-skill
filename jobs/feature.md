@@ -2,7 +2,7 @@
 
 Run the whole loop for one feature, from intake to a pull request into `development`. You are the orchestrator. You manage the process and write no feature code yourself.
 
-Arguments: what to build, as a title or a plain sentence, then an optional design link, then optional flags `--no-screens`, `--critical` and `--speed full|lean|small`. The user may give nothing but the sentence. Never ask for a design link or for the flags. A feature on the critical path, as `rules/project.md` defines it, gets `--critical`.
+Arguments: what to build, as a title or a plain sentence, then an optional design link, then optional flags `--no-screens`, `--critical` and `--speed full|lean|small|tiny`. A tiny change is run by `jobs/tiny.md`, not by this file. The user may give nothing but the sentence. Never ask for a design link or for the flags. A feature on the critical path, as `rules/project.md` defines it, gets `--critical`.
 
 Before you start, if `.claude/team-skill/project.md` does not exist in the repository, run `jobs/setup.md` and come back. Then read `CONFIG`, `PROJECT_RULES` and `rules/core.md`. Read `rules/branching.md` when you create a branch. Do not read the role files or the other rules files. The agents read those.
 
@@ -122,10 +122,10 @@ Use `smallModels` from `config.yml` for these roles. The Planner runs before the
 
 ## Choosing the speed
 
-The speed decides how many agents run. It never decides whether a gate runs. Review, security, QA, design and the audit all happen at every speed, merged into fewer agents at `lean` and `small`. The limits are under `speed` in `config.yml`.
+The speed decides how many agents run. Between `full`, `lean` and `small` it never decides whether a gate runs. Review, security, QA, design and the audit all happen at those speeds, merged into fewer agents at `lean` and `small`. `tiny` is the exception and has its own file, `jobs/tiny.md`. The limits are under `speed` in `config.yml`.
 
-1. If the user gave `--speed`, or `speed.mode` in `CONFIG` is not `auto`, use that. A risky area still forces `full`.
-2. Otherwise, in preflight, pick a provisional speed from the request:
+1. If the user gave `--speed`, or `speed.mode` in `CONFIG` is not `auto`, use that. A risky area still forces `full`. When that value is `tiny`, follow `jobs/tiny.md`.
+2. Otherwise, in preflight, pick a provisional speed from the request. A plain colour, spacing, font, label, copy or icon change is `tiny` (follow `jobs/tiny.md`), unless the run came here from there:
    - `--critical`, or a request that names an area in `riskyAreas`: `full`.
    - No screens and plainly small, such as one endpoint or one job: `small`.
    - A change to one existing screen with no new data, such as a text, a color, a spacing fix, one component or one screen tweak: `lean`.

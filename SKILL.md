@@ -51,7 +51,7 @@ Take the first word of the arguments. Read the matching file in full and follow 
 
 | First word | Read and follow | The rest of the arguments |
 |---|---|---|
-| `feature` | `jobs/feature.md` | What to build, an optional design link, optional `--no-screens`, `--critical` and `--speed full|lean|small` |
+| `feature` | `jobs/feature.md` | What to build, an optional design link, optional `--no-screens`, `--critical` and `--speed full|lean|small|tiny`. See "Tiny changes" below first |
 | `setup` | `jobs/setup.md` | None |
 | `resume` | `jobs/resume.md` | A feature slug |
 | `status` | `jobs/status.md` | None |
@@ -60,6 +60,8 @@ Take the first word of the arguments. Read the matching file in full and follow 
 | `release` | `jobs/release.md` | A version such as `v1.3.0` |
 | `hotfix` | `jobs/hotfix.md` | A short name in quotes |
 | A role name | `roles/<role>.md` | A feature slug, then what the user wants that role to do |
+
+**Tiny changes.** Before reading `jobs/feature.md`, for `feature` or plain words alike: read and follow `jobs/tiny.md` instead, and do not read `jobs/feature.md`, when `--speed tiny` is given, or when no `--speed` is given, `speed.mode` in `CONFIG` is `auto` or `tiny`, and the request is plainly a colour, spacing, font, label, copy or icon change with no design link, no `--critical` and no risky area. `--speed lean` or `--speed full` goes to `jobs/feature.md`. In doubt, it is not tiny.
 
 Role names: `tech-lead`, `designer`, `design-reader`, `code-scout`, `planner`, `backend-dev`, `frontend-dev`, `fixer`, `code-reviewer`, `security-researcher`, `qa-engineer`, `design-qa`, `lean-verifier`, `unslop`.
 
@@ -97,7 +99,9 @@ The unslop pass runs after every step. The tracker is updated after every commit
 
 A small feature, with no screens and no risky area, runs a shorter loop of five agents: Planner, Backend Dev, Security Researcher, QA Engineer and Tech Lead. See "Small features" in `jobs/feature.md`.
 
-A lean feature, a small change to one existing screen with no risky area, has no Designer and one combined verifier for review, accessibility and design. It runs a Planner, a Frontend Dev, the Lean Verifier, a Security quick pass, QA on the affected tests and the Tech Lead. `speed` in `config.yml` sets the limits, and `auto` picks full, lean or small. The gates are the same at every speed. See "Choosing the speed" and "Lean features" in `jobs/feature.md`.
+A lean feature, a small change to one existing screen with no risky area, has no Designer and one combined verifier for review, accessibility and design. It runs a Planner, a Frontend Dev, the Lean Verifier, a Security quick pass, QA on the affected tests and the Tech Lead. `speed` in `config.yml` sets the limits, and `auto` picks full, lean, small or tiny. The gates are the same for full, lean and small. See "Choosing the speed" and "Lean features" in `jobs/feature.md`.
+
+A tiny change, plainly a colour, spacing, font, label, copy or icon edit, runs no subagent. The orchestrator edits, `scripts/speedcheck.mjs` decides from the real diff whether that was allowed, and the pull request says that no independent agent looked. See `jobs/tiny.md`.
 
 Tokens are recorded per agent in the tracker and compared with `budget` in `config.yml` after every phase. At `ask_at` of the budget the loop pauses and asks. Mechanical gates reuse a cached pass when nothing changed. Both are described in `jobs/feature.md` and `rules/core.md`.
 
@@ -113,7 +117,7 @@ These protect the user's money, repository and trust, so they are not open to ju
 
 - The loop never merges into `development`, `staging` or `production`, and never deploys. It opens pull requests and waits for the user.
 - Gate A: the Tech Lead approves routine plans. The user approves plans that touch a risky area in `config.yml`: by default the critical path, login, money or core tables.
-- A builder never verifies its own work. A verifier never edits application code.
+- A builder never verifies its own work. A verifier never edits application code. The one exception is a tiny change that passes `scripts/speedcheck.mjs`, as `jobs/tiny.md` says.
 - "Done" means a check ran in this session and passed. Evidence, not claims.
 - After the last allowed fix round the loop stops and asks. It does not keep going.
 - No production access, no calls to real third-party systems the project marks as off limits, no skipped hooks, no force push.
@@ -144,6 +148,7 @@ Read a file when the step you are on needs it. Do not load them all at once.
 | `scripts/tracker.mjs` | Run it to create and update the feature tracker. Usage is in its header |
 | `scripts/textcheck.mjs` | Run it on every document before it ships |
 | `scripts/slopcheck.mjs` | Run it on mockups and changed UI files. Usage is in its header |
+| `scripts/speedcheck.mjs` | Run it on the diff of a tiny change. Usage is in its header |
 | `rules/slop-signs.md` | Designing, unslopping or verifying a screen |
 
 The skill itself is general. Everything about one project lives in that project's `.claude/team-skill/` folder.

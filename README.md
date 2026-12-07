@@ -212,9 +212,11 @@ The starter code looked up tokens with `USERS[token]`, so `constructor` or `toSt
 
 ---
 
-## Three speeds, one command
+## Four speeds, one command
 
-The skill picks the speed for you. The Planner sizes every feature. Between the two below sits **lean**, for small screen changes with no API change and no risky area: no Designer and one combined checker. Its cost is not measured yet.
+The skill picks the speed for you. The Planner sizes every feature that is not tiny. Between the two below sits **lean**, for small screen changes with no API change and no risky area: no Designer and one combined checker. Its cost is not measured yet.
+
+**Tiny** is for a colour, spacing, font, label, copy or icon change: no subagent, so no independent review, security or design QA agent, and the pull request says so. A script reads the real diff and sends anything else to a bigger speed (`--speed lean` or `full` forces that too). Its cost is not measured yet.
 
 | | **Lite** | **Full** |
 |---|---|---|

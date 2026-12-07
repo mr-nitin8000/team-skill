@@ -16,6 +16,9 @@ planApproval:
   routine: tech-lead
   risky: user
 riskyAreas: [critical-path, login, money, core-tables]
+# Folders or path parts where a change is never tiny, for example [src/ledger, app/admin]. scripts/speedcheck.mjs
+# already knows the usual server, data, sign-in and money names.
+riskyPaths: []
 
 # Fix rounds before the loop stops and asks.
 fixRounds: 3
@@ -65,12 +68,18 @@ smallModels:
 leanModels:
   planner: sonnet
 
-# How big a feature is decides how many agents it needs. The gates are the same at every speed.
+# How big a feature is decides how many agents it needs. The gates are the same for full, lean and small.
 # Lean and small only merge the work into fewer agents. See "Choosing the speed" in jobs/feature.md.
-#   mode: auto picks full, lean or small from the limits below. full, lean or small forces that speed.
+#   mode: auto picks full, lean, small or tiny. full, lean, small or tiny forces that speed.
 #   A feature that touches an area in riskyAreas is always full. Speed can go up during a run, never down.
 speed:
   mode: auto
+  # A colour, spacing, font, label, copy or icon change. No subagent, so no independent review, security
+  # or design QA agent. scripts/speedcheck.mjs must pass on the real diff, whatever mode says.
+  # Changed lines are insertions plus deletions. See jobs/tiny.md.
+  tiny:
+    maxFiles: 3
+    maxChangedLines: 40
   # No screens, no risky area, and within these limits.
   small:
     maxFiles: 8
