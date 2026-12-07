@@ -116,6 +116,7 @@ h1 em { font-style: normal; }
 .tab { flex: none; display: inline-flex; align-items: center; gap: var(--s2); height: 36px; padding: 0 var(--s3); border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--text-3); font: 500 14px var(--font-sans); cursor: pointer; transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out); }
 @media (max-width: 899px) { .tab { height: 44px; } }
 .tab svg { width: 16px; height: 16px; fill: currentColor; }
+.tab span { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1px currentColor; font: 500 9px/1 var(--font-mono); }
 .tab:hover{ color: var(--text); background: var(--surface-2); }
 .tab[aria-selected="true"] { color: var(--text); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
 .tab:focus-visible{ outline-offset: -2px; }
@@ -245,8 +246,6 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; font-weight: 500; margin: 0 0 va
 .direction { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .direction li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--line); font-size: 16px; color: var(--text-2); }
 .direction b { font-weight: 500; color: var(--text); }
-@media (min-width: 640px) { .direction.wide li { grid-template-columns: 240px minmax(0, 1fr); } }
-@media (max-width: 639px) { .direction.wide li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 .mock { --m-bg: #FFFFFF; --m-fg: #1B1D22; --m-mut: #6A6D75; --m-line: #E4E2DE; --m-chip: #F1EFEC; --m-late: #C4372C; border-radius: var(--r-card); border: 1px solid var(--line); overflow: hidden; background: var(--m-bg); color: var(--m-fg); transition: background-color var(--motion-slow) var(--ease-out), color var(--motion-slow) var(--ease-out); }
 .mock.dark { --m-bg: #16171A; --m-fg: #ECEBE8; --m-mut: #A2A1A0; --m-line: #2B2C30; --m-chip: #222327; --m-late: #F08A7E; }
 .mock-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s2) var(--s2) var(--s2) var(--s4); border-bottom: 1px solid var(--m-line); font: 400 13px var(--font-mono); color: var(--m-mut); }
@@ -315,6 +314,76 @@ footer a:hover { color: var(--text); text-decoration: underline; text-underline-
   .reveal .fill { transform: none; }
   .gate.run .mark::before { animation: none; border-top-color: var(--primary-ink); opacity: .6; }
 }
+.lanes { display: grid; gap: var(--s4); }
+.lane { border: 1px solid var(--line); border-radius: 14px; padding: var(--s4); }
+.lane h3 { margin: 0; font-size: 18px; font-weight: 500; }
+.lane p, .lane-note { margin: 4px 0 0; color: var(--text-2); font-size: 15px; }
+.lane ul { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4) var(--s2); }
+.lane li { display: grid; justify-items: center; text-align: center; gap: 4px; }
+.lane li b { font-weight: 500; font-size: 14px; }
+.lane li small { font-size: 13px; color: var(--primary-ink); }
+.lane li.build .bot { --rb: #3A4050; --rs: #4A5160; --ra: #F5F0E8; }
+.lane li.check .bot { --rb: #1A1D26; --rs: #F5F0E8; --ra: #FFB366; }
+.lane li.lead .bot { --rb: #F5F0E8; --rs: #C9BFAE; --ra: #E58A32; }
+.lane li.off .bot { opacity: .28; filter: grayscale(1); }
+.lane li.off .bot * { animation: none; }
+.lane li.off b, .lane li.off small { color: var(--text-3); }
+@media (min-width: 768px) { .lane ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.roster li[role="button"] { cursor: pointer; padding-inline: var(--s2); border-radius: var(--r-ctl); transition: opacity var(--motion-base) var(--ease-out), background-color var(--motion-fast) var(--ease-out); }
+.roster li[role="button"]:hover, .roster li[aria-pressed="true"] { background: var(--surface-2); }
+.roster.picking li[role="button"]:not(.lit) { opacity: .5; }
+.roster li.lit:not([aria-pressed="true"]) { box-shadow: inset 2px 0 0 var(--primary-ink); }
+.who-card { position: sticky; bottom: var(--s3); z-index: 2; margin-top: var(--s5); padding: var(--s4); border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); }
+.who-card h3 { margin: 0; font-size: 18px; font-weight: 500; }
+.who-card dl { display: grid; gap: var(--s3); margin: var(--s3) 0 0; }
+.who-card dt { color: var(--text-3); font-size: 13px; }
+.who-card dd { margin: 0; font-size: 15px; }
+@media (min-width: 768px) { .who-card dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.measured { margin-top: var(--s5); overflow-x: auto; }
+.measured h3 { margin: 0 0 var(--s2); font-size: 20px; font-weight: 500; }
+.measured p { max-width: 44em; color: var(--text-2); font-size: 15px; }
+.measured .foot { font-size: 13px; color: var(--text-3); }
+.runs { width: 100%; max-width: 800px; margin-top: var(--s4); border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.runs caption { text-align: left; font-weight: 500; padding-bottom: var(--s2); }
+.runs th, .runs td { padding: var(--s2); border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; }
+.runs th:first-child { text-align: left; padding-left: 0; }
+.runs thead th { color: var(--text-3); font-size: 13px; }
+@keyframes hello { 0%, 100% { rotate: -30deg; } 50% { rotate: -55deg; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bot { transition: translate var(--motion-base) var(--ease-out), scale var(--motion-base) var(--ease-out), opacity var(--motion-base) var(--ease-out), filter var(--motion-base) var(--ease-out); }
+  .lane li:hover .bot, .roster li:hover .badge .bot { translate: 0 -4px; scale: 1.1; --wave: -45deg; --hello: hello 600ms ease-in-out infinite; }
+  .msg:hover .bot, .av:hover .bot { --hello: hello 600ms ease-in-out infinite; }
+  .lane li.off:hover .bot { opacity: .8; filter: none; }
+}
+/* Agent picker: equal tiles, logo above the short name */
+.tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.tabs:hover, .tabs:focus-within { scrollbar-color: var(--line-strong) transparent; }
+.tabs .tab { flex: 0 0 76px; flex-direction: column; justify-content: center; gap: 4px; height: 44px; padding: 0 2px; font-size: 11px; white-space: nowrap; }
+.tabs .tab svg, .tabs .tab span { width: 16px; height: 16px; }
+.msg .bot, .roster .badge .bot { scale: .84; }
+.chart { margin: var(--s5) 0 0; max-width: 800px; }
+.chart figcaption { font-weight: 500; }
+.readout { min-height: 3em; margin: 4px 0 var(--s2); font-size: 14px; }
+.chart ul { list-style: none; margin: 0; padding: 0; }
+.runbars li { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 56px; align-items: center; gap: var(--s3); min-height: 32px; font-size: 14px; border-radius: 4px; transition: opacity var(--motion-fast) var(--ease-out); }
+.runbars i { height: 12px; }
+.runbars b { display: block; height: 100%; min-width: 3px; border-radius: 0 4px 4px 0; background: var(--primary-ink); }
+.runbars .plain b { background: var(--text-3); }
+.runbars em, .keys em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+.runbars:hover li:not(:hover) { opacity: .45; }
+@media (max-width: 519px) { .runbars li { grid-template-columns: minmax(0, 1fr) 56px; row-gap: 4px; padding: 4px 0; } .runbars span { grid-column: 1 / -1; } }
+.stack { display: flex; gap: 2px; height: 28px; border-radius: 4px; overflow: hidden; }
+.stack i { transition: opacity var(--motion-fast) var(--ease-out); }
+.stack.picking i:not(.on) { opacity: .35; }
+.s0 { background: color-mix(in srgb, var(--primary-ink) 30%, var(--bg)); }
+.s1 { background: color-mix(in srgb, var(--primary-ink) 47%, var(--bg)); }
+.s2 { background: color-mix(in srgb, var(--primary-ink) 64%, var(--bg)); }
+.s3 { background: color-mix(in srgb, var(--primary-ink) 82%, var(--bg)); }
+.s4 { background: var(--primary-ink); }
+.keys li { display: grid; grid-template-columns: 12px minmax(0, 1fr) 48px; align-items: center; gap: var(--s2); min-height: 32px; font-size: 14px; border-bottom: 1px solid var(--line); }
+.keys i { width: 12px; height: 12px; border-radius: 3px; }
+.chart-note { font-size: 13px; }
+.astable summary { cursor: pointer; font-size: 14px; color: var(--text-2); padding: var(--s2) 0; }
 /* The plus is the tabler plus icon as a mask. The summary stays plain text, which the FAQ JSON-LD check reads */
 .faq summary::after { content: ''; flex: none; width: 18px; height: 18px; color: var(--text-3); background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14m-7-7h14'/%3E%3C/svg%3E") center / 18px 18px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14m-7-7h14'/%3E%3C/svg%3E") center / 18px 18px no-repeat; transition: transform var(--motion-base) var(--ease-out), color var(--motion-fast) var(--ease-out); }
 .faq summary:hover::after, .faq details[open] summary::after { color: var(--primary-ink); }
@@ -334,7 +403,7 @@ __LOGO_SYMBOLS__
     <symbol id="t-x-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0m7-2 4 4m0-4-4 4"/></symbol>
     <symbol id="t-plus" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></symbol>
     <symbol id="t-pr" viewBox="0 0 24 24"><path d="M4 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0M4 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m12 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 8v8m5-10h5a2 2 0 0 1 2 2v8m-4-7-3-3 3-3"/></symbol>
-    <symbol id="robot" viewBox="0 0 48 48"><line x1="24" y1="4" x2="24" y2="9" stroke="var(--rb)" stroke-width="2.5" stroke-linecap="round"/><circle class="ant" cx="24" cy="3.5" r="2.6" fill="var(--ra)"/><rect x="6" y="9" width="36" height="26" rx="11" fill="var(--rb)" stroke="var(--rs)" stroke-width="1.5"/><rect x="10.5" y="13.5" width="27" height="17" rx="8" fill="#0F1117"/><g class="eyes"><ellipse cx="18.5" cy="22" rx="3.2" ry="3.8" fill="#F5F0E8"/><ellipse cx="29.5" cy="22" rx="3.2" ry="3.8" fill="#F5F0E8"/></g><path d="M20 27.5Q24 30.5 28 27.5" fill="none" stroke="var(--ra)" stroke-width="2" stroke-linecap="round"/><rect x="14" y="37" width="20" height="8" rx="4" fill="var(--rb)" stroke="var(--rs)" stroke-width="1.5"/><rect x="20" y="39.5" width="8" height="3" rx="1.5" fill="var(--ra)" opacity=".8"/></symbol>
+    <symbol id="robot" viewBox="0 0 48 48" overflow="visible"><line x1="24" y1="4" x2="24" y2="9" stroke="var(--rb)" stroke-width="2.5" stroke-linecap="round"/><circle class="ant" cx="24" cy="3.5" r="2.6" fill="var(--ra)"/><rect x="6" y="9" width="36" height="26" rx="11" fill="var(--rb)" stroke="var(--rs)" stroke-width="1.5"/><rect x="10.5" y="13.5" width="27" height="17" rx="8" fill="#0F1117"/><g style="translate: var(--lx, 0px) var(--ly, 0px); transition: translate 120ms ease-out"><g class="eyes"><ellipse cx="18.5" cy="22" rx="3.2" ry="3.8" fill="#F5F0E8"/><ellipse cx="29.5" cy="22" rx="3.2" ry="3.8" fill="#F5F0E8"/></g></g><path d="M20 27.5Q24 30.5 28 27.5" fill="none" stroke="var(--ra)" stroke-width="2" stroke-linecap="round"/><g style="transform-box: view-box; transform-origin: 14px 40px; rotate: var(--wave-left, 0deg); transition: rotate 260ms ease-out"><path d="M14 40Q5 40 2 43" fill="none" stroke="var(--rs)" stroke-width="5" stroke-linecap="round"/><path d="M14 40Q5 40 2 43" fill="none" stroke="var(--rb)" stroke-width="2.6" stroke-linecap="round"/><circle cx="2" cy="43" r="3.4" fill="var(--rb)" stroke="var(--rs)" stroke-width="1.5"/></g><g style="transform-box: view-box; transform-origin: 34px 40px; rotate: var(--wave, 0deg); animation: var(--hello, none); transition: rotate 260ms ease-out"><path d="M34 40Q43 40 46 43" fill="none" stroke="var(--rs)" stroke-width="5" stroke-linecap="round"/><path d="M34 40Q43 40 46 43" fill="none" stroke="var(--rb)" stroke-width="2.6" stroke-linecap="round"/><circle cx="46" cy="43" r="3.4" fill="var(--rb)" stroke="var(--rs)" stroke-width="1.5"/></g><rect x="14" y="37" width="20" height="8" rx="4" fill="var(--rb)" stroke="var(--rs)" stroke-width="1.5"/><rect x="20" y="39.5" width="8" height="3" rx="1.5" fill="var(--ra)" opacity=".8"/></symbol>
     <symbol id="t-merge" viewBox="0 0 24 24"><path d="M5 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0M5 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m10 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M7 8v8m0-8a4 4 0 0 0 4 4h4"/></symbol>
     <symbol id="t-replay" viewBox="0 0 24 24"><path d="M19.95 11a8 8 0 1 0-.5 4m.5 5v-5h-5"/></symbol>
     <!-- Signature: the four-point spark from the logo. Marks a check that passed -->
@@ -364,7 +433,7 @@ __LOGO_SYMBOLS__
   <div class="wrap">
     <div>
       <h1>An AI dev team for Claude Code, Cursor and Codex. You only press merge.</h1>
-      <p class="lede">Say what to build. Thirteen agents design, build, attack and test it, then open the pull request.</p>
+      <p class="lede">Say what to build. Up to thirteen agents design, build, attack and test it, then open the pull request.</p>
       <div class="install" data-install data-copy-state="default" data-testid="install-hero">
         <div class="tabs" role="tablist" aria-label="Your coding agent"></div>
         <div class="cmd"><code data-cmd>npx team-skill</code><button class="btn-1" type="button" data-copy><svg class="i sm" aria-hidden="true"><use href="#t-copy"/></svg><span>Copy</span></button></div>
@@ -424,7 +493,7 @@ __LOGO_SYMBOLS__
 <section id="team">
   <div class="wrap">
     <h2 class="rise">Builders and checkers are different agents</h2>
-    <p class="sub rise">One agent that writes code and then says it works is a single point of failure. team-skill splits the job the way a good team does.</p>
+    <p class="sub rise">One agent that writes code and then says it works is a single point of failure. team-skill splits the job the way a good team does. Pick an agent to see when it runs and who it works with.</p>
     <div class="roster">
       <div class="crew build rise" style="--i:0">
         <h3>They build</h3>
@@ -460,6 +529,7 @@ __LOGO_SYMBOLS__
       </div>
     </div>
     <p class="wall rise">The loop stops after three fix rounds and asks you. It never merges, never deploys and never touches production.</p>
+    <div class="who-card" data-who aria-live="polite" hidden></div>
   </div>
 </section>
 <section id="proof">
@@ -501,18 +571,29 @@ POST /notes   Authorization: <span class="bad">constructor</span>
       </div>
     </div>
     <p class="honest rise"><b>The honest part.</b> team-skill is slower and uses far more tokens than a single prompt, about 30 minutes and 1.3 to 2.4 million tokens per feature in the benchmark. *Since then, version 1.3.2 cut token use. One full run on a small UI feature used about 1.09 million tokens (13 agents, orchestrator not counted). It is a different feature from the benchmark, so it is not a like-for-like comparison. Most of that is checking, not writing: code is about 11% of the tokens. Use it where a missed bug costs more than the tokens. For small backend changes the short loop runs five agents for about half the cost.</p>
+    <div class="measured rise">
+      <h3>How the tokens were measured</h3>
+      <p>9 runs in total: 3 with a plain prompt and 6 with team-skill, of which 5 reached the end. Team-skill figures add up what the host reported for each agent in the run log. The orchestrator is not counted, cached and new tokens are not told apart, and each case ran once.</p>
+      <figure class="chart" data-chart><figcaption>Tokens by run</figcaption><p class="readout" aria-live="polite">Point at a bar for details</p><ul class="runbars"><li tabindex="0" class="plain" data-tip="Plain prompt (3 runs): About 64k each, one agent"><span>Plain prompt (3 runs)</span><i><b style="width:2.8%"></b></i><em>64k</em></li><li tabindex="0" class="" data-tip="Full: order preview: 2.28M, 19 agent calls"><span>Full: order preview</span><i><b style="width:100.0%"></b></i><em>2.28M</em></li><li tabindex="0" class="" data-tip="Full: notes API: 1.55M, 14 agent calls"><span>Full: notes API</span><i><b style="width:68.0%"></b></i><em>1.55M</em></li><li tabindex="0" class="" data-tip="Full: subscriptions&dagger;: 1.16M, 12 agent calls. The log may be incomplete"><span>Full: subscriptions&dagger;</span><i><b style="width:50.9%"></b></i><em>1.16M</em></li><li tabindex="0" class="" data-tip="Full: small UI, v1.3.2: 1.09M, 13 agent calls"><span>Full: small UI, v1.3.2</span><i><b style="width:47.8%"></b></i><em>1.09M</em></li><li tabindex="0" class="" data-tip="Short loop: subscriptions: 537k, 5 agent calls"><span>Short loop: subscriptions</span><i><b style="width:23.6%"></b></i><em>537k</em></li><li tabindex="0" class="" data-tip="Stopped early, v1.3.1: 222k, 3 agent calls. Did not finish"><span>Stopped early, v1.3.1</span><i><b style="width:9.7%"></b></i><em>222k</em></li></ul></figure>
+      <p class="chart-note">Tiny, lean, adaptive route and batch have no runs yet, so they are not charted.</p>
+      <details class="astable"><summary>Show as table</summary><table class="runs"><caption>Tokens by run type</caption><thead><tr><th scope="col">Type and run</th><th scope="col">Runs</th><th scope="col">Agent calls</th><th scope="col">Tokens</th></tr></thead><tbody><tr><th scope="row">Plain prompt, 3 backend features</th><td>3</td><td>1 each</td><td>about 64k each</td></tr><tr><th scope="row">Full, notes API</th><td>1</td><td>14</td><td>1.55M</td></tr><tr><th scope="row">Full, order preview</th><td>1</td><td>19</td><td>2.28M</td></tr><tr><th scope="row">Full, subscriptions&dagger;</th><td>1</td><td>12</td><td>1.16M</td></tr><tr><th scope="row">Short loop, subscriptions</th><td>1</td><td>5</td><td>537k</td></tr><tr><th scope="row">Full, small UI feature, v1.3.2</th><td>1</td><td>13</td><td>1.09M</td></tr><tr><th scope="row">Stopped early on an overlap, v1.3.1</th><td>1</td><td>3</td><td>222k</td></tr><tr><th scope="row">Tiny, lean, adaptive route, batch</th><td>0</td><td></td><td>not measured</td></tr></tbody></table></details>
+      <p class="foot">&dagger; This log lists no threat model or test plan call, so its total may be low. The benchmark summary above gives wider figures than these logs add up to.</p>
+      <figure class="chart" data-chart><figcaption>Where the 1.09M run spent its tokens</figcaption><p class="readout" aria-live="polite">Point at a step for details</p><div class="stack" aria-hidden="true"><i class="s0" style="flex:84" data-tip="Understand: 84k, 8% of the run, 1 agent"></i><i class="s1" style="flex:311" data-tip="Plan: 311k, 28% of the run, 4 agents"></i><i class="s2" style="flex:270" data-tip="Build: 270k, 25% of the run, 3 agents"></i><i class="s3" style="flex:346" data-tip="Verify: 346k, 32% of the run, 4 agents"></i><i class="s4" style="flex:80" data-tip="Audit and pull request: 80k, 7% of the run, 1 agent"></i></div><ul class="keys"><li tabindex="0" data-i="0" data-tip="Understand: 84k, 8% of the run, 1 agent"><i class="s0"></i>Understand<em>8%</em></li><li tabindex="0" data-i="1" data-tip="Plan: 311k, 28% of the run, 4 agents"><i class="s1"></i>Plan<em>28%</em></li><li tabindex="0" data-i="2" data-tip="Build: 270k, 25% of the run, 3 agents"><i class="s2"></i>Build<em>25%</em></li><li tabindex="0" data-i="3" data-tip="Verify: 346k, 32% of the run, 4 agents"><i class="s3"></i>Verify<em>32%</em></li><li tabindex="0" data-i="4" data-tip="Audit and pull request: 80k, 7% of the run, 1 agent"><i class="s4"></i>Audit and pull request<em>7%</em></li></ul></figure>
+      <details class="astable"><summary>Show as table</summary><table class="runs"><caption>Where the 1.09M run spent its tokens</caption><thead><tr><th scope="col">Step</th><th scope="col">Agents</th><th scope="col">Tokens</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Understand</th><td>1</td><td>84k</td><td>8%</td></tr><tr><th scope="row">Plan</th><td>4</td><td>311k</td><td>28%</td></tr><tr><th scope="row">Build</th><td>3</td><td>270k</td><td>25%</td></tr><tr><th scope="row">Verify</th><td>4</td><td>346k</td><td>32%</td></tr><tr><th scope="row">Audit and pull request</th><td>1</td><td>80k</td><td>7%</td></tr></tbody></table></details>
+    </div>
+
   </div>
 </section>
 <section id="route">
   <div class="wrap">
     <h2 class="rise">Only the agents the change needs</h2>
     <p class="sub rise">The orchestrator runs, merges or skips agents to fit each feature. A script reads the real diff and sets what it may not skip. A skipped check shows as skipped, never as passed.</p>
-    <ul class="direction wide rise">
-      <li><b>Always</b>Build, lint and unit checks, then a Tech Lead audit</li>
-      <li><b>Input, server or dependency</b>A security agent runs</li>
-      <li><b>Login, money or schema</b>The full loop, and your approval of the plan</li>
-      <li><b>Several features</b><span><code>/team-skill batch</code> builds the independent ones side by side, each with its own pull request</span></li>
-    </ul>
+    <div class="lanes rise">
+      <div class="lane"><h3>Only looks change</h3><p>A colour or a space in a stylesheet. Build, lint and unit checks still run</p><ul><li class="build"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Builder</b><small>runs</small></li><li class="check off"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>QA</b><small>can skip</small></li><li class="check off"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Security</b><small>can skip</small></li><li class="check off"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Design QA</b><small>can skip</small></li><li class="check off"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Code review</b><small>can skip</small></li><li class="lead"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Tech Lead</b><small>runs</small></li></ul></div>
+      <div class="lane"><h3>Input, server or dependency</h3><p>A search box that calls your API</p><ul><li class="build"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Builder</b><small>runs</small></li><li class="check"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>QA</b><small>runs</small></li><li class="check"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Security</b><small>runs</small></li><li class="check off"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Design QA</b><small>can skip</small></li><li class="check off"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Code review</b><small>can skip</small></li><li class="lead"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Tech Lead</b><small>runs</small></li></ul></div>
+      <div class="lane"><h3>Login, money or schema</h3><p>Payment retry rules. You approve the plan first</p><ul><li class="build"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Builder</b><small>runs</small></li><li class="check"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>QA</b><small>runs</small></li><li class="check"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Security</b><small>runs</small></li><li class="check"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Design QA</b><small>runs</small></li><li class="check"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Code review</b><small>runs</small></li><li class="lead"><svg class="bot" aria-hidden="true"><use href="#robot"/></svg><b>Tech Lead</b><small>runs</small></li></ul></div>
+      <p class="lane-note">Design QA applies only to a feature with screens. <code>/team-skill batch</code> runs one such route per feature, side by side where they share nothing.</p>
+    </div>
   </div>
 </section>
 <section id="design">
@@ -615,7 +696,9 @@ document.querySelectorAll('[data-install]').forEach(box => {
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
     b.tabIndex = i === 0 ? 0 : -1;
-    b.innerHTML = (a.icon ? logo(a) : '') + esc(a.name);
+    b.innerHTML = logo(a) + esc(a.short || a.name);
+    b.title = a.name;
+    if (a.short) b.setAttribute('aria-label', a.name);
     b.addEventListener('click', () => {
       tabs.querySelectorAll('.tab').forEach(t => { t.setAttribute('aria-selected', 'false'); t.tabIndex = -1; });
       b.setAttribute('aria-selected', 'true'); b.tabIndex = 0;
@@ -649,6 +732,109 @@ document.querySelectorAll('[data-install]').forEach(box => {
     }
   });
 });
+// The roster: pick an agent to see when it runs and who it works with.
+const TEAM = {
+  'Designer': ['A screen is needed and you gave no design link', 'Your request and the project\'s own styles', 'Planner, Frontend Dev and Design QA', ['Planner', 'Frontend Dev', 'Design QA']],
+  'Design Reader': ['You give a design link', 'The design link', 'Planner, Frontend Dev and Design QA', ['Planner', 'Frontend Dev', 'Design QA']],
+  'Code Scout': ['The repository is large enough to need a map', 'Your code', 'Planner and the builders', ['Planner', 'Backend Dev', 'Frontend Dev']],
+  'Planner': ['Almost every feature that is not tiny', 'The request, the design and the code map', 'Builders, checkers and the Tech Lead', ['Backend Dev', 'Frontend Dev', 'Tech Lead']],
+  'Backend Dev': ['The feature has server or data work', 'The spec', 'Code Reviewer, Security Researcher and QA Engineer', ['Code Reviewer', 'Security Researcher', 'QA Engineer']],
+  'Frontend Dev': ['The feature has screens', 'The spec and the design', 'Code Reviewer, QA Engineer and Design QA', ['Code Reviewer', 'QA Engineer', 'Design QA']],
+  'Fixer': ['A check fails', 'One finding, its files and the failing test', 'The check that found it', ['Code Reviewer', 'Security Researcher', 'QA Engineer', 'Design QA']],
+  'Code Reviewer': ['Larger or risky changes. Otherwise the Tech Lead reviews', 'The spec and the diff', 'Fixer for findings, Tech Lead for the result', ['Fixer', 'Tech Lead']],
+  'Security Researcher': ['Input, server, dependency, login or money changes', 'The spec and the code', 'Fixer for findings, Tech Lead for the result', ['Fixer', 'Tech Lead']],
+  'QA Engineer': ['Code behaviour changes', 'The spec and the running feature', 'Fixer for findings, Tech Lead for the result', ['Fixer', 'Tech Lead']],
+  'Design QA': ['A new screen or a large screen change', 'The design and the built screens', 'Fixer for findings, Tech Lead for the result', ['Fixer', 'Tech Lead']],
+  'Unslop': ['After a step that wrote screens, text or code', 'What that step changed', 'Back into the same branch', ['Designer', 'Frontend Dev']],
+  'Tech Lead': ['Every feature that is not tiny', 'The diff, the findings and the test reports', 'You, as a pull request', ['You']],
+  'You': ['A risky plan, and every merge', 'The pull request and the tracker', 'Your repository, when you merge', ['Tech Lead']]
+};
+(() => {
+  const roster = document.querySelector('#team .roster');
+  const card = document.querySelector('[data-who]');
+  const rows = [...roster.querySelectorAll('li')];
+  const nameOf = li => li.querySelector('b').textContent;
+  const pick = li => {
+    const on = li.getAttribute('aria-pressed') !== 'true';
+    const name = nameOf(li);
+    const info = TEAM[name];
+    rows.forEach(r => { r.setAttribute('aria-pressed', 'false'); r.classList.remove('lit'); });
+    roster.classList.toggle('picking', on);
+    card.hidden = !on;
+    if (!on) return;
+    li.setAttribute('aria-pressed', 'true');
+    rows.filter(r => r === li || info[3].includes(nameOf(r))).forEach(r => r.classList.add('lit'));
+    card.innerHTML = `<h3>${esc(name)}</h3><dl><div><dt>Runs when</dt><dd>${esc(info[0])}</dd></div><div><dt>Reads</dt><dd>${esc(info[1])}</dd></div><div><dt>Hands to</dt><dd>${esc(info[2])}</dd></div></dl>`;
+  };
+  rows.filter(li => TEAM[nameOf(li)]).forEach(li => {
+    li.setAttribute('role', 'button');
+    li.setAttribute('aria-pressed', 'false');
+    li.tabIndex = 0;
+    li.addEventListener('click', () => pick(li));
+    li.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(li); }
+      if (e.key === 'Escape' && li.getAttribute('aria-pressed') === 'true') pick(li);
+    });
+  });
+})();
+
+// The robots watch the pointer. Skipped on touch screens and for reduced motion.
+if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  let x = 0, y = 0, waiting = false;
+  const look = () => {
+    waiting = false;
+    document.querySelectorAll('.bot').forEach(bot => {
+      const r = bot.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+      const far = Math.hypot(dx, dy) || 1, pull = Math.min(far / 60, 1);
+      const near = Math.max(0, 1 - far / 240);
+      if (!bot.matches(':hover') && !bot.closest('li:hover')) {
+        bot.style.setProperty('--wave', (dx > 0 ? -45 * near : 0).toFixed(0) + 'deg');
+        bot.style.setProperty('--wave-left', (dx < 0 ? 45 * near : 0).toFixed(0) + 'deg');
+      } else {
+        bot.style.removeProperty('--wave');
+        bot.style.removeProperty('--wave-left');
+      }
+      bot.style.setProperty('--lx', (dx / far * 3.2 * pull).toFixed(2) + 'px');
+      bot.style.setProperty('--ly', (dy / far * 2.2 * pull).toFixed(2) + 'px');
+    });
+  };
+  addEventListener('pointermove', e => {
+    x = e.clientX; y = e.clientY;
+    if (!waiting) { waiting = true; requestAnimationFrame(look); }
+  }, { passive: true });
+}
+
+// Charts: pointing at, focusing or tapping a mark explains it.
+document.querySelectorAll('[data-chart]').forEach(chart => {
+  const out = chart.querySelector('.readout');
+  const stack = chart.querySelector('.stack');
+  const hint = out.textContent;
+  const marks = [...chart.querySelectorAll('[data-tip]')];
+  const show = mark => {
+    out.textContent = mark ? mark.dataset.tip : hint;
+    if (!stack) return;
+    const segs = [...stack.children];
+    const at = !mark ? -1 : mark.dataset.i ? Number(mark.dataset.i) : segs.indexOf(mark);
+    stack.classList.toggle('picking', at >= 0);
+    segs.forEach((seg, i) => seg.classList.toggle('on', i === at));
+  };
+  marks.forEach(m => {
+    ['pointerenter', 'focus', 'click'].forEach(type => m.addEventListener(type, () => show(m)));
+    ['pointerleave', 'blur'].forEach(type => m.addEventListener(type, () => show(null)));
+  });
+});
+
+// A mouse wheel moves the agent row sideways. At either end the page scrolls as usual.
+document.querySelectorAll('.tabs').forEach(row => row.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  const end = row.scrollWidth - row.clientWidth;
+  if ((e.deltaY < 0 && row.scrollLeft <= 0) || (e.deltaY > 0 && row.scrollLeft >= end - 1)) return;
+  e.preventDefault();
+  row.scrollLeft += e.deltaY;
+}, { passive: false }));
+
 document.querySelector('[data-agents]').innerHTML = AGENTS.map((a, i) =>
   `<li class="rise" style="--i:${Math.min(i, 5)}"><span class="logo">${logo(a)}</span><span>${esc(a.name)}<small>${a.parallel ? 'Parallel agents' : 'One role at a time'}</small></span></li>`
 ).join('');

@@ -17,19 +17,19 @@ export const AUTHOR_URL = 'https://github.com/mr-nitin8000';
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 const AGENTS = [
-  { id: 'claude-code', name: 'Claude Code', icon: 'claudecode', parallel: true },
+  { id: 'claude-code', name: 'Claude Code', short: 'Claude', icon: 'claudecode', parallel: true },
   { id: 'cursor', name: 'Cursor', icon: 'cursor', parallel: true },
   { id: 'antigravity', name: 'Antigravity', letters: 'AG', parallel: true },
-  { id: 'codex', name: 'OpenAI Codex', letters: 'CX', parallel: true },
-  { id: 'gemini-cli', name: 'Gemini CLI', icon: 'googlegemini', parallel: true },
-  { id: 'copilot', name: 'GitHub Copilot', icon: 'githubcopilot', parallel: true },
+  { id: 'codex', name: 'OpenAI Codex', short: 'Codex', letters: 'CX', parallel: true },
+  { id: 'gemini-cli', name: 'Gemini CLI', short: 'Gemini', icon: 'googlegemini', parallel: true },
+  { id: 'copilot', name: 'GitHub Copilot', short: 'Copilot', icon: 'githubcopilot', parallel: true },
   { id: 'opencode', name: 'OpenCode', icon: 'opencode', parallel: true },
   { id: 'kiro', name: 'Kiro', letters: 'KI', parallel: true },
   { id: 'amp', name: 'Amp', letters: 'AM', parallel: true },
   { id: 'goose', name: 'Goose', letters: 'GO', parallel: true },
   { id: 'windsurf', name: 'Windsurf', icon: 'windsurf', parallel: false },
   { id: 'cline', name: 'Cline', icon: 'cline', parallel: false },
-  { id: 'roo', name: 'Roo Code', letters: 'RO', parallel: false },
+  { id: 'roo', name: 'Roo Code', short: 'Roo', letters: 'RO', parallel: false },
 ];
 
 const FAQ = [
@@ -104,7 +104,7 @@ function lastmodDate(repo) {
 function renderIndex(version, icons) {
   const VALUES = {
     __LOGO_SYMBOLS__: logoSymbols(icons),
-    __AGENTS_JSON__: ldJson(AGENTS.map(({ id, name, icon, letters, parallel }) => ({ id, name, icon, letters, parallel }))),
+    __AGENTS_JSON__: ldJson(AGENTS.map(({ id, name, short, icon, letters, parallel }) => ({ id, name, short, icon, letters, parallel }))),
     __FAQ_HTML__: FAQ.map(([q, a]) => `    <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n'),
     __FAQ_JSONLD__: faqJsonLd(),
     __APP_JSONLD__: appJsonLd(version),
