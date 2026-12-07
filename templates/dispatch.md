@@ -66,7 +66,9 @@ State the cap in Part 2. The return message is at most this many lines. The deta
 ## Notes for the orchestrator
 
 - One role per agent. Do not ask one agent to build and to verify.
-- Set the model for the dispatch from `models` in `config.yml`, with `smallModels` or `leanModels` on top for a small or lean feature.
+- Set the model for the dispatch from `models` in `config.yml`, with `smallModels` or `leanModels` on top for a small or lean feature. An unslop dispatch with a screens part uses `models.unslop-screens`, or `sonnet` when that key is missing. Never run screen judgement on `haiku`.
+- Pick the agent type as "Lean agent definitions" in `SKILL.md` says. The dispatch text is the same either way.
+- For a mockup check (`design-qa`, `Job: mockup`) the inputs are only `design/direction.md`, `design/`, `design/shots/` and `rules/slop-signs.md`. No design spec, no Designer return, nothing about why it was drawn so.
 - Pass by path, not by paste. The spec, plan, threat model, test plan and findings are files under `FEATURE_DIR`. Name the section each agent needs, such as `spec.md` section "Contract" for a backend task, or `findings/round-2.md` section "backend-dev" for a fixer. An agent that reads a whole document to find one section pays for the rest on every turn.
 - For a verifier, list the spec sections and the diff file as inputs. Do not list any builder's report. The Code Reviewer, Unslop and the Lean Verifier get `git diff <base>...HEAD` with 30 lines of context around each hunk. They open a full file only when a hunk needs it.
 - For a fixer, list only the finding block, the named files and the failing test or repro. No spec, plan or other findings, unless the finding links them.

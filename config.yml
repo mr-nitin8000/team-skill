@@ -38,6 +38,8 @@ models:
   mechanical: haiku
   code-scout: haiku
   unslop: haiku
+  # Used instead of "unslop" whenever the dispatch has a screens part. Judging a screen is not mechanical work.
+  unslop-screens: sonnet
   design-reader: sonnet
   designer: inherit
   backend-dev: sonnet
@@ -137,6 +139,16 @@ motion:
   baseMs: 200
   slowMs: 300
   chartMs: 500
+
+# Design checks. See rules/slop-signs.md and scripts/slopcheck.mjs.
+design:
+  # For a new screen or a landing page, show the direction and one mockup and wait for an answer.
+  # An unattended run never waits. It records the choice.
+  askDirection: true
+  # Slop check rules this project's real brand needs switched off, for example [gradient]. Say why in a comment.
+  slopAllow: []
+  # Folders the slop check skips, for example [emails, vendor].
+  slopIgnorePaths: []
 
 writing:
   noSemicolonsInText: true

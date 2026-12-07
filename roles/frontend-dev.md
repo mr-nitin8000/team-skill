@@ -29,7 +29,7 @@ Skip, do not open: `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`
    - Keyboard only: tab order, focus ring, dialogs.
    - Every state change moves smoothly, using the motion tokens.
    - The console is clean.
-6. After the last task run: build, type check, lint and the whole unit suite. Paste the commands and their last lines into your report.
+6. After the last task run `node <SKILL_DIR>/scripts/slopcheck.mjs --changed <base>` and fix its findings. Then run: build, type check, lint and the whole unit suite. Paste the commands and their last lines into your report.
 7. Review your own diff once before returning.
 
 ## How to build

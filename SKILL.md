@@ -26,6 +26,14 @@ The skill works in any agent that loads Agent Skills: Cursor, Antigravity, Codex
 - **Paths.** Project files stay in `.claude/team-skill/` whatever the host, so every agent on the team reads the same settings.
 - **Commands.** `/team-skill <text>` means the user asked for this skill with that text, however the host names skills.
 
+## Lean agent definitions
+
+The skill ships Claude Code subagent definitions named `team-skill-<role>`, each with a short `tools` list, so an agent does not carry tools it never uses. When your agent tool lists `team-skill-<role>` (a plugin install lists it as `team-skill:team-skill-<role>`), dispatch that role with it. Otherwise use the general agent with the same dispatch. Other hosts always use their general agent. Gates, models and role files are the same either way.
+
+Use the general agent as well when the role must open a design link or use an MCP tool, such as a browser or design connector, because the lean definitions leave those out. `design-reader` has no lean definition for this reason. A lean agent that returns `BLOCKED` for a missing tool is dispatched again as a general agent. `mechanical` work uses `team-skill-mechanical`.
+
+The definitions still load the user's and the project's `CLAUDE.md`, which may hold security rules. `npx team-skill update --omit-claude-md` is an opt-in that adds `omitClaudeMd: true` to the installed files (Claude Code 2.1.271 or newer). It saves context and those rules then do not reach the agents. A later `update` without the flag removes it.
+
 ## Project files
 
 Each project keeps its own settings in `.claude/team-skill/` at the root of its repository. Call them `PROJECT_RULES` and `CONFIG`:
@@ -135,5 +143,7 @@ Read a file when the step you are on needs it. Do not load them all at once.
 | `templates/*.md` | When a step says to write a document from a template |
 | `scripts/tracker.mjs` | Run it to create and update the feature tracker. Usage is in its header |
 | `scripts/textcheck.mjs` | Run it on every document before it ships |
+| `scripts/slopcheck.mjs` | Run it on mockups and changed UI files. Usage is in its header |
+| `rules/slop-signs.md` | Designing, unslopping or verifying a screen |
 
 The skill itself is general. Everything about one project lives in that project's `.claude/team-skill/` folder.

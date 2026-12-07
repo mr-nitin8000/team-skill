@@ -14,6 +14,7 @@ Before you start, if `.claude/team-skill/project.md` does not exist in the repos
 - **Agents that do not share files run in parallel.** Send their dispatches in one message. Agents that could touch the same file run one after another.
 - **Verifiers never see the builders' reports.** They get the spec and the code.
 - **After every agent returns,** check that the commits it names exist with `git log`. Read only the five-line summary at the top of its detail file. Open the rest only when the status is not `DONE` or a gate failed. Record the tokens it used (see "Token budget"). Then update the tracker.
+- **Agent type.** Use the lean `team-skill-<role>` agent when the host lists it, as "Lean agent definitions" in `SKILL.md` says.
 - **Model per agent.** Pass the model that `config.yml` lists under `models` for that role on every dispatch, with `smallModels` or `leanModels` on top for a small or lean feature. `inherit` means the model of this session. The host may ignore the model hint. If the host reports which model an agent ran on, record it. If it does not, write `model: unknown` in the note of `TRK tokens`. Cheap roles run on a small model on purpose. Mechanical work that still needs an agent, such as fixing text check lines or rerunning a gate the cache says is stale, uses the `mechanical` model.
 - **Spend tokens where judgement is needed.** Scripts do the mechanical work: the tracker, the text check, the diff file. Never ask an agent to do what a script does. Gates that are mechanical use the gate result cache in `rules/core.md`: an unchanged tree is not checked twice. The browser suite result is cached only for an identical tree and never after any code change. The cache never stands in for the security suite, code review, the design check of a changed screen or the audit.
 - **`NEEDS_CONTEXT`:** answer from the spec or the rules if you can. If not, ask the Tech Lead. If the Tech Lead cannot answer, ask the user one precise question. Then dispatch again with the answer.
@@ -78,7 +79,18 @@ Dispatch in parallel:
 Then:
 
 - Only if step 0 item 6 could not compare files and another feature is in progress, or the user chose to run in parallel despite an overlap, dispatch the **Tech Lead** (job 2) with both code maps. If the answer is no, set `"waitingFor=the feature ahead of it"`, tell the user the order, and stop here.
+- **Direction approval.** If the Designer returns `DECISION: direction`, show the user the five lines in `F/design/direction.md` and the path of the one screenshot, and ask: keep this direction, or what should change. Set `"waitingFor=your design direction"`. Then dispatch the Designer again with `Direction approved` or the changes as a decision, and clear `waitingFor`. In an unattended run do not wait: dispatch with `Unattended` in the first place, or with `Direction approved` after a return, and record the chosen direction with `TRK event` and in `reports/questions-for-user.md`. `design.askDirection: false` in `CONFIG` turns the wait off. Record the choice in the log either way.
 - If the Design Reader's spec has open questions, ask the user all of them in one message and add the answers to the design spec. In an unattended run follow "When the user cannot be asked" in `rules/core-min.md`. The Designer does not leave questions. It records its choices for the Tech Lead.
+
+## Mockup check
+
+A `full` feature whose screens the Designer made gets an independent check before planning. Lean features have no Designer and rely on the slop check and the Lean Verifier. A feature with a user design link has no mockup check.
+
+1. Dispatch **Design QA** (`roles/design-qa.md`) with `Job: mockup`, on `models.design-qa` and never below `sonnet`. Give it only `F/design/direction.md`, `F/design/`, its `shots/` and `rules/slop-signs.md`. Never the design spec or anything the Designer said.
+2. `GATE: mockup FAIL`: dispatch the Designer with `F/findings/mockup-check-<n>.md`, then check again with a fresh agent. At most two fix rounds. These do not count against `fixRounds`.
+3. Still failing after two: show the user the open findings and the screenshots and ask. In an unattended run record them in `reports/questions-for-user.md`, give the file to the Tech Lead as an input of the plan check and keep going. They are never marked as passed.
+
+Go on to step 3 only after this.
 
 ## Step 3: Plan
 
@@ -129,7 +141,7 @@ A lean feature is a small change to an existing screen: a text, a color, a spaci
 |---|---|
 | Understand | No Designer. Design Reader only when the user gave a design link. Code Scout only above `scoutMinFiles`, from the cached map |
 | Plan | Planner only, on `leanModels.planner`. A short spec with the goal, the criteria, the abuse cases as `S` criteria, the one screen and the files. No threat model, no test plan, no plan check. Record `Gate A: lean plan, checked at the audit` |
-| Build | One small Frontend Dev dispatch in the feature worktree, with the existing design and tokens. No contract task, no Backend Dev, no sub-worktrees. Text check by script. One unslop agent in `screens` mode |
+| Build | One small Frontend Dev dispatch in the feature worktree, with the existing design and tokens. No contract task, no Backend Dev, no sub-worktrees. Text check and slop check by script. One unslop agent in `screens` mode |
 | Verify | In parallel: the **Lean Verifier** (`roles/lean-verifier.md`), one agent that does the code review, the accessibility check and the design check and sets `gates.review` and `gates.design`. The **Security Researcher**, quick pass (job 2, lean). The **QA Engineer**, affected tests only (job 2, lean) |
 | Audit | Tech Lead: plan check, code check, audit, rebase and pull request, as for a small feature |
 
@@ -145,12 +157,12 @@ A lean feature skips items 1 to 4 and uses one Frontend Dev dispatch in the feat
 2. **Sub-worktrees.** From that commit create `feature/<slug>--backend` and `feature/<slug>--frontend`, each in its own worktree under `.worktrees/`.
 3. Dispatch in parallel the **Backend Dev** (`roles/backend-dev.md`) and the **Frontend Dev** (`roles/frontend-dev.md`), each with its own worktree. A feature with no screens gets only the Backend Dev and needs no sub-worktrees.
 4. When both return `DONE`, merge both sub-branches into the feature branch, remove the sub-worktrees and delete the sub-branches.
-5. **Build check** in the feature worktree, cheap and scripted checks first and in this order: build, type check, lint, text check, the whole unit suite. Stop at the first one that fails. Use the scripts that exist and skip missing ones as `none`. Use the gate result cache in `rules/core.md`: a gate that passed on this tree is cited, not run again. After a build step the tree has changed, so expect a real run. The build check does not run browser tests. A failure goes to the owner as a fix, written to `F/findings/build-check.md`. Fixes there follow the fix loop rules. Repeat until it passes.
+5. **Build check** in the feature worktree, cheap and scripted checks first and in this order: build, type check, lint, text check, slop check, the whole unit suite. The slop check reads only the changed UI files: `node <SKILL_DIR>/scripts/slopcheck.mjs --changed <base>`, where `<base>` is the commit the feature branch started from. A finding goes to the Frontend Dev. It may be answered with a `slop-allow` comment only for the project's real brand or a design link the user gave, and the design gate reads each one. Stop at the first one that fails. Use the scripts that exist and skip missing ones as `none`. Use the gate result cache in `rules/core.md`: a gate that passed on this tree is cited, not run again. After a build step the tree has changed, so expect a real run. The build check does not run browser tests. A failure goes to the owner as a fix, written to `F/findings/build-check.md`. Fixes there follow the fix loop rules. Repeat until it passes.
 6. `TRK set F tasks.done=<n> tests.unit=<n>`.
 
 ## Step 5: Verify
 
-0. **Cheap checks first.** Run build, types, lint, the text check and the unit suite, in that order, through the gate result cache, before any verifier starts. If one fails, send it back to the builder that owns the file as a fix, written to `F/findings/build-check.md`. This counts as a fix round. Do not start the Code Reviewer, Security Researcher, QA Engineer or Design QA until all cheap checks pass. No gate is skipped: they run after the cheap checks, not instead of them.
+0. **Cheap checks first.** Run build, types, lint, the text check, the slop check on changed UI files and the unit suite, in that order, through the gate result cache, before any verifier starts. If one fails, send it back to the builder that owns the file as a fix, written to `F/findings/build-check.md`. This counts as a fix round. Do not start the Code Reviewer, Security Researcher, QA Engineer or Design QA until all cheap checks pass. No gate is skipped: they run after the cheap checks, not instead of them.
 1. Write the diff file `CACHE_DIR/diffs/<slug>-round-<n>.diff`: the commit list, the stat, and `git diff -U10 <base>..HEAD` leaving out `trackers/`. Diffs live in `CACHE_DIR/diffs`, never under `F/docs`, so the text check does not read code as prose.
 2. If `rules/project.md` names a sandbox, make sure the test environment runs in it.
 3. `TRK set F step=verify gates.review=running gates.security=running gates.qa=running gates.design=running`.

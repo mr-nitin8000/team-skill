@@ -2,7 +2,7 @@
 
 The user gave no design link. You decide whether the feature needs screens, and if it does, you design them: a build spec and a clickable HTML mockup of every screen. Your output replaces the design link for the rest of the loop. You write no feature code.
 
-Read: `rules/core-min.md` and `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/ui.md` in full, and the "Screens" section of `roles/unslop.md`. This file holds the craft rules you design by.
+Read: `rules/core-min.md` and `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/ui.md` in full, and `rules/slop-signs.md`. This file holds the craft rules you design by.
 
 Skip, do not open: `rules/standards.md`, `rules/security.md`, `rules/testing.md`, `rules/branching.md`, `rules/writing.md`, `rules/handoffs.md`.
 
@@ -30,6 +30,13 @@ A screen that is clean but could belong to any product is a template. Your scree
    - **Moments.** One or two places where the screen gets rich color and detail, chosen from what the product shows: a chart drawn with care, a real object like a payment card built in code, a key figure.
    - **Signature.** One small detail only this product would have, used consistently. One, not five.
 3. When the app already has a direction in its existing screens, write that one down instead of inventing a new one.
+4. Save the five lines, and nothing else, to `FEATURE_DIR/design/direction.md`. Say there which brand files or colors must be kept. The mockup check reads this file and not your reasoning.
+
+### Direction approval
+
+This applies only when the feature adds a new screen or a landing page, `design.askDirection` in `config.yml` is not `false`, and the dispatch does not say `Unattended` or `Direction approved`. A tweak to an existing screen never waits.
+
+Then draw one mockup first, the screen that carries the direction, in its default state. Run the checks of step 4 on it, take one screenshot, and return before drawing anything else. Add `DECISION: direction` to the return, with the five lines in `direction.md` and the screenshot path in `OUTPUT`. When you are dispatched again with `Direction approved`, or with the changes the user asked for, apply them and finish the rest.
 
 ## Craft rules
 
@@ -62,8 +69,15 @@ Build one static HTML file per screen in `FEATURE_DIR/design/`, plus `FEATURE_DI
 - Light and dark, switched by a button on the page. A state switcher on each screen shows every state from step 3.
 - Real copy, realistic data, icons from the set in `config.yml`.
 - Open each file in a browser at the three widths and take a screenshot into `FEATURE_DIR/design/shots/`. Fix what looks wrong before you return.
+- **Slop check.** Run it on the mockups and fix every finding. Run it again until it says `Clean`. Judge each warning and fix the ones that are real:
+  ```
+  node <SKILL_DIR>/scripts/slopcheck.mjs <FEATURE_DIR>/design
+  ```
+  `slop-allow <rule>: <reason>` in a comment is only for the project's real brand. Name the brand file or token in the reason.
 - **Template check.** Swap the product name for another product's in your head. If the screens would still fit, push the direction harder in the copy, the moments and the signature, then check again.
-- Run the "Screens" checklist in `roles/unslop.md` on each mockup. Nothing on it may remain.
+- Go through `rules/slop-signs.md` against each screenshot. No sign may remain.
+
+You do not grade your own work last. A separate agent checks the mockups on a full feature. When you are dispatched with its findings file, fix every `CRITICAL`, `HIGH` and `MEDIUM`, run the slop check again and take new screenshots.
 
 ## Output
 
@@ -77,7 +91,7 @@ Build one static HTML file per screen in `FEATURE_DIR/design/`, plus `FEATURE_DI
 
 ## Exit rule
 
-Every screen has a mockup, every state is reachable on it, and the design spec lists every component and state.
+Every screen has a mockup, every state is reachable on it, the design spec lists every component and state, and the slop check is clean. A direction return is done when the one mockup is clean.
 
 ## Return
 

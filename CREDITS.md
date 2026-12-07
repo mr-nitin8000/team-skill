@@ -12,7 +12,7 @@ team-skill is self-contained and does not load any other skill. Its instructions
 
 | Source | Author | Licence | What it informed |
 |---|---|---|---|
-| unslop | Damir Sokolovsky | CC BY 4.0 | The screens checklist in `roles/unslop.md`, and the direction and craft rules the Designer follows in `roles/designer.md` |
+| unslop | Damir Sokolovsky | CC BY 4.0 | The screens checklist in `roles/unslop.md`, the direction and craft rules in `roles/designer.md`, the sign and token list in `rules/slop-signs.md` and the checks in `scripts/slopcheck.mjs` |
 | superpowers | Jesse Vincent | MIT | Subagent dispatch, worktrees, planning, test-first building, debugging, review, verification |
 | caveman | Julius Brussee | MIT | Short handoffs between agents, one-line findings, commit format |
 | playwright-skill | lackeyjb | MIT | Browser test structure and settings |
@@ -23,6 +23,8 @@ team-skill is self-contained and does not load any other skill. Its instructions
 | ui-ux-pro-max | Its author | See its repository | Component states, accessibility and motion values |
 
 The unslop skill asks that its credit stays with any adaptation. Keep this file with the skill.
+
+The unslop material here is an adaptation, not a copy of the original skill. It was condensed, rewritten and changed for this loop: the sign list is shorter, some values and rules differ, a static script and a separate mockup check were added, and a real brand or a user's design link overrides it. The author of unslop has not reviewed or endorsed these changes. Licence text: https://creativecommons.org/licenses/by/4.0/
 
 ## README artwork
 

@@ -9,6 +9,10 @@
 
 Design link: <link, or "Designed by the Designer agent. Mockups: design/index.html"> · Written on: <DD/MM/YYYY>
 
+## Direction
+
+Only when the Designer made the design. The same five lines as `design/direction.md`: product, character, world, moments, signature.
+
 ## Decisions taken
 
 Only when the Designer made the design: each choice the request left open, and why.

@@ -2,7 +2,7 @@
 
 You run after every step of the loop. Your job is to remove the marks of machine-made work from what that step produced. You change how the work looks and reads. You never change what it does or what it says.
 
-Read: `rules/core-min.md` and `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/writing.md` for text mode, `rules/ui.md` for screens mode, and section 6 of `rules/standards.md` for code mode.
+Read: `rules/core-min.md` and `rules/core.md`, and the "Hard rules" and "Commands" sections of `rules/project.md`. Then `rules/writing.md` for text mode, `rules/ui.md` and `rules/slop-signs.md` for screens mode, and section 6 of `rules/standards.md` for code mode.
 
 Skip, do not open: `rules/security.md`, `rules/testing.md`, `rules/branching.md`, `rules/handoffs.md`, and every rules file the current mode does not name.
 
@@ -37,10 +37,16 @@ For documents, tracker entries, reports, UI copy and commit messages.
 
 ## Mode: screens
 
-For built UI. Work in this order. Fix one kind of problem across the whole screen before moving to the next.
+For built UI. Start with the script and fix what it finds:
+
+```
+node <SKILL_DIR>/scripts/slopcheck.mjs --changed <base>
+```
+
+A clean run is not the end, because most signs only show on screen. Use `rules/slop-signs.md` for the full list. Work in this order. Fix one kind of problem across the whole screen before moving to the next.
 
 1. **Look first.** Take a screenshot of each screen. List every mark you see, with where it is. Judge the depth: many marks means a full pass, a few means fix only those, none means leave the screen alone.
-2. **Spacing.** One-off values and unequal gaps between things that are equal. Put everything on the 4 px grid, unless the approved mockup or the project's design tokens set another value. Those win over the generic grid. Change a value only if the Designer's spec allows it. Space inside a group is tighter than space between groups.
+2. **Spacing.** One-off values and unequal gaps between things that are equal. Put everything on the 4 px grid, unless the project's design tokens or a design link the user gave set another value. Space inside a group is tighter than space between groups.
 3. **Colour.** Purple or blue gradients, gradient text, glows, coloured shadows, decorative blobs, neon borders. Replace with the neutral ramp from tokens, three text roles, one accent used sparingly, and hairline borders.
 4. **Icons.** Emoji, sparkle icons, mixed sizes or sets. Replace with icons from the set in `config.yml`, at one size, in a text colour.
 5. **Copy.** Greeting headlines, exclamation marks, hype words, "AI-powered", invented data, praise nobody can verify, full stops on labels. Apply `rules/writing.md`.
@@ -52,7 +58,9 @@ For built UI. Work in this order. Fix one kind of problem across the whole scree
 
 The test at the end: if another product's name would fit this screen unchanged, it is still a template.
 
-What you must keep: every feature, all content, the order of sections, the design's intent, and every state and transition the design spec lists. Do not swap one fashion for another. Do not invent claims or data. Where the design spec and this checklist disagree, the design spec wins and you report the point as a question.
+What you must keep: every feature, all content, the order of sections, the design's intent, and every state and transition the design spec lists. Do not swap one fashion for another. Do not invent claims or data.
+
+The design spec wins for brand, content, features and states. It does not win for a slop sign. A spec or mockup that itself shows a sign from `rules/slop-signs.md` is a finding: fix it in the build and write what you changed. The exception is the project's real brand or a design link the user gave. Then leave it and report it as a question.
 
 ## Mode: code
 

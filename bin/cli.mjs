@@ -10,8 +10,13 @@
 //   npx team-skill uninstall             remove the installed copy
 //   npx team-skill where                 print where it is installed
 //   npx team-skill agents                list the agents and their folders
+//
+// For Claude Code, install and update also write lean subagent definitions (team-skill-*.md) to
+// ~/.claude/agents, or .claude/agents with --project. A file without the team-skill marker is never
+// overwritten or removed. --omit-claude-md adds "omitClaudeMd: true" to them (opt-in, Claude Code
+// 2.1.271 or newer): the agents then do not read your CLAUDE.md files, including any rules in them.
 
-import { cpSync, existsSync, rmSync, mkdirSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, rmSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -78,6 +83,45 @@ function targets() {
   return byFolder;
 }
 
+const AGENT_MARKER = '<!-- team-skill-agent';
+const AGENT_FILE = /^team-skill-[a-z-]+\.md$/;
+const ours = path => readFileSync(path, 'utf8').includes(AGENT_MARKER);
+const agentsFolder = () => join(isProject ? process.cwd() : homedir(), '.claude', 'agents');
+
+// Removes the definitions we wrote that are not in "keep". Anything without the marker stays.
+function removeAgents(keep = []) {
+  const folder = agentsFolder();
+  if (!existsSync(folder)) return 0;
+  let removed = 0;
+  for (const name of readdirSync(folder)) {
+    if (!AGENT_FILE.test(name) || keep.includes(name) || !ours(join(folder, name))) continue;
+    rmSync(join(folder, name));
+    removed++;
+  }
+  return removed;
+}
+
+function installAgents() {
+  const folder = agentsFolder();
+  const shipped = readdirSync(join(SOURCE, 'agents')).filter(name => AGENT_FILE.test(name));
+  mkdirSync(folder, { recursive: true });
+  let written = 0;
+  for (const name of shipped) {
+    const target = join(folder, name);
+    if (existsSync(target) && !ours(target)) {
+      console.log(`Kept your own ${target}. It has no team-skill marker.`);
+      continue;
+    }
+    let text = readFileSync(join(SOURCE, 'agents', name), 'utf8');
+    if (args.includes('--omit-claude-md')) text = text.replace(/^(tools:.*?)(\r?\n)/m, '$1$2omitClaudeMd: true$2');
+    writeFileSync(target, text);
+    written++;
+  }
+  removeAgents(shipped);
+  console.log(`${written} lean agent definition(s) written to ${folder}`);
+  if (args.includes('--omit-claude-md')) console.log('omitClaudeMd is on. These agents will not read your CLAUDE.md files, including security rules in them.');
+}
+
 function copy(target) {
   mkdirSync(target, { recursive: true });
   for (const part of PARTS) cpSync(join(SOURCE, part), join(target, part), { recursive: true });
@@ -115,6 +159,7 @@ switch (command) {
       changed = true;
       console.log(`team-skill ${VERSION} ${command === 'install' ? 'installed' : 'updated'} for ${label} in ${target}`);
     }
+    if (changed && readAgents().includes('claude-code')) installAgents();
     if (changed) nextStep();
     break;
   }
@@ -127,6 +172,10 @@ switch (command) {
       rmSync(target, { recursive: true, force: true });
       console.log(`Removed ${target}`);
     }
+    if (readAgents().includes('claude-code')) {
+      const removed = removeAgents();
+      if (removed) console.log(`Removed ${removed} agent definition(s) from ${agentsFolder()}`);
+    }
     console.log('Project settings in .claude/team-skill/ of your projects were left as they are.');
     break;
   case 'where':
@@ -138,5 +187,5 @@ switch (command) {
     listAgents();
     break;
   default:
-    fail('Usage: npx team-skill [install | update | uninstall | where | agents] [--agent <id>[,<id>] | all] [--project]');
+    fail('Usage: npx team-skill [install | update | uninstall | where | agents] [--agent <id>[,<id>] | all] [--project] [--omit-claude-md]');
 }
