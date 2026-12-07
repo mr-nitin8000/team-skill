@@ -8,7 +8,7 @@ Use: `/team-skill add PDF export to invoices`, or ask the agent to use team-skil
 ## Facts
 - Never merges, never deploys. Opens a pull request and stops.
 - Builders and checkers are separate agents. Checkers never read the builders' notes.
-- Benchmark, 3 backend features with hidden tests: plain prompt and team-skill both passed 80/80. team-skill found a planted auth bypass in 3 of 3 runs, the plain prompt in 0 of 3. Cost about 1.3 to 2.4M tokens per feature against about 64k.
+- Benchmark, 3 backend features with hidden tests: plain prompt and team-skill both passed 80/80. team-skill found a planted auth bypass in 3 of 3 runs, the plain prompt in 0 of 3. Cost about 1.3 to 2.4M tokens per feature against about 64k. Since then, version 1.3.2 cut token use. One full run on a small UI feature used about 1.09 million tokens (13 agents, orchestrator not counted). It is a different feature from the benchmark, so it is not a like-for-like comparison.
 - No design file needed: a Designer agent makes HTML mockups in light and dark.
 - MIT licence. Author: Mr. Nitin (github.com/mr-nitin8000).
 

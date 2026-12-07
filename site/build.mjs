@@ -36,7 +36,7 @@ const FAQ = [
   ['What is team-skill?', 'team-skill is a free, open source Agent Skill that turns your coding agent into a small development team. You describe a feature in one sentence. Separate agents design it, plan it, build it test first, review it, attack it, test it in a real browser and open a pull request. You review and merge.'],
   ['Which coding agents does it work with?', 'Claude Code, Cursor, OpenAI Codex, Google Antigravity, Gemini CLI, GitHub Copilot, Windsurf, Cline, OpenCode, Kiro, Roo Code, Amp, Goose and any agent that loads skills from .agents/skills. Install it with npx team-skill --agent followed by your agent, or --agent all.'],
   ['Does it merge or deploy my code?', 'No. It opens a pull request and stops. It never merges into your main branches, never deploys and never touches production. Plans that touch login, money, your critical path or core tables wait for your approval.'],
-  ['How much does a feature cost in tokens?', 'In our benchmark a full run used about 1.3 to 2.4 million tokens per feature, against about 64 thousand for a plain prompt. The short loop for small backend changes used about 630 thousand. Most of the tokens go to checking, not to writing code.'],
+  ['How much does a feature cost in tokens?', 'In our benchmark a full run used about 1.3 to 2.4 million tokens per feature, against about 64 thousand for a plain prompt. The short loop for small backend changes used about 630 thousand. Since then, version 1.3.2 cut token use. One full run on a small UI feature used about 1.09 million tokens (13 agents, orchestrator not counted). It is a different feature from the benchmark, so it is not a like-for-like comparison. Most of the tokens go to checking, not to writing code.'],
   ['Do I need a design file?', 'No. If you give a design link, the Design Reader follows it. If you do not, the Designer agent writes a short design direction from your product and draws every screen and state as HTML mockups in light and dark.'],
   ['Do I need to configure anything?', 'No. The first run reads your project, finds the stack, the commands and the risky folders, and writes its settings to .claude/team-skill/ in your repository. You can edit them later.'],
   ['Is it free?', 'Yes. team-skill is MIT licensed. You pay only for the model usage of the coding agent you already use.'],
@@ -136,7 +136,7 @@ Use: \`/team-skill add PDF export to invoices\`, or ask the agent to use team-sk
 ## Facts
 - Never merges, never deploys. Opens a pull request and stops.
 - Builders and checkers are separate agents. Checkers never read the builders' notes.
-- Benchmark, 3 backend features with hidden tests: plain prompt and team-skill both passed 80/80. team-skill found a planted auth bypass in 3 of 3 runs, the plain prompt in 0 of 3. Cost about 1.3 to 2.4M tokens per feature against about 64k.
+- Benchmark, 3 backend features with hidden tests: plain prompt and team-skill both passed 80/80. team-skill found a planted auth bypass in 3 of 3 runs, the plain prompt in 0 of 3. Cost about 1.3 to 2.4M tokens per feature against about 64k. Since then, version 1.3.2 cut token use. One full run on a small UI feature used about 1.09 million tokens (13 agents, orchestrator not counted). It is a different feature from the benchmark, so it is not a like-for-like comparison.
 - No design file needed: a Designer agent makes HTML mockups in light and dark.
 - MIT licence. Author: ${AUTHOR_NAME} (${authorHost}).
 

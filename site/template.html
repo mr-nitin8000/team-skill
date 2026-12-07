@@ -269,7 +269,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; font-weight: 500; margin: 0 0 va
 .logo svg { width: 18px; height: 18px; fill: currentColor; }
 .agents small { display: block; font-weight: 400; color: var(--text-3); font-size: 13px; }
 .speeds { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
-@media (min-width: 768px) { .speeds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); } }
+@media (min-width: 900px) { .speeds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); } }
 .speed { padding: var(--s6); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--surface); }
 .speed.full { background: var(--room-bg); border-color: var(--room-line); }
 [data-theme="dark"] .speed.full { background: var(--surface-2); border-color: var(--line-strong); }
@@ -494,6 +494,7 @@ __LOGO_SYMBOLS__
           <div class="track">
             <div class="row"><span class="lbl">Plain prompt</span><span class="fill" style="width:3%"></span><span class="val">~64k</span></div>
             <div class="row skill"><span class="lbl">team-skill</span><span class="fill" style="width:100%"></span><span class="val">1.3–2.4M</span></div>
+            <div class="row skill"><span class="lbl">v1.3.2, one run</span><span class="fill" style="width:45%"></span><span class="val">~1.09M</span></div>
           </div></div>
       </div>
       <div class="rise">
@@ -507,7 +508,7 @@ POST /notes   Authorization: <span class="bad">constructor</span>
         <p class="bug-cap">A token called <code>constructor</code> matched a built-in property of the users object, so it passed as a real user. The plain prompt wrote correct features on top of it three times and never noticed.</p>
       </div>
     </div>
-    <p class="honest rise"><b>The honest part.</b> team-skill is slower and uses far more tokens than a single prompt, about 30 minutes and 1.3 to 2.4 million tokens per feature. Most of that is checking, not writing: code is about 11% of the tokens. Use it where a missed bug costs more than the tokens. For small backend changes the short loop runs five agents for about half the cost.</p>
+    <p class="honest rise"><b>The honest part.</b> team-skill is slower and uses far more tokens than a single prompt, about 30 minutes and 1.3 to 2.4 million tokens per feature in the benchmark. Since then, version 1.3.2 cut token use. One full run on a small UI feature used about 1.09 million tokens (13 agents, orchestrator not counted). It is a different feature from the benchmark, so it is not a like-for-like comparison. Most of that is checking, not writing: code is about 11% of the tokens. Use it where a missed bug costs more than the tokens. For small backend changes the short loop runs five agents for about half the cost.</p>
   </div>
 </section>
 <section id="design">
@@ -546,13 +547,15 @@ POST /notes   Authorization: <span class="bad">constructor</span>
 </section>
 <section id="speeds">
   <div class="wrap">
-    <h2 class="rise">Two speeds. You never pick one</h2>
+    <h2 class="rise">Three speeds. You never pick one</h2>
     <p class="sub rise">The skill reads what you asked for and chooses.</p>
     <div class="speeds">
       <div class="speed full graphite rise" style="--i:0"><h3>Full team</h3><p>Anything with screens, or anything that touches login, money, your critical path or core tables.</p>
-        <dl><dt>Agents</dt><dd>Up to 13</dd><dt>Checks</dt><dd>Review, security, browser, design</dd><dt>Cost</dt><dd>1.3–2.4M tokens</dd></dl></div>
-      <div class="speed rise" style="--i:1"><h3>Short loop</h3><p>Backend changes with no screens and no risky area.</p>
-        <dl><dt>Agents</dt><dd>5</dd><dt>Checks</dt><dd>Security and QA, audited by the Tech Lead</dd><dt>Cost</dt><dd>About 630k tokens</dd></dl></div>
+        <dl><dt>Agents</dt><dd>Up to 13</dd><dt>Checks</dt><dd>Review, security, browser, design</dd><dt>Cost</dt><dd>About 1.09M tokens in one 1.3.2 run</dd></dl></div>
+      <div class="speed rise" style="--i:1"><h3>Lean loop</h3><p>Small screen changes with no API change and no risky area.</p>
+        <dl><dt>Agents</dt><dd>Fewer, one combined checker</dd><dt>Checks</dt><dd>Review, security, browser, design</dd><dt>Cost</dt><dd>Not measured yet</dd></dl></div>
+      <div class="speed rise" style="--i:2"><h3>Short loop</h3><p>Backend changes with no screens and no risky area.</p>
+        <dl><dt>Agents</dt><dd>5</dd><dt>Checks</dt><dd>Security and QA, audited by the Tech Lead</dd><dt>Cost</dt><dd>About 630k tokens (benchmark)</dd></dl></div>
     </div>
   </div>
 </section>

@@ -207,9 +207,14 @@ The starter code looked up tokens with `USERS[token]`, so `constructor` or `toSt
 
 ---
 
-## Two speeds, one command
+> [!NOTE]
+> **Token use since this benchmark.** Since then, version 1.3.2 cut token use. One full run on a small UI feature used about 1.09 million tokens (13 agents, orchestrator not counted). It is a different feature from the benchmark, so it is not a like-for-like comparison.
 
-The skill picks the speed for you. The Planner sizes every feature.
+---
+
+## Three speeds, one command
+
+The skill picks the speed for you. The Planner sizes every feature. Between the two below sits **lean**, for small screen changes with no API change and no risky area: no Designer and one combined checker. Its cost is not measured yet.
 
 | | **Lite** | **Full** |
 |---|---|---|
