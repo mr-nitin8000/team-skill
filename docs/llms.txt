@@ -1,6 +1,6 @@
 # team-skill
 
-> A free, open source Agent Skill that runs a team of 13 AI agents for every feature: design, plan, build test first, code review, security attack, real-browser tests, design QA, and a pull request the user merges. Works with Claude Code, Cursor, OpenAI Codex, Google Antigravity, Gemini CLI, GitHub Copilot, Windsurf, Cline, OpenCode, Kiro, Roo Code, Amp and Goose.
+> A free, open source Agent Skill that runs a team of up to 13 AI agents per feature: design, plan, build test first, code review, security attack, real-browser tests, design QA, and a pull request the user merges. Works with Claude Code, Cursor, OpenAI Codex, Google Antigravity, Gemini CLI, GitHub Copilot, Windsurf, Cline, OpenCode, Kiro, Roo Code, Amp and Goose.
 
 Install: `npx team-skill` for Claude Code, or `npx team-skill --agent <id>` (cursor, antigravity, codex, gemini-cli, copilot, opencode, kiro, amp, goose, windsurf, cline, roo, universal), or `npx team-skill --agent all`. Also `npx skills add mr-nitin8000/team-skill`.
 Use: `/team-skill add PDF export to invoices`, or ask the agent to use team-skill.

@@ -10,7 +10,7 @@
   <a href="https://www.npmjs.com/package/team-skill"><img alt="npm" src="https://img.shields.io/npm/v/team-skill?style=for-the-badge&labelColor=0F1117&color=E58A32"></a>
   <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude%20Code-skill-E58A32?style=for-the-badge&labelColor=0F1117">
   <a href="#works-with-your-agent"><img alt="Works with Cursor, Codex, Antigravity and more" src="https://img.shields.io/badge/works%20with-Cursor%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20%2B10-E58A32?style=for-the-badge&labelColor=0F1117"></a>
-  <img alt="13 agents" src="https://img.shields.io/badge/agents-13-FFB366?style=for-the-badge&labelColor=0F1117">
+  <img alt="up to 13 agents" src="https://img.shields.io/badge/agents-up%20to%2013-FFB366?style=for-the-badge&labelColor=0F1117">
   <img alt="6 quality gates" src="https://img.shields.io/badge/quality%20gates-6-FFB366?style=for-the-badge&labelColor=0F1117">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-FFFFFF?style=for-the-badge&labelColor=0F1117">
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-FFFFFF?style=for-the-badge&labelColor=0F1117">
@@ -163,7 +163,7 @@ One agent writing code and then telling you it works is a single point of failur
 - **A test suite that stays.** Each feature leaves around a hundred tests in your repository: API, security and browser tests that keep catching regressions long after the feature ships.
 - **A live tracker for every feature.** An HTML page from the first minute, updated after every commit. Current step, gates, findings, tests, time per step and the full work log. Anyone on the team can open it.
 - **You keep control.** Plans that touch login, money, your critical path or core tables wait for your approval. The loop stops after three fix rounds and asks. It opens pull requests and never merges them.
-- **Just say what you want.** One sentence is enough. The skill names the feature, decides whether it needs screens, and picks the right speed. It never asks for flags.
+- **Just say what you want.** One sentence is enough. The skill names the feature, decides whether it needs screens, and picks the route. It never asks for flags.
 - **No design? It designs.** Give a design link and the Design Reader follows it. Give none and the Designer agent designs every screen and state in your app's own style, as clickable mockups in light and dark.
 - **Sets itself up.** The first run reads your code and writes the project settings for you. One install serves every project on your machine.
 
@@ -214,9 +214,28 @@ The starter code looked up tokens with `USERS[token]`, so `constructor` or `toSt
 
 ## The orchestrator picks the route
 
-The speed is only a starting point. The orchestrator runs, merges or skips agents to fit the feature, and `scripts/routecheck.mjs` reads the real diff to set what may not be left out. A skipped check is shown as skipped, never as passed. Set `orchestrator.route: fixed` to turn this off.
+The goal is a correct feature first, then a cheap one, then a fast one. For every agent the orchestrator decides to run it, merge its job into another, do it by script or skip it. It writes each choice and its reason to the feature's `docs/route.md`.
 
-Give it several features with `/team-skill batch` and the independent ones build side by side, each with its own branch, tracker and pull request. Token cost and time of both have not been measured yet.
+It cannot skip below the floor. `scripts/routecheck.mjs` reads the real diff:
+
+| What changed | What has to run |
+|---|---|
+| Anything | Build, lint and unit checks, then a Tech Lead audit |
+| Code | QA |
+| Input, network, storage, server code or a dependency | Security |
+| A new UI file or a large screen change | Design QA |
+| 150 or more lines of code | Code review |
+| Login, money, schema or another risky path | The full loop and your approval of the plan |
+
+A skipped check is shown as skipped, never as passed, and the pull request lists it. The script judges by file names and patterns, so it cannot catch every risk. Read the pull request of anything that matters. Set `orchestrator.route: fixed` to turn the route off. The token saving has not been measured yet.
+
+## Several features at once
+
+```
+/team-skill batch "CSV export for invoices", "dark mode toggle", "rate limit on search"
+```
+
+A list file works too. Features that share no file, schema or component build side by side, three at a time by default. Each has its own branch, worktree, tracker and pull request. A feature that depends on another waits until you merge the first. One stuck feature does not stop the rest. This saves waiting time, not tokens, and it reaches your usage limit sooner. Batch has not been run end to end yet.
 
 ## Four speeds, one command
 
@@ -245,6 +264,7 @@ If a lite feature turns out to touch a risky area, it switches to full by itself
 /team-skill add PDF export to invoices                     one sentence is enough
 /team-skill feature "Invoice PDF export" <design link>     follow your own design
 /team-skill feature "Payment retry rules" --critical       mark a high-stakes feature yourself
+/team-skill batch features.txt                             several features at once
 /team-skill setup                                          read the project again after big changes
 ```
 
@@ -297,6 +317,7 @@ An unslop pass after every step removes the usual tells of machine-made text, co
 |---|---|
 | `/team-skill <what to build>` | Builds one feature, from intake to a pull request |
 | `/team-skill feature "<title>" [design link]` | The same, with a title and an optional design link |
+| `/team-skill batch <list or file>` | Builds several features, side by side where it is safe |
 | `/team-skill setup` | Reads the project and writes its settings to `.claude/team-skill/` |
 | `/team-skill resume <feature>` | Continues a stopped or interrupted feature |
 | `/team-skill status` | Where every feature stands and what is waiting for you |
@@ -330,6 +351,8 @@ Settings live in your project at `.claude/team-skill/config.yml`, written on the
 |---|---|---|
 | `fixRounds` | 3 | Fix rounds before the loop stops and asks |
 | `planApproval` | Tech Lead for routine, you for risky | Who approves a plan |
+| `orchestrator.route` | `adaptive` | The orchestrator fits the agents to each feature. `fixed` runs every step of the speed |
+| `batch.maxParallel` | 3 | Features that build at the same time |
 | `riskyAreas` | critical path, login, money, core tables | What makes a plan risky and a feature full speed |
 | `deployWindow` | any time | When critical-path releases may reach production |
 | `models` | small model for search, middle for building, strongest for planning, security and audit | Model per role, to keep cost down |

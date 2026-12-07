@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>team-skill: an AI dev team for Claude Code, Cursor, Codex and more</title>
-<meta name="description" content="A free Agent Skill that turns Claude Code, Cursor and Codex into a dev team. 13 AI agents design, build, attack and test each feature, then open a PR.">
+<meta name="description" content="A free Agent Skill that turns Claude Code, Cursor and Codex into a dev team. Up to 13 AI agents design, build, attack and test a feature, then open a PR.">
 <link rel="canonical" href="__SITE_URL__">
 <meta name="theme-color" content="#F5F0E8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1117" media="(prefers-color-scheme: dark)">
@@ -12,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="__SITE_URL__">
 <meta property="og:title" content="team-skill: a whole dev team in one command">
-<meta property="og:description" content="13 AI agents design, build, attack and test every feature, then open a pull request for you to merge. Works with Claude Code, Cursor, Codex and more.">
+<meta property="og:description" content="Up to 13 AI agents design, build, attack and test a feature, then open a pull request for you to merge. Works with Claude Code, Cursor, Codex and more.">
 <meta property="og:image" content="__SITE_URL__og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="team-skill. A whole dev team in one command. A pull request with six checks passed and a Merge button.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="team-skill: a whole dev team in one command">
-<meta name="twitter:description" content="13 AI agents design, build, attack and test every feature, then open a pull request for you to merge.">
+<meta name="twitter:description" content="Up to 13 AI agents design, build, attack and test a feature, then open a pull request for you to merge.">
 <meta name="twitter:image" content="__SITE_URL__og.png">
 <meta name="twitter:image:alt" content="team-skill. A whole dev team in one command. A pull request with six checks passed and a Merge button.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -245,6 +245,8 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; font-weight: 500; margin: 0 0 va
 .direction { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .direction li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--line); font-size: 16px; color: var(--text-2); }
 .direction b { font-weight: 500; color: var(--text); }
+@media (min-width: 640px) { .direction.wide li { grid-template-columns: 240px minmax(0, 1fr); } }
+@media (max-width: 639px) { .direction.wide li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 .mock { --m-bg: #FFFFFF; --m-fg: #1B1D22; --m-mut: #6A6D75; --m-line: #E4E2DE; --m-chip: #F1EFEC; --m-late: #C4372C; border-radius: var(--r-card); border: 1px solid var(--line); overflow: hidden; background: var(--m-bg); color: var(--m-fg); transition: background-color var(--motion-slow) var(--ease-out), color var(--motion-slow) var(--ease-out); }
 .mock.dark { --m-bg: #16171A; --m-fg: #ECEBE8; --m-mut: #A2A1A0; --m-line: #2B2C30; --m-chip: #222327; --m-late: #F08A7E; }
 .mock-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s2) var(--s2) var(--s2) var(--s4); border-bottom: 1px solid var(--m-line); font: 400 13px var(--font-mono); color: var(--m-mut); }
@@ -408,13 +410,13 @@ __LOGO_SYMBOLS__
 <section id="how">
   <div class="wrap">
     <h2 class="rise">One sentence in. A pull request out</h2>
-    <p class="sub rise">The loop runs the same six steps for every feature. Each step ends only when its check has passed in this session, with the command and its output saved as evidence.</p>
+    <p class="sub rise">These are the six steps of the longest route. A smaller feature takes a shorter one. A check that runs counts only when it passed in this session, with the command and its output saved as evidence.</p>
     <ol class="steps">
       <li class="rise" style="--i:0"><h3>Intake</h3><p>Names the feature, opens a branch and a worktree, and starts a live HTML tracker for it.</p><span class="who">Orchestrator</span></li>
       <li class="rise" style="--i:1"><h3>Understand</h3><p>Reads your design link, or designs every screen itself when there is none. Maps the files to touch and the code to reuse.</p><span class="who">Designer or Design Reader, Code Scout</span></li>
       <li class="rise" style="--i:2"><h3>Plan</h3><p>Every acceptance criterion maps to a test. A threat model lists how someone could break in. Risky plans wait for you.</p><span class="who">Planner, Security Researcher, QA Engineer, Tech Lead</span></li>
       <li class="rise" style="--i:3"><h3>Build</h3><p>Backend and frontend in parallel, each in its own worktree, tests written before the code.</p><span class="who">Backend Dev, Frontend Dev</span></li>
-      <li class="rise" style="--i:4"><h3>Verify</h3><p>Four checkers at once: code review, an attack on the feature, browser tests and a screen-by-screen comparison with the design.</p><span class="who">Code Reviewer, Security Researcher, QA Engineer, Design QA</span></li>
+      <li class="rise" style="--i:4"><h3>Verify</h3><p>Up to four checkers at once: code review, an attack on the feature, browser tests and a screen-by-screen comparison with the design.</p><span class="who">Code Reviewer, Security Researcher, QA Engineer, Design QA</span></li>
       <li class="rise" style="--i:5"><h3>Audit and open the pull request</h3><p>Rebases, runs everything again and proves each criterion. Then it opens the pull request and stops.</p><span class="who">Tech Lead</span></li>
     </ol>
   </div>
@@ -499,6 +501,18 @@ POST /notes   Authorization: <span class="bad">constructor</span>
       </div>
     </div>
     <p class="honest rise"><b>The honest part.</b> team-skill is slower and uses far more tokens than a single prompt, about 30 minutes and 1.3 to 2.4 million tokens per feature in the benchmark. *Since then, version 1.3.2 cut token use. One full run on a small UI feature used about 1.09 million tokens (13 agents, orchestrator not counted). It is a different feature from the benchmark, so it is not a like-for-like comparison. Most of that is checking, not writing: code is about 11% of the tokens. Use it where a missed bug costs more than the tokens. For small backend changes the short loop runs five agents for about half the cost.</p>
+  </div>
+</section>
+<section id="route">
+  <div class="wrap">
+    <h2 class="rise">Only the agents the change needs</h2>
+    <p class="sub rise">The orchestrator runs, merges or skips agents to fit each feature. A script reads the real diff and sets what it may not skip. A skipped check shows as skipped, never as passed.</p>
+    <ul class="direction wide rise">
+      <li><b>Always</b>Build, lint and unit checks, then a Tech Lead audit</li>
+      <li><b>Input, server or dependency</b>A security agent runs</li>
+      <li><b>Login, money or schema</b>The full loop, and your approval of the plan</li>
+      <li><b>Several features</b><span><code>/team-skill batch</code> builds the independent ones side by side, each with its own pull request</span></li>
+    </ul>
   </div>
 </section>
 <section id="design">

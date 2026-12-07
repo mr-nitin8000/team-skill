@@ -37,6 +37,8 @@ const FAQ = [
   ['Which coding agents does it work with?', 'Claude Code, Cursor, OpenAI Codex, Google Antigravity, Gemini CLI, GitHub Copilot, Windsurf, Cline, OpenCode, Kiro, Roo Code, Amp, Goose and any agent that loads skills from .agents/skills. Install it with npx team-skill --agent followed by your agent, or --agent all.'],
   ['Does it merge or deploy my code?', 'No. It opens a pull request and stops. It never merges into your main branches, never deploys and never touches production. Plans that touch login, money, your critical path or core tables wait for your approval.'],
   ['How much does a feature cost in tokens?', 'In our benchmark a full run used about 1.3 to 2.4 million tokens per feature, against about 64 thousand for a plain prompt. The short loop for small backend changes used about 630 thousand. Since then, version 1.3.2 cut token use. One full run on a small UI feature used about 1.09 million tokens (13 agents, orchestrator not counted). It is a different feature from the benchmark, so it is not a like-for-like comparison. Most of the tokens go to checking, not to writing code.'],
+  ['Does every feature run all 13 agents?', 'No. The orchestrator runs, merges or skips agents to fit the feature, and a script that reads the diff sets which checks must stay. Login, money and schema changes run the full loop. The token saving of this has not been measured yet. Set orchestrator.route to fixed to turn it off.'],
+  ['Can it build several features at once?', 'Yes, with /team-skill batch. Features that do not depend on each other build side by side, each with its own branch, tracker and pull request. It saves waiting time, not tokens.'],
   ['Do I need a design file?', 'No. If you give a design link, the Design Reader follows it. If you do not, the Designer agent writes a short design direction from your product and draws every screen and state as HTML mockups in light and dark.'],
   ['Do I need to configure anything?', 'No. The first run reads your project, finds the stack, the commands and the risky folders, and writes its settings to .claude/team-skill/ in your repository. You can edit them later.'],
   ['Is it free?', 'Yes. team-skill is MIT licensed. You pay only for the model usage of the coding agent you already use.'],
@@ -128,7 +130,7 @@ function llmsText() {
   const authorHost = AUTHOR_URL.slice('https://'.length);
   return `# team-skill
 
-> A free, open source Agent Skill that runs a team of 13 AI agents for every feature: design, plan, build test first, code review, security attack, real-browser tests, design QA, and a pull request the user merges. Works with Claude Code, Cursor, OpenAI Codex, Google Antigravity, Gemini CLI, GitHub Copilot, Windsurf, Cline, OpenCode, Kiro, Roo Code, Amp and Goose.
+> A free, open source Agent Skill that runs a team of up to 13 AI agents per feature: design, plan, build test first, code review, security attack, real-browser tests, design QA, and a pull request the user merges. Works with Claude Code, Cursor, OpenAI Codex, Google Antigravity, Gemini CLI, GitHub Copilot, Windsurf, Cline, OpenCode, Kiro, Roo Code, Amp and Goose.
 
 Install: \`npx team-skill\` for Claude Code, or \`npx team-skill --agent <id>\` (${agentList}), or \`npx team-skill --agent all\`. Also \`npx skills add ${repoPath}\`.
 Use: \`/team-skill add PDF export to invoices\`, or ask the agent to use team-skill.
