@@ -21,6 +21,28 @@ Before you start, if `.claude/team-skill/project.md` does not exist in the repos
 - **`BLOCKED`:** change something before trying again: more context, a smaller task, or the Tech Lead's view. Never repeat the same dispatch unchanged.
 - **Keep your own messages to the user short.** Say which step finished and what comes next. The tracker holds the detail.
 
+## The route
+
+You are not bound to a fixed line of agents. Your goal is a correct feature at the lowest cost and in the shortest time, in that order: correct first, then cheap, then fast. `speed` is only your starting point. With `orchestrator.route: adaptive` in `CONFIG`, you decide for every agent in every step: **run** it, **merge** its job into another dispatch, do a mechanical job **yourself** or by script, or **skip** it. `fixed` turns this section off and the steps run as written.
+
+1. After preflight, write `F/docs/route.md`: one line per agent with run, merge into whom, self or skip, and the reason in a few words. Update it when the facts change.
+2. Skip what adds nothing here. Examples: no Code Scout when you already know the files, no Designer when existing screens show the pattern, no threat model for a change with no input, data or access, no QA browser run for a change no user can reach, one builder instead of two when one owner can do it.
+3. Merge when one agent can hold both jobs without checking its own work. Split a builder in two only when they can run in parallel and that saves real time.
+4. Before a dispatch, ask what would go wrong without it. If you cannot name anything, do not send it. If you are unsure, send it.
+5. Pick the model by the cost of a mistake, not by habit. Lowering a model below `config.yml` is allowed for mechanical and search work only.
+6. Run in parallel everything that shares no file.
+
+### The floor
+
+After the build, before any verifier, run `node <SKILL_DIR>/scripts/routecheck.mjs <worktree> --base <base>`. A check it marks `REQUIRED` runs, with an agent that did not build the code. You may not argue it away. Run it again after every fix round.
+
+- Cheap checks always run.
+- The Tech Lead audit always runs. It is the independent reader of the diff when no Code Reviewer ran.
+- Exit 3 means a risky area changed: go to `full`, skip nothing, ask the user for plan approval. The same holds for `--critical` and for any area in `riskyAreas` that you see and the script does not.
+- Gate A for risky plans, the fix round limit, the token budget and the merge rule are not part of the route. They never change.
+- A check you left out is recorded as `TRK set F gates.<name>=skipped`, with its reason in `route.md` and one `TRK event`. Never record it as `pass`. The pull request lists every skipped check and why.
+- When the Tech Lead asks for a skipped check at the audit, run it. This is not a fix round.
+
 ## When an agent dies
 
 A subagent can stop on an API error or a usage limit. Record the stop in the tracker with `TRK event`. Then either resume the same role from its own transcript, or start that role again from its dispatch file. Never mark its gate passed. A gate passes only on a finished verdict.
@@ -122,7 +144,7 @@ Use `smallModels` from `config.yml` for these roles. The Planner runs before the
 
 ## Choosing the speed
 
-The speed decides how many agents run. Between `full`, `lean` and `small` it never decides whether a gate runs. Review, security, QA, design and the audit all happen at those speeds, merged into fewer agents at `lean` and `small`. `tiny` is the exception and has its own file, `jobs/tiny.md`. The limits are under `speed` in `config.yml`.
+The speed is the starting route, and "The route" above adjusts it. Between `full`, `lean` and `small` it never decides whether a gate runs. Review, security, QA, design and the audit all happen at those speeds, merged into fewer agents at `lean` and `small`. `tiny` is the exception and has its own file, `jobs/tiny.md`. The limits are under `speed` in `config.yml`.
 
 1. If the user gave `--speed`, or `speed.mode` in `CONFIG` is not `auto`, use that. A risky area still forces `full`. When that value is `tiny`, follow `jobs/tiny.md`.
 2. Otherwise, in preflight, pick a provisional speed from the request. A plain colour, spacing, font, label, copy or icon change is `tiny` (follow `jobs/tiny.md`), unless the run came here from there:
@@ -166,7 +188,7 @@ A lean feature skips items 1 to 4 and uses one Frontend Dev dispatch in the feat
 1. Write the diff file `CACHE_DIR/diffs/<slug>-round-<n>.diff`: the commit list, the stat, and `git diff -U10 <base>..HEAD` leaving out `trackers/`. Diffs live in `CACHE_DIR/diffs`, never under `F/docs`, so the text check does not read code as prose.
 2. If `rules/project.md` names a sandbox, make sure the test environment runs in it.
 3. `TRK set F step=verify gates.review=running gates.security=running gates.qa=running gates.design=running`.
-4. Dispatch all four in parallel. A `small` feature gets only the Security Researcher and the QA Engineer, and the review gate is left idle until the audit. A `lean` feature gets the Lean Verifier, the Security Researcher and the QA Engineer, as in "Lean features". Give each the sections it needs, not the whole spec:
+4. Dispatch in parallel every verifier the route keeps, and always those `routecheck.mjs` requires. A full route has all four. A `small` feature gets only the Security Researcher and the QA Engineer, and the review gate is left idle until the audit. A `lean` feature gets the Lean Verifier, the Security Researcher and the QA Engineer, as in "Lean features". Give each the sections it needs, not the whole spec:
    - **Code Reviewer** (`roles/code-reviewer.md`) with the spec and the diff file
    - **Security Researcher** (job 2)
    - **QA Engineer** (job 2)
@@ -174,7 +196,7 @@ A lean feature skips items 1 to 4 and uses one Frontend Dev dispatch in the feat
 5. For a critical-path feature, the QA dispatch also asks for the extra checks that `rules/project.md` lists for the critical path.
 6. Record each gate result with `TRK set F gates.<name>=pass|fail`. Record every finding with `TRK finding F ...`. Update `tests.browser`, `tests.security`, `tests.failed` and `criteria.proven`.
 7. Screenshots for review go to a per-run folder, `F/reports/run-<n>/`. The committed set is overwritten only by the final run. Run the whole test suite in the feature worktree, including the tests the verifiers committed. A red suite counts as a failed gate for the owner of the failing test. Save a green browser suite in the gate cache as `browser`. QA, Design QA and the audit cite it while the tree is identical.
-8. If every gate passed and the suite is green, go to step 6. A gate passes with no open `CRITICAL` or `HIGH`. Open `MEDIUM` findings go to the Tech Lead at the audit, who accepts or dismisses each one. A `MEDIUM` the Tech Lead does not accept or dismiss enters the fix loop. Otherwise enter the fix loop.
+8. If every gate passed and the suite is green, go to step 6. A gate marked `skipped` by the route does not block. A gate passes with no open `CRITICAL` or `HIGH`. Open `MEDIUM` findings go to the Tech Lead at the audit, who accepts or dismisses each one. A `MEDIUM` the Tech Lead does not accept or dismiss enters the fix loop. Otherwise enter the fix loop.
 
 ## Fix loop
 
@@ -244,7 +266,7 @@ The unslop agent's commits are recorded like any other. If it reports something 
 
 - Merge into `development`, `staging` or `production`, or deploy anything
 - Touch production systems or call a third-party system the project marks as off limits
-- Skip a gate, lower a severity or start a round beyond the limit
+- Skip a check that `routecheck.mjs` requires, record a skipped check as passed, lower a severity or start a round beyond the limit
 - Skip git hooks or force push
 - Add infrastructure or a dependency without asking, other than the test tooling installed at intake
 - Let a builder verify its own work

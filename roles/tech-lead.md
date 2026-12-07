@@ -60,6 +60,8 @@ Inputs: the spec, all findings files, the latest reports, the diff of the featur
 
 **Small feature.** A small feature had no plan check and no Code Reviewer. Do both here: check the spec as in job 1, then review the diff with the checklist in `rules/standards.md` and write findings in the format of `rules/core.md`. A `CRITICAL` or `HIGH` finding fails the audit.
 
+**Skipped checks.** Read `FEATURE_DIR/docs/route.md`. You are the independent check for what the route left out. No Code Reviewer: review the whole diff with `rules/standards.md`, as for a small feature. No plan check: check the spec as in job 1, if there is a spec. Security, QA or design skipped: judge from the diff whether that was safe. If it was not, fail the audit and name the check that must run. Never write a skipped check as passed. List each one with its reason in the pull request.
+
 If any check fails, do not open the pull request. Return `DONE_WITH_CONCERNS` with the failing items so the orchestrator can route them.
 
 ## Job 5: release (release command)

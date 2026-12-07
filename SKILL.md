@@ -1,7 +1,7 @@
 ---
 name: team-skill
-description: Runs an autonomous feature development loop with role-based subagents (tech lead, designer, planner, backend and frontend developers, code reviewer, security researcher, QA engineer, design QA), with quality gates, a fix loop, a live HTML tracker per feature and release branching. Use when the user runs /team-skill, or asks to build a feature, with or without a design link, resume a feature, see feature status, open a feature tracker, run the reusable tests, cut a release or start a hotfix.
-argument-hint: "[what to build | feature|setup|resume|status|tracker|test|release|hotfix|role-name] [arguments]"
+description: Runs an autonomous feature development loop with role-based subagents (tech lead, designer, planner, backend and frontend developers, code reviewer, security researcher, QA engineer, design QA), with quality gates, a fix loop, a live HTML tracker per feature and release branching. Use when the user runs /team-skill, or asks to build a feature, with or without a design link, build several features at once, resume a feature, see feature status, open a feature tracker, run the reusable tests, cut a release or start a hotfix.
+argument-hint: "[what to build | feature|batch|setup|resume|status|tracker|test|release|hotfix|role-name] [arguments]"
 metadata:
   author: Mr. Nitin
   github: https://github.com/mr-nitin8000
@@ -52,6 +52,7 @@ Take the first word of the arguments. Read the matching file in full and follow 
 | First word | Read and follow | The rest of the arguments |
 |---|---|---|
 | `feature` | `jobs/feature.md` | What to build, an optional design link, optional `--no-screens`, `--critical` and `--speed full|lean|small|tiny`. See "Tiny changes" below first |
+| `batch` | `jobs/batch.md` | Several features, or a file that lists them |
 | `setup` | `jobs/setup.md` | None |
 | `resume` | `jobs/resume.md` | A feature slug |
 | `status` | `jobs/status.md` | None |
@@ -69,11 +70,14 @@ Role names: `tech-lead`, `designer`, `design-reader`, `code-scout`, `planner`, `
 
 **No arguments:** show the command list below. If `trackers/` exists in the project, also run `jobs/status.md`.
 
+**Several features at once.** When the text asks to build more than one separate feature, treat it as `batch`.
+
 **Anything else:** if the text clearly asks for one of the other jobs in plain words, treat it as that job. Otherwise treat the whole text as a feature to build and run `jobs/feature.md` with it. `/team-skill add PDF export to invoices` is the same as `/team-skill feature "add PDF export to invoices"`.
 
 ```
 /team-skill <what to build>                     build one feature, intake to pull request
 /team-skill feature "<title>" [design link]     the same, with an optional design link
+/team-skill batch <list or file>                build several features, in parallel where safe
 /team-skill setup                               read the project and write its settings
 /team-skill resume <feature>                    continue a stopped or interrupted feature
 /team-skill status                              where every feature stands
@@ -95,11 +99,13 @@ Role names: `tech-lead`, `designer`, `design-reader`, `code-scout`, `planner`, `
 | Fix loop | The owning builder as Fixer, then the same verifier | Failed gates pass. At most the number of rounds in `config.yml` |
 | 6 Audit and pull request | Tech Lead | Every criterion is proven on the rebased branch. Pull request is open |
 
+The table is the longest route. The orchestrator skips, merges or adds agents to fit the feature, with a floor that `scripts/routecheck.mjs` sets from the real diff. See "The route" in `jobs/feature.md`.
+
 The unslop pass runs after every step. The tracker is updated after every commit.
 
 A small feature, with no screens and no risky area, runs a shorter loop of five agents: Planner, Backend Dev, Security Researcher, QA Engineer and Tech Lead. See "Small features" in `jobs/feature.md`.
 
-A lean feature, a small change to one existing screen with no risky area, has no Designer and one combined verifier for review, accessibility and design. It runs a Planner, a Frontend Dev, the Lean Verifier, a Security quick pass, QA on the affected tests and the Tech Lead. `speed` in `config.yml` sets the limits, and `auto` picks full, lean, small or tiny. The gates are the same for full, lean and small. See "Choosing the speed" and "Lean features" in `jobs/feature.md`.
+A lean feature, a small change to one existing screen with no risky area, has no Designer and one combined verifier for review, accessibility and design. It runs a Planner, a Frontend Dev, the Lean Verifier, a Security quick pass, QA on the affected tests and the Tech Lead. `speed` in `config.yml` sets the limits, and `auto` picks full, lean, small or tiny. These are starting routes. See "Choosing the speed" and "Lean features" in `jobs/feature.md`.
 
 A tiny change, plainly a colour, spacing, font, label, copy or icon edit, runs no subagent. The orchestrator edits, `scripts/speedcheck.mjs` decides from the real diff whether that was allowed, and the pull request says that no independent agent looked. See `jobs/tiny.md`.
 
@@ -149,6 +155,7 @@ Read a file when the step you are on needs it. Do not load them all at once.
 | `scripts/textcheck.mjs` | Run it on every document before it ships |
 | `scripts/slopcheck.mjs` | Run it on mockups and changed UI files. Usage is in its header |
 | `scripts/speedcheck.mjs` | Run it on the diff of a tiny change. Usage is in its header |
+| `scripts/routecheck.mjs` | Run it after the build to see which checks may not be left out. Usage is in its header |
 | `rules/slop-signs.md` | Designing, unslopping or verifying a screen |
 
 The skill itself is general. Everything about one project lives in that project's `.claude/team-skill/` folder.

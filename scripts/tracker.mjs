@@ -6,7 +6,7 @@
 //   node tracker.mjs init    <featureDir> --title "Invoice PDF export" --branch feature/invoice-pdf-export [--design <link>] [--no-screens] [--critical]
 //   node tracker.mjs set     <featureDir> step=plan fixRound=1 gates.qa=pass tasks.total=9 "waitingFor=your merge"
 //                            waitingFor is shown as "Waiting for <value>". Use: your plan approval, your merge, your decision. Empty to clear.
-//                            gates.<name> is one of: idle, running, pass, fail. Names: review, security, qa, design, audit.
+//                            gates.<name> is one of: idle, running, pass, fail, skipped. Names: review, security, qa, design, audit.
 //   node tracker.mjs event   <featureDir> --agent "Planner" --text "Spec with 7 criteria" [--kind info|good|bad|you] [--commit <hash>]
 //   node tracker.mjs finding <featureDir> --gate security --severity HIGH --owner backend-dev --where path:line --text "..."
 //   node tracker.mjs fixed   <featureDir> --id F1 [--commit <hash>]
@@ -343,7 +343,7 @@ header.top>div:first-child{display:grid;gap:6px;min-width:0}
 .side{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pill{display:inline-flex;align-items:center;gap:8px;font:500 .8rem ui-monospace,Consolas,monospace;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
-.pill.good i,.pill.pass i{background:var(--ok)}.pill.bad i,.pill.fail i{background:var(--danger)}.pill.wait i{background:var(--warn)}
+.pill.good i,.pill.pass i{background:var(--ok)}.pill.bad i,.pill.fail i{background:var(--danger)}.pill.wait i,.pill.skipped i{background:var(--warn)}
 .pill.run i,.pill.running i{background:var(--accent);animation:blink 1s ease-in-out infinite}
 @keyframes blink{50%{opacity:.3}}
 button.theme{font:500 .8rem system-ui,sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 11px;border-radius:7px;cursor:pointer;transition:border-color var(--motion-fast) var(--ease-out),transform var(--motion-fast) var(--ease-out)}
@@ -441,7 +441,7 @@ function renderFeature(data) {
   const tokenRows = Object.entries(tk.byStep).map(([label, value]) => ({ label, value }));
   const tokenCard = `<section class="card"><h2>Tokens used</h2><p class="mono dim">${num(tk.total)} tokens${tk.budget ? ' of a budget of ' + num(tk.budget) + ' (' + Math.round(tk.total / tk.budget * 100) + '%)' : ', no budget set'}</p>${bars(tokenRows, num, 'No tokens recorded yet.')}</section>`;
 
-  const gates = GATES.filter(([key]) => data.hasScreens || key !== 'design').map(([key, label]) => `<span class="pill ${esc(data.gates[key] || 'idle')}"><i></i>${esc(label)}</span>`).join('');
+  const gates = GATES.filter(([key]) => data.hasScreens || key !== 'design').map(([key, label]) => `<span class="pill ${esc(data.gates[key] || 'idle')}"><i></i>${esc(label)}${data.gates[key] === 'skipped' ? ' skipped' : ''}</span>`).join('');
 
   const findings = data.findings.length ? `<div class="tbl"><table><thead><tr><th>Id</th><th>Gate</th><th>Severity</th><th>Where</th><th>Problem</th><th>Owner</th><th>Status</th></tr></thead><tbody>${data.findings.map(f => `<tr><td class="h">${esc(f.id)}</td><td>${esc(f.gate)}</td><td><span class="sev ${esc(f.severity)}">${esc(f.severity)}</span></td><td class="h">${esc(f.where)}</td><td>${esc(f.text)}</td><td>${esc(f.owner)}</td><td class="${f.status === 'open' ? 'bad' : 'good'}">${statusLabel(f)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">No findings so far.</p>';
 

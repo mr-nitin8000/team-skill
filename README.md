@@ -212,6 +212,12 @@ The starter code looked up tokens with `USERS[token]`, so `constructor` or `toSt
 
 ---
 
+## The orchestrator picks the route
+
+The speed is only a starting point. The orchestrator runs, merges or skips agents to fit the feature, and `scripts/routecheck.mjs` reads the real diff to set what may not be left out. A skipped check is shown as skipped, never as passed. Set `orchestrator.route: fixed` to turn this off.
+
+Give it several features with `/team-skill batch` and the independent ones build side by side, each with its own branch, tracker and pull request. Token cost and time of both have not been measured yet.
+
 ## Four speeds, one command
 
 The skill picks the speed for you. The Planner sizes every feature that is not tiny. Between the two below sits **lean**, for small screen changes with no API change and no risky area: no Designer and one combined checker. Its cost is not measured yet.

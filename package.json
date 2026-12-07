@@ -1,6 +1,6 @@
 {
   "name": "team-skill",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "An Agent Skill for Claude Code, Cursor, Codex, Antigravity, Gemini CLI, Copilot and more: a team of AI agents that designs, builds, attacks and proves every feature, then opens a pull request for you to merge.",
   "type": "module",
   "bin": {

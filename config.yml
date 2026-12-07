@@ -20,6 +20,15 @@ riskyAreas: [critical-path, login, money, core-tables]
 # already knows the usual server, data, sign-in and money names.
 riskyPaths: []
 
+# adaptive: the orchestrator skips, merges or adds agents to fit each feature, above the floor that
+# scripts/routecheck.mjs sets. fixed: every step of the chosen speed runs as written.
+orchestrator:
+  route: adaptive
+
+# Several features in one request. See jobs/batch.md. More at once is faster and uses the usage limit sooner.
+batch:
+  maxParallel: 3
+
 # Fix rounds before the loop stops and asks.
 fixRounds: 3
 
