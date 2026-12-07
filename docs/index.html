@@ -351,16 +351,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; font-weight: 500; margin: 0 0 va
 [data-theme="dark"] .logo { background: var(--surface-2); }
 .logo svg { width: 18px; height: 18px; fill: currentColor; }
 .agents small { display: block; font-weight: 400; color: var(--text-3); font-size: 13px; }
-.speeds { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
-@media (min-width: 900px) { .speeds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); } }
-.speed { padding: var(--s6); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--surface); }
-.speed.full { background: var(--room-bg); border-color: var(--room-line); }
 [data-theme="dark"] .speed.full { background: var(--surface-2); border-color: var(--line-strong); }
-.speed h3 { font-size: 24px; margin: 0 0 var(--s2); }
-.speed p { margin: 0 0 var(--s5); color: var(--text-2); font-size: 16px; }
-.speed dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s2) var(--s5); margin: 0; font-size: 16px; padding-top: var(--s4); border-top: 1px solid var(--line); }
-.speed dt { color: var(--text-3); }
-.speed dd { margin: 0; font-weight: 500; }
 .faq { max-width: 800px; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: var(--s5) 0; font-size: 18px; font-weight: 500; border-radius: var(--r-sm); transition: color var(--motion-fast) var(--ease-out); }
@@ -631,20 +622,6 @@ POST /notes   Authorization: <span class="bad">constructor</span>
     <h2 class="rise">Works with the agent you already use</h2>
     <p class="sub rise">team-skill is a standard Agent Skill: one SKILL.md and plain Markdown. Pick your agent in the installer above, or run <code>npx team-skill --agent all</code>.</p>
     <ul class="agents" data-agents></ul>
-  </div>
-</section>
-<section id="speeds">
-  <div class="wrap">
-    <h2 class="rise">Three speeds. You never pick one</h2>
-    <p class="sub rise">The skill reads what you asked for and chooses.</p>
-    <div class="speeds">
-      <div class="speed full graphite rise" style="--i:0"><h3>Full team</h3><p>Anything with screens, or anything that touches login, money, your critical path or core tables.</p>
-        <dl><dt>Agents</dt><dd>Up to 13</dd><dt>Checks</dt><dd>Review, security, browser, design</dd><dt>Cost</dt><dd>About 1.09M tokens in one 1.3.2 run</dd></dl></div>
-      <div class="speed rise" style="--i:1"><h3>Lean loop</h3><p>Small screen changes with no API change and no risky area.</p>
-        <dl><dt>Agents</dt><dd>Fewer, one combined checker</dd><dt>Checks</dt><dd>Review, security, browser, design</dd><dt>Cost</dt><dd>Not measured yet</dd></dl></div>
-      <div class="speed rise" style="--i:2"><h3>Short loop</h3><p>Backend changes with no screens and no risky area.</p>
-        <dl><dt>Agents</dt><dd>5</dd><dt>Checks</dt><dd>Security and QA, audited by the Tech Lead</dd><dt>Cost</dt><dd>About 630k tokens (benchmark)</dd></dl></div>
-    </div>
   </div>
 </section>
 <section id="faq">
