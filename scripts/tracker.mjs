@@ -251,8 +251,11 @@ function commits(dir) {
     console.log(list.length + ' commits on the feature branch, nothing new');
     return;
   }
+  // rehash empties data.commits but keeps the log events with their new hashes, so a commit that already
+  // has an event is not logged a second time
+  const logged = new Set(data.events.filter(e => e.kind === 'commit' && e.commit).map(e => e.commit));
   for (const commit of list) {
-    if (known.has(commit.hash)) continue;
+    if (known.has(commit.hash) || logged.has(commit.hash)) continue;
     data.events.push({ at: commit.at, agent: commit.author, kind: 'commit', text: commit.message, commit: commit.hash });
   }
   data.commits = list;
